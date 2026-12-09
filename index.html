@@ -43,7 +43,7 @@
     </div> <!-- Конец блока иконок -->
 
     <!-- КНОПКА "НАВЕРХ" -->
-    <a href="#home" class="scroll-to-top" title="Наверх"> <!-- Кнопка -->
+    <a href="#home" class="scroll-to-top" id="scrollTop" title="Наверх"> <!-- Кнопка (по умолчанию скрыта) -->
         <i class="fas fa-arrow-up"></i> <!-- Иконка стрелки -->
     </a> <!-- Конец кнопки -->
 
@@ -59,7 +59,9 @@
                         <a href="#projects" class="btn">Посмотреть проекты</a> <!-- Кнопка 1 -->
                         <a href="#contact" class="btn btn-outline">Обсудить задачу</a> <!-- Кнопка 2 -->
                     </div> <!-- Конец кнопок -->
-                    <a href="#about" class="more-about"> <!-- Ссылка "Больше обо мне" -->
+                    
+                    <!-- Кнопка "Больше обо мне" (стиль пилюли) -->
+                    <a href="#about" class="more-about"> <!-- Ссылка -->
                         <i class="far fa-arrow-alt-circle-down"></i> Больше обо мне <!-- Иконка и текст -->
                     </a> <!-- Конец ссылки -->
                 </div> <!-- Конец текста -->
@@ -70,7 +72,7 @@
             </div> <!-- Конец обертки -->
         </section> <!-- Конец главного экрана -->
 
-        <!-- СЕКЦИЯ "ОБО МНЕ" (С ФОТО, ТЕКСТОМ И ЦИФРАМИ) -->
+        <!-- СЕКЦИЯ "ОБО МНЕ" (СЕТКА) -->
         <section id="about" class="section about-layout"> <!-- Секция -->
             <div class="about-left"> <!-- Левая колонка (фото) -->
                 <img src="assets/images/my-photo.webp" alt="Мое фото" class="about-img"> <!-- Фото -->
@@ -154,10 +156,11 @@
 
     </div> <!-- Конец основного контейнера -->
 
-    <!-- СКРИПТ ДЛЯ ПОДСВЕТКИ АКТИВНОГО ПУНКТА МЕНЮ ПРИ СКРОЛЛЕ -->
+    <!-- СКРИПТ ДЛЯ ПОДСВЕТКИ МЕНЮ И КНОПКИ "НАВЕРХ" -->
     <script>
         const sections = document.querySelectorAll("section"); /* Находим все секции */
         const navLinks = document.querySelectorAll(".nav-link"); /* Находим все ссылки меню */
+        const scrollTopBtn = document.getElementById("scrollTop"); /* Находим кнопку наверх */
 
         window.addEventListener("scroll", () => { /* Отслеживаем скролл */
             let current = ""; /* Текущая секция */
@@ -171,9 +174,15 @@
             navLinks.forEach((link) => { /* Проверяем каждую ссылку */
                 link.classList.remove("active"); /* Убираем активный класс */
                 if (link.getAttribute("href") === `#${current}`) { /* Если ссылка совпадает с секцией */
-                    link.classList.add("active"); /* Добавляем активный класс (подсветка) */
+                    link.classList.add("active"); /* Добавляем активный класс */
                 } /* Конец условия */
             }); /* Конец цикла */
+
+            if (window.scrollY > 300) { /* Если прокрутили больше 300px */
+                scrollTopBtn.classList.add("visible"); /* Показываем кнопку наверх */
+            } else { /* Иначе */
+                scrollTopBtn.classList.remove("visible"); /* Скрываем кнопку */
+            } /* Конец условия */
         }); /* Конец события скролла */
     </script>
 </body> <!-- Конец видимой части -->

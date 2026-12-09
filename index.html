@@ -2,13 +2,13 @@
 <html lang="ru"> <!-- Корневой тег, язык сайта - русский -->
 <head> <!-- Начало служебного блока -->
     <meta charset="UTF-8"> <!-- Кодировка UTF-8 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Настройка для мобильных -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптивность для мобильных -->
     <title>Бизнес-аналитик | Портфолио</title> <!-- Заголовок -->
     
     <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Шрифты -->
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"> <!-- Шрифт Manrope -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <!-- Иконки FontAwesome -->
     <link rel="stylesheet" href="styles.css"> <!-- Наши стили -->
 </head> <!-- Конец служебного блока -->
 
@@ -18,13 +18,13 @@
     <header class="header"> <!-- Шапка сайта -->
         <div class="nav-container"> <!-- Контейнер меню -->
             <nav class="nav"> <!-- Меню -->
-                <a href="#home" class="nav-link">Главная</a> <!-- Ссылка -->
+                <a href="#home" class="nav-link active">Главная</a> <!-- Ссылка (по умолчанию активна) -->
                 <a href="#about" class="nav-link">Обо мне</a> <!-- Ссылка -->
                 <a href="#skills" class="nav-link">Компетенции</a> <!-- Ссылка -->
                 <a href="#projects" class="nav-link">Проекты</a> <!-- Ссылка -->
                 <a href="#contact" class="nav-link">Контакты</a> <!-- Ссылка -->
             </nav> <!-- Конец меню -->
-        </div> <!-- Конец контейнера -->
+        </div> <!-- Конец контейнера меню -->
     </header> <!-- Конец шапки -->
 
     <!-- ПЛАВАЮЩИЕ ИКОНКИ (СЛЕВА) -->
@@ -42,6 +42,11 @@
         </a> <!-- Конец ссылки Почты -->
     </div> <!-- Конец блока иконок -->
 
+    <!-- КНОПКА "НАВЕРХ" -->
+    <a href="#home" class="scroll-to-top" title="Наверх"> <!-- Кнопка -->
+        <i class="fas fa-arrow-up"></i> <!-- Иконка стрелки -->
+    </a> <!-- Конец кнопки -->
+
     <div class="container"> <!-- Основной контейнер -->
         
         <!-- ГЛАВНЫЙ ЭКРАН -->
@@ -54,6 +59,9 @@
                         <a href="#projects" class="btn">Посмотреть проекты</a> <!-- Кнопка 1 -->
                         <a href="#contact" class="btn btn-outline">Обсудить задачу</a> <!-- Кнопка 2 -->
                     </div> <!-- Конец кнопок -->
+                    <a href="#about" class="more-about"> <!-- Ссылка "Больше обо мне" -->
+                        <i class="far fa-arrow-alt-circle-down"></i> Больше обо мне <!-- Иконка и текст -->
+                    </a> <!-- Конец ссылки -->
                 </div> <!-- Конец текста -->
 
                 <div class="hero-image"> <!-- Правая часть (фото) -->
@@ -62,18 +70,44 @@
             </div> <!-- Конец обертки -->
         </section> <!-- Конец главного экрана -->
 
-        <!-- СЕКЦИЯ "ОБО МНЕ" -->
-        <section id="about" class="section"> <!-- Секция -->
-            <h2>Обо мне</h2> <!-- Заголовок -->
-            <div class="about-card"> <!-- Карточка -->
-                <p>Более 20 лет я работаю в сфере телекоммуникаций, превращая сложные данные в понятные бизнес-показатели. Прошел путь от специалиста до руководителя проектов. Моя главная задача — не просто построить отчет, а найти в цифрах ответы на вопросы, которые помогают бизнесу расти. Умею говорить на одном языке с технарями и финансистами.</p> <!-- Текст -->
-            </div> <!-- Конец карточки -->
-        </section> <!-- Конец секции -->
+        <!-- СЕКЦИЯ "ОБО МНЕ" (С ФОТО, ТЕКСТОМ И ЦИФРАМИ) -->
+        <section id="about" class="section about-layout"> <!-- Секция -->
+            <div class="about-left"> <!-- Левая колонка (фото) -->
+                <img src="assets/images/my-photo.webp" alt="Мое фото" class="about-img"> <!-- Фото -->
+            </div> <!-- Конец левой колонки -->
+            <div class="about-right"> <!-- Правая колонка (текст) -->
+                <h2>Обо мне</h2> <!-- Заголовок -->
+                <p class="about-desc">У меня 20 лет опыта в телекоммуникациях. Я руководил проектами, строил BI-системы и разрабатывал финансовые модели для крупных компаний. Помогаю бизнесу принимать решения, опираясь на данные, а не на интуицию.</p> <!-- Текст -->
+                <p class="about-desc">Этот опыт я использую в аналитике и консалтинге. На встрече разбираю рабочие задачи, нахожу узкие места в процессах и предлагаю решения, которые приносят измеримый результат.</p> <!-- Текст -->
+                
+                <!-- БЛОК С ЦИФРАМИ -->
+                <div class="stats-grid"> <!-- Сетка цифр -->
+                    <div class="stat-item"> <!-- Цифра 1 -->
+                        <div class="stat-number">20 лет</div> <!-- Число -->
+                        <div class="stat-label">в телекоме</div> <!-- Подпись -->
+                    </div> <!-- Конец цифры 1 -->
+                    <div class="stat-item"> <!-- Цифра 2 -->
+                        <div class="stat-number">15+</div> <!-- Число -->
+                        <div class="stat-label">успешных проектов</div> <!-- Подпись -->
+                    </div> <!-- Конец цифры 2 -->
+                    <div class="stat-item"> <!-- Цифра 3 -->
+                        <div class="stat-number">5+</div> <!-- Число -->
+                        <div class="stat-label">лет в BI-аналитике</div> <!-- Подпись -->
+                    </div> <!-- Конец цифры 3 -->
+                    <div class="stat-item"> <!-- Цифра 4 -->
+                        <div class="stat-number">10+</div> <!-- Число -->
+                        <div class="stat-label">финансовых моделей</div> <!-- Подпись -->
+                    </div> <!-- Конец цифры 4 -->
+                </div> <!-- Конец сетки цифр -->
+
+                <a href="#" class="btn btn-outline btn-small">Образование и квалификация</a> <!-- Кнопка образования -->
+            </div> <!-- Конец правой колонки -->
+        </section> <!-- Конец секции обо мне -->
 
         <!-- СЕКЦИЯ "КОМПЕТЕНЦИИ" -->
         <section id="skills" class="section"> <!-- Секция -->
             <h2>Ключевые компетенции</h2> <!-- Заголовок -->
-            <div class="grid"> <!-- Сетка -->
+            <div class="grid"> <!-- Сетка карточек -->
                 <div class="card"> <!-- Карточка 1 -->
                     <h3>BI и визуализация данных</h3> <!-- Заголовок -->
                     <p>Построение дашбордов и отчетности для руководства. Помогаю увидеть картину целиком, а не разрозненные цифры. Настройка алертов по отклонениям метрик.</p> <!-- Текст -->
@@ -119,5 +153,28 @@
         </section> <!-- Конец секции -->
 
     </div> <!-- Конец основного контейнера -->
+
+    <!-- СКРИПТ ДЛЯ ПОДСВЕТКИ АКТИВНОГО ПУНКТА МЕНЮ ПРИ СКРОЛЛЕ -->
+    <script>
+        const sections = document.querySelectorAll("section"); /* Находим все секции */
+        const navLinks = document.querySelectorAll(".nav-link"); /* Находим все ссылки меню */
+
+        window.addEventListener("scroll", () => { /* Отслеживаем скролл */
+            let current = ""; /* Текущая секция */
+            sections.forEach((section) => { /* Проверяем каждую секцию */
+                const sectionTop = section.offsetTop; /* Верх секции */
+                if (scrollY >= sectionTop - 150) { /* Если прокрутили до секции (с отступом) */
+                    current = section.getAttribute("id"); /* Запоминаем ID */
+                } /* Конец условия */
+            }); /* Конец цикла */
+
+            navLinks.forEach((link) => { /* Проверяем каждую ссылку */
+                link.classList.remove("active"); /* Убираем активный класс */
+                if (link.getAttribute("href") === `#${current}`) { /* Если ссылка совпадает с секцией */
+                    link.classList.add("active"); /* Добавляем активный класс (подсветка) */
+                } /* Конец условия */
+            }); /* Конец цикла */
+        }); /* Конец события скролла */
+    </script>
 </body> <!-- Конец видимой части -->
 </html> <!-- Конец документа -->

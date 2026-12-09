@@ -1,1 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бизнес-аналитик | Портфолио</title>
+    
+    <!-- Подключение шрифта Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #faf9ff;
+            --accent: hsl(250, 63%, 49%);
+            --accent-hover: #5a47b5;
+            --text: #565164;
+            --title: #211d2e;
+            --card-bg: #ffffff;
+        }
 
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--bg);
+            /* Радиальный градиент для фактуры, как на референсе */
+            background-image: radial-gradient(circle at 85% 10%, rgba(115, 90, 226, 0.12) 0%, transparent 40%);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- HERO СЕКЦИЯ --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            margin-bottom: 100px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            color: var(--title);
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-top: 0;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            flex: 0 0 400px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(46, 26, 101, 0.15);
+        }
+
+        /* --- КНОПКА --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(115, 90, 226, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(115, 90, 226, 0.4);
+        }
+
+        /* --- ОБЩИЕ СТИЛИ ДЛЯ СЕКЦИЙ --- */
+        section {
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            color: var(--title);
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        /* --- СЕТКА КАРТОЧЕК --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(46, 26, 101, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(115, 90, 226, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(46, 26, 101, 0.1);
+        }
+
+        .card h3 {
+            color: var(--title);
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .card p {
+            margin-bottom: 15px;
+        }
+
+        .card strong {
+            color: var(--title);
+        }
+
+        /* --- БЛОК "ОБО МНЕ" (текстовый) --- */
+        .about-text {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(46, 26, 101, 0.05);
+        }
+
+        /* --- АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ --- */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 40px;
+                margin-bottom: 60px;
+            }
+            
+            .hero-text p {
+                margin: 0 auto 40px auto;
+            }
+
+            .hero-image {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Бизнес-аналитик с 20-летним опытом в телекоме</h1>
+                <p>Помогаю принимать решения на основе данных. Специализируюсь на BI-аналитике и финансовом моделировании.</p>
+                <!-- Замените ссылку в href на свой Telegram или почту -->
+                <a href="https://t.me/ваш_ник" target="_blank" class="btn">Связаться со мной</a>
+            </div>
+            <div class="hero-image">
+                <!-- Ваше фото -->
+                <img src="assets/images/my-photo.webp" alt="Мое фото">
+            </div>
+        </section>
+
+        <!-- ОБО МНЕ -->
+        <section>
+            <h2>Обо мне</h2>
+            <div class="about-text">
+                <p>Более 20 лет я работаю в сфере телекоммуникаций, превращая сложные данные в понятные бизнес-показатели. Прошел путь от специалиста до руководителя проектов. Моя главная задача — не просто построить отчет, а найти в цифрах ответы на вопросы, которые помогают бизнесу расти. Умею говорить на одном языке с технарями и финансистами.</p>
+            </div>
+        </section>
+
+        <!-- КОМПЕТЕНЦИИ -->
+        <section>
+            <h2>Ключевые компетенции</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>BI и визуализация данных</h3>
+                    <p>Построение дашбордов и отчетности для руководства. Помогаю увидеть картину целиком, а не разрозненные цифры. Настройка алертов по отклонениям метрик.</p>
+                </div>
+                <div class="card">
+                    <h3>Финансовое моделирование</h3>
+                    <p>Разработка и аудит финансовых моделей (P&L, Cash Flow, Unit-экономика). Оценка инвестиционных проектов и сценариев «что будет, если».</p>
+                </div>
+                <div class="card">
+                    <h3>Бизнес-анализ и требования</h3>
+                    <p>Сбор, формализация и приоритизация требований. Перевод бизнес-задач в четкие технические задания для команд разработки.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПРОЕКТЫ -->
+        <section>
+            <h2>Избранные проекты</h2>
+            <div class="grid">
+                
+                <!-- ПРОЕКТ 1 -->
+                <div class="card">
+                    <h3>Единая BI-панель для руководства телеком-оператора</h3>
+                    <p>Собрал и визуализировал данные из 5 разрозненных систем в единый дашборд. Сократил время подготовки еженедельной отчетности с 2 дней до 15 минут. Внедрил систему алертов по отклонениям ключевых метрик (ARPU, Churn Rate).</p>
+                    <p><strong>Результат:</strong> Руководство получило инструмент для принятия решений в реальном времени.</p>
+                </div>
+
+                <!-- ПРОЕКТ 2 -->
+                <div class="card">
+                    <h3>Финансовая модель запуска нового продукта (B2B-сервис)</h3>
+                    <p>Разработал трехлетнюю финансовую модель для оценки запуска нового продукта на рынке B2B. Провел анализ чувствительности и сценарное планирование (пессимистичный, базовый, оптимистичный). Обосновал точку безубыточности.</p>
+                    <p><strong>Результат:</strong> Модель была защищена перед инвестиционным комитетом и легла в основу бизнес-плана.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

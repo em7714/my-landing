@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Бизнес-аналитик | Портфолио</title>
     
-    <!-- Подключение шрифта Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -27,7 +26,6 @@
         body {
             font-family: 'Manrope', sans-serif;
             background-color: var(--bg);
-            /* Радиальный градиент для фактуры, как на референсе */
             background-image: radial-gradient(circle at 85% 10%, rgba(115, 90, 226, 0.12) 0%, transparent 40%);
             color: var(--text);
             margin: 0;
@@ -42,7 +40,6 @@
             padding: 60px 20px;
         }
 
-        /* --- HERO СЕКЦИЯ --- */
         .hero {
             display: flex;
             align-items: center;
@@ -84,7 +81,6 @@
             box-shadow: 0 20px 40px rgba(46, 26, 101, 0.15);
         }
 
-        /* --- КНОПКА --- */
         .btn {
             display: inline-block;
             background-color: var(--accent);
@@ -104,7 +100,6 @@
             box-shadow: 0 12px 25px rgba(115, 90, 226, 0.4);
         }
 
-        /* --- ОБЩИЕ СТИЛИ ДЛЯ СЕКЦИЙ --- */
         section {
             margin-bottom: 80px;
         }
@@ -117,7 +112,6 @@
             letter-spacing: -0.5px;
         }
 
-        /* --- СЕТКА КАРТОЧЕК --- */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -154,7 +148,6 @@
             color: var(--title);
         }
 
-        /* --- БЛОК "ОБО МНЕ" (текстовый) --- */
         .about-text {
             font-size: 1.2rem;
             max-width: 800px;
@@ -165,7 +158,6 @@
             box-shadow: 0 10px 30px rgba(46, 26, 101, 0.05);
         }
 
-        /* --- АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ --- */
         @media (max-width: 900px) {
             .hero {
                 flex-direction: column-reverse;
@@ -198,21 +190,17 @@
 
     <div class="container">
         
-        <!-- ГЛАВНЫЙ ЭКРАН -->
         <section class="hero">
             <div class="hero-text">
                 <h1>Бизнес-аналитик с 20-летним опытом в телекоме</h1>
                 <p>Помогаю принимать решения на основе данных. Специализируюсь на BI-аналитике и финансовом моделировании.</p>
-                <!-- Замените ссылку в href на свой Telegram или почту -->
                 <a href="https://t.me/ваш_ник" target="_blank" class="btn">Связаться со мной</a>
             </div>
             <div class="hero-image">
-                <!-- Ваше фото -->
                 <img src="assets/images/my-photo.webp" alt="Мое фото">
             </div>
         </section>
 
-        <!-- ОБО МНЕ -->
         <section>
             <h2>Обо мне</h2>
             <div class="about-text">
@@ -220,7 +208,6 @@
             </div>
         </section>
 
-        <!-- КОМПЕТЕНЦИИ -->
         <section>
             <h2>Ключевые компетенции</h2>
             <div class="grid">
@@ -239,25 +226,20 @@
             </div>
         </section>
 
-        <!-- ПРОЕКТЫ -->
         <section>
             <h2>Избранные проекты</h2>
             <div class="grid">
-                
-                <!-- ПРОЕКТ 1 -->
                 <div class="card">
                     <h3>Единая BI-панель для руководства телеком-оператора</h3>
                     <p>Собрал и визуализировал данные из 5 разрозненных систем в единый дашборд. Сократил время подготовки еженедельной отчетности с 2 дней до 15 минут. Внедрил систему алертов по отклонениям ключевых метрик (ARPU, Churn Rate).</p>
                     <p><strong>Результат:</strong> Руководство получило инструмент для принятия решений в реальном времени.</p>
                 </div>
 
-                <!-- ПРОЕКТ 2 -->
                 <div class="card">
                     <h3>Финансовая модель запуска нового продукта (B2B-сервис)</h3>
                     <p>Разработал трехлетнюю финансовую модель для оценки запуска нового продукта на рынке B2B. Провел анализ чувствительности и сценарное планирование (пессимистичный, базовый, оптимистичный). Обосновал точку безубыточности.</p>
                     <p><strong>Результат:</strong> Модель была защищена перед инвестиционным комитетом и легла в основу бизнес-плана.</p>
                 </div>
-
             </div>
         </section>
 

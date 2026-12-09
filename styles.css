@@ -1,227 +1,221 @@
-:root {
-    --bg: #faf9ff;
-    --accent: hsl(250, 63%, 49%);
-    --accent-hover: #5a47b5;
-    --text: #565164;
-    --title: #211d2e;
-    --card-bg: #ffffff;
-}
+:root { /* Начало блока с глобальными переменными (цветами) */
+    --bg: #faf9ff; /* Светлый сиреневатый фон страницы (как на референсе) */
+    --accent: hsl(250, 63%, 49%); /* Главный фиолетовый акцентный цвет сайта */
+    --accent-hover: #5a47b5; /* Цвет акцентной кнопки при наведении курсора (темнее) */
+    --text: #565164; /* Основной цвет текста (серо-фиолетовый) */
+    --title: #211d2e; /* Цвет заголовков (очень темный фиолетовый, почти черный) */
+    --card-bg: #ffffff; /* Фоновый цвет для карточек (белый) */
+} /* Конец блока переменных */
 
-* {
-    box-sizing: border-box;
-}
+* { /* Применяем стили ко всем элементам на странице */
+    box-sizing: border-box; /* Включаем padding и border в общую ширину элемента */
+} /* Конец стилей для всех элементов */
 
-body {
-    font-family: 'Manrope', sans-serif;
-    background-color: var(--bg);
-    background-image: radial-gradient(circle at 85% 10%, rgba(115, 90, 226, 0.12) 0%, transparent 40%);
-    color: var(--text);
-    margin: 0;
-    padding: 0;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-}
+body { /* Стили для всего тела сайта */
+    font-family: 'Manrope', sans-serif; /* Подключаем шрифт Manrope */
+    background-color: var(--bg); /* Устанавливаем цвет фона из переменной */
+    background-image: radial-gradient(circle at 85% 10%, rgba(115, 90, 226, 0.12) 0%, transparent 40%); /* Создаем радиальный градиент (свечение) */
+    color: var(--text); /* Устанавливаем цвет текста по умолчанию */
+    margin: 0; /* Убираем внешние отступы у страницы */
+    padding: 0; /* Убираем внутренние отступы у страницы */
+    line-height: 1.6; /* Задаем комфортный межстрочный интервал */
+    -webkit-font-smoothing: antialiased; /* Включаем сглаживание шрифтов */
+} /* Конец стилей для тела сайта */
 
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 60px 20px;
-}
+.container { /* Класс для основного контейнера сайта */
+    max-width: 1100px; /* Ограничиваем максимальную ширину контента */
+    margin: 0 auto; /* Центрируем контейнер по горизонтали */
+    padding: 60px 20px; /* Внутренние отступы: 60px сверху/снизу, 20px по бокам */
+} /* Конец стилей контейнера */
 
-/* --- БЛОК ИКОНОК СОЦСЕТЕЙ (слева) --- */
-.social-links {
-    position: fixed;
-    left: 40px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    z-index: 100;
-}
+.social-links { /* Блок с иконками соцсетей */
+    position: fixed; /* Фиксируем блок, чтобы он не исчезал при прокрутке */
+    left: 40px; /* Отступ от левого края экрана */
+    top: 50%; /* Устанавливаем блок на 50% высоты экрана */
+    transform: translateY(-50%); /* Смещаем блок вверх на половину его высоты для центрирования */
+    display: flex; /* Используем Flexbox для выравнивания */
+    flex-direction: column; /* Выстраиваем элементы в колонку (вертикально) */
+    gap: 16px; /* Задаем расстояние между иконками */
+    z-index: 100; /* Поднимаем блок наверх, чтобы он был поверх контента */
+} /* Конец стилей блока соцсетей */
 
-.social-links a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    background-color: #ffffff;
+.social-links a { /* Стили для каждой ссылки-иконки */
+    display: flex; /* Используем Flexbox для центрирования иконки внутри */
+    align-items: center; /* Центрируем иконку по вертикали */
+    justify-content: center; /* Центрируем иконку по горизонтали */
+    width: 52px; /* Ширина квадратика */
+    height: 52px; /* Высота квадратика */
+    background-color: #ffffff; /* Белый цвет фона кнопки */
     border: 1px solid #e8e4f5; /* Легкая фиолетовая обводка */
-    border-radius: 16px; /* Квадрат со скругленными углами */
-    color: var(--accent); /* Фиолетовый цвет иконки */
-    font-size: 1.4rem;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 10px rgba(46, 26, 101, 0.03);
-}
+    border-radius: 16px; /* Скругляем углы (делаем квадрат с мягкими углами) */
+    color: var(--accent); /* Фиолетовый цвет для самой иконки */
+    font-size: 1.3rem; /* Размер иконки внутри */
+    text-decoration: none; /* Убираем подчеркивание текста */
+    transition: all 0.3s ease; /* Делаем плавную анимацию для всех изменений */
+    box-shadow: 0 4px 10px rgba(46, 26, 101, 0.03); /* Очень легкая тень под кнопкой */
+} /* Конец стилей ссылок-иконок */
 
-.social-links a:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(46, 26, 101, 0.15);
-    background-color: var(--accent);
-    color: white;
-    border-color: var(--accent);
-}
+.social-links a:hover { /* Стили при наведении курсора на иконку */
+    transform: translateY(-3px); /* Приподнимаем кнопку вверх на 3 пикселя */
+    box-shadow: 0 10px 20px rgba(46, 26, 101, 0.15); /* Усиливаем тень (эффект объема) */
+    background-color: var(--accent); /* Меняем фон кнопки на фиолетовый */
+    color: white; /* Меняем цвет иконки на белый */
+    border-color: var(--accent); /* Делаем обводку в тон фона */
+} /* Конец стилей при наведении */
 
-/* --- HERO СЕКЦИЯ --- */
-.hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 60px;
-    margin-bottom: 100px;
-}
+.hero { /* Главный экран (Hero) */
+    display: flex; /* Используем Flexbox для расположения текста и фото в ряд */
+    align-items: center; /* Выравниваем элементы по центру по вертикали */
+    justify-content: space-between; /* Распределяем элементы по краям */
+    gap: 60px; /* Расстояние между текстом и фото */
+    margin-bottom: 100px; /* Отступ снизу до следующей секции */
+} /* Конец стилей главного экрана */
 
-.hero-text {
-    flex: 1;
-}
+.hero-text { /* Блок с текстом на главном экране */
+    flex: 1; /* Позволяем блоку занимать все доступное пространство слева */
+} /* Конец стилей текстового блока */
 
-.hero-text h1 {
-    color: var(--title);
-    font-size: 3.5rem;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-top: 0;
-    margin-bottom: 24px;
-    letter-spacing: -1px;
-}
+.hero-text h1 { /* Главный заголовок H1 */
+    color: var(--title); /* Используем цвет заголовков из переменной */
+    font-size: 3.5rem; /* Очень крупный размер шрифта */
+    font-weight: 800; /* Максимально жирное начертание */
+    line-height: 1.1; /* Плотный межстрочный интервал */
+    margin-top: 0; /* Убираем отступ сверху */
+    margin-bottom: 24px; /* Отступ снизу до подзаголовка */
+    letter-spacing: -1px; /* Немного сжимаем расстояние между буквами */
+} /* Конец стилей заголовка H1 */
 
-.hero-text p {
-    font-size: 1.2rem;
-    margin-bottom: 40px;
-    max-width: 500px;
-}
+.hero-text p { /* Подзаголовок на главном экране */
+    font-size: 1.2rem; /* Увеличенный размер текста */
+    margin-bottom: 40px; /* Отступ снизу до кнопки */
+    max-width: 500px; /* Ограничиваем ширину текста */
+} /* Конец стилей подзаголовка */
 
-.hero-image {
-    flex: 0 0 400px;
-}
+.hero-image { /* Блок с фотографией */
+    flex: 0 0 400px; /* Фиксируем ширину блока с фото ровно в 400 пикселей */
+} /* Конец стилей блока с фото */
 
-.hero-image img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 32px;
-    box-shadow: 0 20px 40px rgba(46, 26, 101, 0.15);
-}
+.hero-image img { /* Стили для самой картинки */
+    width: 100%; /* Картинка занимает 100% ширины своего родительского блока */
+    height: auto; /* Высота подстраивается автоматически */
+    aspect-ratio: 1 / 1; /* Принудительно делаем изображение квадратным */
+    object-fit: cover; /* Обрезаем края фото, чтобы не искажалось */
+    border-radius: 32px; /* Сильно скругляем углы у фотографии */
+    box-shadow: 0 20px 40px rgba(46, 26, 101, 0.15); /* Глубокая мягкая тень под фото */
+} /* Конец стилей картинки */
 
-/* --- КНОПКА --- */
-.btn {
-    display: inline-block;
-    background-color: var(--accent);
-    color: white;
-    padding: 18px 36px;
-    border-radius: 24px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1.1rem;
-    transition: all 0.3s ease;
-    box-shadow: 0 8px 20px rgba(115, 90, 226, 0.3);
-}
+.btn { /* Стили для кнопки "Связаться со мной" */
+    display: inline-block; /* Отображаем как строчно-блочный элемент */
+    background-color: var(--accent); /* Фиолетовый фон кнопки */
+    color: white; /* Белый цвет текста */
+    padding: 18px 36px; /* Внутренние отступы */
+    border-radius: 24px; /* Скругляем углы кнопки */
+    text-decoration: none; /* Убираем подчеркивание (так как это ссылка) */
+    font-weight: 600; /* Полужирный шрифт */
+    font-size: 1.1rem; /* Увеличенный размер шрифта */
+    transition: all 0.3s ease; /* Плавная анимация при наведении */
+    box-shadow: 0 8px 20px rgba(115, 90, 226, 0.3); /* Фиолетовая тень под кнопкой */
+} /* Конец стилей кнопки */
 
-.btn:hover {
-    background-color: var(--accent-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 25px rgba(115, 90, 226, 0.4);
-}
+.btn:hover { /* Стили при наведении на кнопку */
+    background-color: var(--accent-hover); /* Меняем фон на более темный фиолетовый */
+    transform: translateY(-2px); /* Кнопка немного подпрыгивает вверх */
+    box-shadow: 0 12px 25px rgba(115, 90, 226, 0.4); /* Усиливаем тень */
+} /* Конец стилей при наведении на кнопку */
 
-/* --- ОБЩИЕ СТИЛИ ДЛЯ СЕКЦИЙ --- */
-section {
-    margin-bottom: 80px;
-}
+section { /* Стили для всех секций на сайте */
+    margin-bottom: 80px; /* Отступ снизу между секциями */
+} /* Конец стилей секций */
 
-h2 {
-    color: var(--title);
-    font-size: 2.2rem;
-    font-weight: 800;
-    margin-bottom: 40px;
-    letter-spacing: -0.5px;
-}
+h2 { /* Стили для заголовков секций */
+    color: var(--title); /* Цвет из переменной */
+    font-size: 2.2rem; /* Размер шрифта */
+    font-weight: 800; /* Жирное начертание */
+    margin-bottom: 40px; /* Отступ снизу */
+    letter-spacing: -0.5px; /* Легкое сжатие букв */
+} /* Конец стилей заголовков H2 */
 
-/* --- СЕТКА КАРТОЧЕК --- */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
-}
+.grid { /* Сетка для карточек */
+    display: grid; /* Используем CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Создаем колонки, которые подстраиваются под ширину экрана */
+    gap: 30px; /* Расстояние между карточками */
+} /* Конец стилей сетки */
 
-.card {
-    background: var(--card-bg);
-    padding: 40px;
-    border-radius: 24px;
-    box-shadow: 0 10px 30px rgba(46, 26, 101, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    border: 1px solid rgba(115, 90, 226, 0.05);
-}
+.card { /* Стили для самих карточек */
+    background: var(--card-bg); /* Белый фон карточки */
+    padding: 40px; /* Внутренние отступы */
+    border-radius: 24px; /* Скругленные углы */
+    box-shadow: 0 10px 30px rgba(46, 26, 101, 0.05); /* Легкая мягкая тень */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Плавная анимация */
+    border: 1px solid rgba(115, 90, 226, 0.05); /* Едва заметная фиолетовая обводка */
+} /* Конец стилей карточки */
 
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(46, 26, 101, 0.1);
-}
+.card:hover { /* Стили при наведении на карточку */
+    transform: translateY(-5px); /* Карточка приподнимается вверх */
+    box-shadow: 0 15px 40px rgba(46, 26, 101, 0.1); /* Тень становится более выраженной */
+} /* Конец стилей при наведении на карточку */
 
-.card h3 {
-    color: var(--title);
-    font-size: 1.4rem;
-    margin-top: 0;
-    margin-bottom: 15px;
-    line-height: 1.3;
-}
+.card h3 { /* Заголовки внутри карточек */
+    color: var(--title); /* Цвет заголовка */
+    font-size: 1.4rem; /* Размер шрифта */
+    margin-top: 0; /* Убираем отступ сверху */
+    margin-bottom: 15px; /* Отступ снизу */
+    line-height: 1.3; /* Межстрочный интервал */
+} /* Конец стилей заголовков внутри карточек */
 
-.card p {
-    margin-bottom: 15px;
-}
+.card p { /* Абзацы текста внутри карточек */
+    margin-bottom: 15px; /* Отступ снизу между абзацами */
+} /* Конец стилей абзацев в карточках */
 
-.card strong {
-    color: var(--title);
-}
+.card strong { /* Жирный текст (например, "Результат:") */
+    color: var(--title); /* Используем цвет заголовков */
+} /* Конец стилей жирного текста */
 
-.about-text {
-    font-size: 1.2rem;
-    max-width: 800px;
-    margin-bottom: 60px;
-    padding: 40px;
-    background: var(--card-bg);
-    border-radius: 24px;
-    box-shadow: 0 10px 30px rgba(46, 26, 101, 0.05);
-}
+.about-text { /* Блок с текстом "Обо мне" */
+    font-size: 1.2rem; /* Увеличенный размер шрифта */
+    max-width: 800px; /* Ограничиваем ширину текста */
+    margin-bottom: 60px; /* Отступ снизу */
+    padding: 40px; /* Внутренние отступы */
+    background: var(--card-bg); /* Белый фон */
+    border-radius: 24px; /* Скругленные углы */
+    box-shadow: 0 10px 30px rgba(46, 26, 101, 0.05); /* Легкая мягкая тень */
+} /* Конец стилей блока "Обо мне" */
 
-/* --- АДАПТИВНОСТЬ (Мобильные телефоны) --- */
-@media (max-width: 1000px) {
-    .social-links {
-        position: static;
-        flex-direction: row;
-        transform: none;
-        justify-content: center;
-        margin-top: 40px;
-        margin-bottom: -20px;
-        gap: 15px;
-    }
-}
+@media (max-width: 1000px) { /* Медиа-запрос для планшетов (до 1000px) */
+    .social-links { /* Меняем стили для блока соцсетей */
+        position: static; /* Отменяем фиксацию */
+        flex-direction: row; /* Иконки выстраиваются в ряд (горизонтально) */
+        transform: none; /* Убираем смещение */
+        justify-content: center; /* Центрируем иконки по горизонтали */
+        margin-top: 40px; /* Отступ сверху */
+        margin-bottom: -20px; /* Отрицательный отступ снизу */
+        gap: 15px; /* Расстояние между иконками */
+    } /* Конец стилей соцсетей для планшетов */
+} /* Конец медиа-запроса для планшетов */
 
-@media (max-width: 900px) {
-    .hero {
-        flex-direction: column-reverse;
-        text-align: center;
-        gap: 40px;
-        margin-bottom: 60px;
-    }
+@media (max-width: 900px) { /* Медиа-запрос для смартфонов (до 900px) */
+    .hero { /* Меняем главный экран */
+        flex-direction: column-reverse; /* Ставим элементы в колонку, фото сверху */
+        text-align: center; /* Выравниваем текст по центру */
+        gap: 40px; /* Расстояние между фото и текстом */
+        margin-bottom: 60px; /* Уменьшаем отступ снизу */
+    } /* Конец стилей главного экрана для смартфонов */
     
-    .hero-text p {
-        margin: 0 auto 40px auto;
-    }
+    .hero-text p { /* Подзаголовок на смартфонах */
+        margin: 0 auto 40px auto; /* Центрируем абзац */
+    } /* Конец стилей подзаголовка */
 
-    .hero-image {
-        flex: 0 0 auto;
-        width: 100%;
-        max-width: 350px;
-    }
+    .hero-image { /* Блок с фото на смартфонах */
+        flex: 0 0 auto; /* Отменяем фиксированную ширину */
+        width: 100%; /* Ширина 100% */
+        max-width: 350px; /* Но не больше 350 пикселей */
+    } /* Конец стилей блока с фото */
 
-    .hero-text h1 {
-        font-size: 2.5rem;
-    }
+    .hero-text h1 { /* Главный заголовок на смартфонах */
+        font-size: 2.5rem; /* Уменьшаем размер шрифта */
+    } /* Конец стилей заголовка */
     
-    .card {
-        padding: 30px;
-    }
-}
+    .card { /* Карточки на смартфонах */
+        padding: 30px; /* Уменьшаем внутренние отступы */
+    } /* Конец стилей карточек */
+} /* Конец медиа-запроса для смартфонов */

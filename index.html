@@ -5,45 +5,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Бизнес-аналитик | Портфолио</title>
     
-    <!-- Подключение шрифта Manrope -->
+    <!-- Шрифт Manrope -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
     
-    <!-- Подключение иконок FontAwesome -->
+    <!-- Иконки FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Подключение внешнего файла со стилями -->
+    <!-- Ваши стили -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- БЛОК С ИКОНКАМИ СОЦСЕТЕЙ -->
+    <!-- БЛОК С ИКОНКАМИ (слева) -->
     <div class="social-links">
-        <!-- Замените # на реальные ссылки на ваши профили -->
-        <a href="#" target="_blank" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
-        <a href="#" target="_blank" title="VK"><i class="fab fa-vk"></i></a>
-        <a href="#" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        <a href="#" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <!-- MAX (Мессенджер) -->
+        <a href="#" target="_blank" title="MAX">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 13.5h-2v-4l-1.5 3-1.5-3v4h-2v-7h2l1.5 3 1.5-3h2v7z"/>
+            </svg>
+        </a>
+        
+        <!-- Telegram -->
+        <a href="https://t.me/ваш_ник" target="_blank" title="Telegram">
+            <i class="fab fa-telegram-plane"></i>
+        </a>
+        
+        <!-- Почта (Email) -->
+        <!-- Обязательно замените your@email.com на вашу реальную почту -->
+        <a href="mailto:your@email.com" title="Написать на почту">
+            <i class="fas fa-envelope"></i>
+        </a>
     </div>
 
     <div class="container">
         
-        <!-- ГЛАВНЫЙ ЭКРАН -->
         <section class="hero">
             <div class="hero-text">
                 <h1>Бизнес-аналитик с 20-летним опытом в телекоме</h1>
                 <p>Помогаю принимать решения на основе данных. Специализируюсь на BI-аналитике и финансовом моделировании.</p>
-                <!-- Не забудьте заменить ссылку ниже на свой Telegram или почту -->
                 <a href="https://t.me/ваш_ник" target="_blank" class="btn">Связаться со мной</a>
             </div>
             <div class="hero-image">
-                <!-- Путь к вашему фото -->
                 <img src="assets/images/my-photo.webp" alt="Мое фото">
             </div>
         </section>
 
-        <!-- ОБО МНЕ -->
         <section>
             <h2>Обо мне</h2>
             <div class="about-text">
@@ -51,7 +59,6 @@
             </div>
         </section>
 
-        <!-- КОМПЕТЕНЦИИ -->
         <section>
             <h2>Ключевые компетенции</h2>
             <div class="grid">
@@ -70,25 +77,19 @@
             </div>
         </section>
 
-        <!-- ПРОЕКТЫ -->
         <section>
             <h2>Избранные проекты</h2>
             <div class="grid">
-                
-                <!-- ПРОЕКТ 1 -->
                 <div class="card">
                     <h3>Единая BI-панель для руководства телеком-оператора</h3>
                     <p>Собрал и визуализировал данные из 5 разрозненных систем в единый дашборд. Сократил время подготовки еженедельной отчетности с 2 дней до 15 минут. Внедрил систему алертов по отклонениям ключевых метрик (ARPU, Churn Rate).</p>
                     <p><strong>Результат:</strong> Руководство получило инструмент для принятия решений в реальном времени.</p>
                 </div>
-
-                <!-- ПРОЕКТ 2 -->
                 <div class="card">
                     <h3>Финансовая модель запуска нового продукта (B2B-сервис)</h3>
                     <p>Разработал трехлетнюю финансовую модель для оценки запуска нового продукта на рынке B2B. Провел анализ чувствительности и сценарное планирование (пессимистичный, базовый, оптимистичный). Обосновал точку безубыточности.</p>
                     <p><strong>Результат:</strong> Модель была защищена перед инвестиционным комитетом и легла в основу бизнес-плана.</p>
                 </div>
-
             </div>
         </section>
 

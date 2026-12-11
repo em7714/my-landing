@@ -1,264 +1,614 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Елена Мордвинова | Бизнес-аналитик</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+:root {
+    --bg: #faf9ff;
+    --accent: hsl(250, 63%, 49%);
+    --accent-hover: #5a47b5;
+    --text: #565164;
+    --title: #211d2e;
+    --card-bg: #ffffff;
+}
 
-    <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
-    <header class="header">
-        <div class="nav-container">
-            <nav class="nav">
-                <a href="#home" class="nav-link active">Главная</a>
-                <a href="#about" class="nav-link">Обо мне</a>
-                <a href="#skills" class="nav-link">Компетенции</a>
-                <a href="#projects" class="nav-link">Проекты</a>
-                <a href="#contact" class="nav-link">Контакты</a>
-            </nav>
-        </div>
-    </header>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-    <!-- ПЛАВАЮЩИЕ ИКОНКИ (СЛЕВА) -->
-    <div class="social-links">
-        <a href="#" target="_blank" title="MAX">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 13.5h-2v-4l-1.5 3-1.5-3v4h-2v-7h2l1.5 3 1.5-3h2v7z"/>
-            </svg>
-        </a>
-        <a href="https://t.me/ваш_ник" target="_blank" title="Telegram">
-            <i class="fab fa-telegram-plane"></i>
-        </a>
-        <a href="mailto:your@email.com" title="Написать на почту">
-            <i class="fas fa-envelope"></i>
-        </a>
-    </div>
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 85% 10%, rgba(115, 90, 226, 0.12) 0%, transparent 40%);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
 
-    <!-- КНОПКА "НАВЕРХ" -->
-    <a href="#home" class="scroll-to-top" id="scrollTop" title="Наверх">
-        <i class="fas fa-arrow-up"></i>
-    </a>
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
 
-    <div class="container">
-        
-        <!-- ГЛАВНЫЙ ЭКРАН -->
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <p class="eyebrow">БИЗНЕС-АНАЛИТИК, АНАЛИТИК ДАННЫХ, РУКОВОДИТЕЛЬ ПРОЕКТОВ</p>
-                    <h1>
-                        <span class="name-light">Елена</span><br>
-                        <span class="name-dark">Мордвинова</span>
-                    </h1>
-                    <p class="hero-desc">Помогаю принимать решения на основе данных. Специализируюсь на BI-аналитике и финансовом моделировании.</p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn">Посмотреть проекты</a>
-                        <a href="#contact" class="btn btn-outline">Обсудить задачу</a>
-                    </div>
-                    <a href="#about" class="more-about">
-                        <i class="far fa-arrow-alt-circle-down"></i> Больше обо мне
-                    </a>
-                </div>
-                <div class="hero-image">
-                    <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
-                </div>
-            </div>
-        </section>
+/* НАВИГАЦИЯ */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(250, 249, 255, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(115, 90, 226, 0.08);
+}
 
-        <!-- СЕКЦИЯ "ОБО МНЕ" -->
-        <section id="about" class="section about-layout">
-            <div class="about-left">
-                <img src="assets/images/my-photo.webp" alt="Елена Мордвинова" class="about-img">
-            </div>
-            <div class="about-right">
-                <h2>Обо мне</h2>
-                <p class="about-desc">Более 20 лет я работаю в сфере телекоммуникаций, превращая сложные данные в понятные бизнес-показатели. Прошла путь от специалиста до руководителя проектов. Моя главная задача — не просто построить отчет, а найти в цифрах ответы на вопросы, которые помогают бизнесу расти. Умею говорить на одном языке с технарями и финансистами.</p>
-                <p class="about-desc">Этот опыт я использую в аналитике и консалтинге. На встрече разбираю рабочие задачи, нахожу узкие места в процессах и предлагаю решения, которые приносят измеримый результат.</p>
-                
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <div class="stat-number">20 лет</div>
-                        <div class="stat-label">в телекоме</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">15+</div>
-                        <div class="stat-label">успешных проектов</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">5+</div>
-                        <div class="stat-label">лет в BI-аналитике</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number">10+</div>
-                        <div class="stat-label">финансовых моделей</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        <!-- СЕКЦИЯ "КОМПЕТЕНЦИИ" -->
-        <section id="skills" class="section">
-            <h2>Ключевые компетенции</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>BI и визуализация данных</h3>
-                    <p>Построение дашбордов и отчетности для руководства. Помогаю увидеть картину целиком, а не разрозненные цифры. Настройка алертов по отклонениям метрик.</p>
-                </div>
-                <div class="card">
-                    <h3>Финансовое моделирование</h3>
-                    <p>Разработка и аудит финансовых моделей (P&L, Cash Flow, Unit-экономика). Оценка инвестиционных проектов и сценариев «что будет, если».</p>
-                </div>
-                <div class="card">
-                    <h3>Бизнес-анализ и требования</h3>
-                    <p>Сбор, формализация и приоритизация требований. Перевод бизнес-задач в четкие технические задания для команд разработки.</p>
-                </div>
-            </div>
-        </section>
+.nav {
+    display: flex;
+    gap: 36px;
+}
 
-        <!-- СЕКЦИЯ "ПРОЕКТЫ" -->
-        <section id="projects" class="section">
-            <h2>Избранные проекты</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>Единая BI-панель для руководства телеком-оператора</h3>
-                    <p>Собрала и визуализировала данные из 5 разрозненных систем в единый дашборд. Сократила время подготовки еженедельной отчетности с 2 дней до 15 минут. Внедрила систему алертов по отклонениям ключевых метрик (ARPU, Churn Rate).</p>
-                    <p><strong>Результат:</strong> Руководство получило инструмент для принятия решений в реальном времени.</p>
-                </div>
-                <div class="card">
-                    <h3>Финансовая модель запуска нового продукта (B2B-сервис)</h3>
-                    <p>Разработала трехлетнюю финансовую модель для оценки запуска нового продукта на рынке B2B. Провела анализ чувствительности и сценарное планирование (пессимистичный, базовый, оптимистичный). Обосновала точку безубыточности.</p>
-                    <p><strong>Результат:</strong> Модель была защищена перед инвестиционным комитетом и легла в основу бизнес-плана.</p>
-                </div>
-            </div>
-        </section>
+.nav-link {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
 
-        <!-- СЕКЦИЯ "КАК ПРОХОДИТ РАБОТА" -->
-        <section id="process" class="section">
-            <h2>Как проходит работа</h2>
-            <div class="process-grid">
-                <div class="process-card">
-                    <div class="process-num">1</div>
-                    <h3>Знакомство и запрос</h3>
-                    <p>Уточняем, что вас сейчас беспокоит или какую задачу нужно решить, и договариваемся о формате встречи.</p>
-                </div>
-                <div class="process-card">
-                    <div class="process-num">2</div>
-                    <h3>Разбор и ресурсы</h3>
-                    <p>Смотрим на данные, находим узкие места и определяем, на какие ресурсы и инструменты вы уже можете опереться.</p>
-                </div>
-                <div class="process-card">
-                    <div class="process-num">3</div>
-                    <h3>Первые шаги</h3>
-                    <p>Намечаем первые действия и решения, которые вы сможете внедрить самостоятельно после встречи.</p>
-                </div>
-                <div class="process-card">
-                    <div class="process-num">4</div>
-                    <h3>После встреч</h3>
-                    <p>Подводим итог, закрепляем результат и возвращаемся к тому, что помогает вам сохранять ощущение опоры.</p>
-                </div>
-            </div>
-        </section>
+.nav-link:hover, .nav-link.active {
+    color: var(--accent);
+    font-weight: 700;
+}
 
-        <!-- СЕКЦИЯ "ОБРАЗОВАНИЕ И КВАЛИФИКАЦИИ" -->
-        <section id="education" class="section">
-            <h2>Образование и квалификации</h2>
-            <div class="education-grid">
-                <div class="edu-column">
-                    <h3>Высшее образование</h3>
-                    <div class="edu-item">
-                        <div class="edu-year">20XX</div>
-                        <div class="edu-title">Магистратура · ВУЗ</div>
-                        <div class="edu-desc">Специальность, диплом с отличием</div>
-                    </div>
-                    <div class="edu-item">
-                        <div class="edu-year">20XX</div>
-                        <div class="edu-title">Бакалавриат · ВУЗ</div>
-                        <div class="edu-desc">Специальность, диплом с отличием</div>
-                    </div>
-                </div>
-                <div class="edu-column">
-                    <h3>Курсы и сертификации</h3>
-                    <div class="edu-item">
-                        <div class="edu-year">20XX</div>
-                        <div class="edu-title">Название курса</div>
-                        <div class="edu-desc">Организация, выдавшая сертификат</div>
-                    </div>
-                    <div class="edu-item">
-                        <div class="edu-year">20XX</div>
-                        <div class="edu-title">Название курса</div>
-                        <div class="edu-desc">Организация, выдавшая сертификат</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+/* ГЛАВНЫЙ ЭКРАН */
+.hero {
+    height: 100vh;
+    padding-top: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        <!-- СЕКЦИЯ "СВЯЗАТЬСЯ СО МНОЙ" -->
-        <section id="contact" class="section">
-            <div class="contact-block">
-                <div class="contact-left">
-                    <h2>Связаться со мной</h2>
-                    <p>Напишите мне на почту или в Telegram либо позвоните. Буду рада помочь с решением вашей задачи!</p>
-                    <div class="contact-info">
-                        <div class="contact-row">
-                            <i class="fas fa-envelope"></i>
-                            <span>Почта</span>
-                            <a href="mailto:your@email.com">your@email.com</a>
-                        </div>
-                        <div class="contact-row">
-                            <i class="fab fa-telegram-plane"></i>
-                            <span>Telegram</span>
-                            <a href="https://t.me/ваш_ник" target="_blank">@ваш_ник</a>
-                        </div>
-                        <div class="contact-row">
-                            <i class="fas fa-phone"></i>
-                            <span>Телефон</span>
-                            <a href="tel:+70000000000">+7 (000) 000-00-00</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-right">
-                    <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
-                </div>
-            </div>
-        </section>
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    width: 100%;
+}
 
-    </div>
+.hero-text {
+    flex: 1;
+    max-width: 600px;
+}
 
-    <!-- СКРИПТ ДЛЯ ПОДСВЕТКИ МЕНЮ И КНОПКИ "НАВЕРХ" -->
-    <script>
-        const sections = document.querySelectorAll("section");
-        const navLinks = document.querySelectorAll(".nav-link");
-        const scrollTopBtn = document.getElementById("scrollTop");
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+}
 
-        window.addEventListener("scroll", () => {
-            let current = "";
-            sections.forEach((section) => {
-                const sectionTop = section.offsetTop;
-                if (scrollY >= sectionTop - 150) {
-                    current = section.getAttribute("id");
-                }
-            });
+.hero-text h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
 
-            navLinks.forEach((link) => {
-                link.classList.remove("active");
-                if (link.getAttribute("href") === `#${current}`) {
-                    link.classList.add("active");
-                }
-            });
+.name-light {
+    color: #9e9ba5;
+}
 
-            if (window.scrollY > 300) {
-                scrollTopBtn.classList.add("visible");
-            } else {
-                scrollTopBtn.classList.remove("visible");
-            }
-        });
-    </script>
-</body>
-</html>
+.name-dark {
+    color: var(--accent);
+}
+
+.hero-desc {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: var(--text);
+    max-width: 480px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.more-about {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent);
+    background-color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(46, 26, 101, 0.05);
+    border: 1px solid #e8e4f5;
+}
+
+.more-about i {
+    font-size: 1.1rem;
+}
+
+.more-about:hover {
+    background-color: var(--accent);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(115, 90, 226, 0.2);
+}
+
+.hero-image {
+    flex: 0 0 400px;
+    width: 400px;
+    height: 450px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(46, 26, 101, 0.15);
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 8px solid var(--accent);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ИКОНКИ СОЦСЕТЕЙ */
+.social-links {
+    position: fixed;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 100;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background-color: #ffffff;
+    border: 1px solid #e8e4f5;
+    border-radius: 16px;
+    color: var(--accent);
+    font-size: 1.3rem;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(46, 26, 101, 0.03);
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(46, 26, 101, 0.15);
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+/* СЕКЦИЯ "ОБО МНЕ" */
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(46, 26, 101, 0.1);
+    display: block;
+}
+
+.about-right h2 {
+    margin-bottom: 24px;
+}
+
+.about-desc {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 40px 0;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--title);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text);
+}
+
+/* СЕКЦИЯ "КАК ПРОХОДИТ РАБОТА" */
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.process-card {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(46, 26, 101, 0.04);
+    border: 1px solid rgba(115, 90, 226, 0.05);
+    position: relative;
+}
+
+.process-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(115, 90, 226, 0.1);
+    color: var(--accent);
+    border-radius: 50%;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.process-card h3 {
+    color: var(--title);
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+/* СЕКЦИЯ "ОБРАЗОВАНИЕ" */
+.education-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 40px;
+}
+
+.edu-column h3 {
+    font-size: 1.4rem;
+    color: var(--title);
+    margin-bottom: 24px;
+}
+
+.edu-item {
+    margin-bottom: 32px;
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid rgba(115, 90, 226, 0.2);
+}
+
+.edu-item::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent);
+    border-radius: 50%;
+}
+
+.edu-year {
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.edu-title {
+    font-weight: 700;
+    color: var(--title);
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.edu-desc {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+/* КНОПКИ */
+.btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 24px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(115, 90, 226, 0.25);
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(115, 90, 226, 0.35);
+}
+
+.btn-outline {
+    background-color: #ffffff;
+    color: var(--accent);
+    border: 2px solid rgba(115, 90, 226, 0.2);
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    background-color: rgba(115, 90, 226, 0.05);
+    color: var(--accent);
+    box-shadow: none;
+}
+
+/* СЕКЦИИ */
+.section {
+    margin-bottom: 100px;
+    scroll-margin-top: 90px;
+}
+
+h2 {
+    color: var(--title);
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 32px;
+    letter-spacing: -0.5px;
+}
+
+/* КАРТОЧКИ И СЕТКА */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(46, 26, 101, 0.04);
+    border: 1px solid rgba(115, 90, 226, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(46, 26, 101, 0.08);
+}
+
+.card h3 {
+    color: var(--title);
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.card p {
+    margin-bottom: 12px;
+}
+
+.card strong {
+    color: var(--title);
+}
+
+/* СЕКЦИЯ "СВЯЗАТЬСЯ СО МНОЙ" */
+.contact-block {
+    display: flex;
+    background-color: #4a1a2e;
+    border-radius: 32px;
+    overflow: hidden;
+    color: white;
+}
+
+.contact-left {
+    padding: 60px;
+    flex: 1;
+}
+
+.contact-left h2 {
+    color: white;
+    margin-bottom: 16px;
+}
+
+.contact-left p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 40px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-row i {
+    color: #e8a49e;
+    font-size: 1.2rem;
+    width: 24px;
+}
+
+.contact-row span {
+    font-weight: 600;
+    width: 100px;
+}
+
+.contact-row a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.contact-right {
+    flex: 0 0 400px;
+}
+
+.contact-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* КНОПКА "НАВЕРХ" */
+.scroll-to-top {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    background-color: #ffffff;
+    border: 1px solid #e8e4f5;
+    border-radius: 16px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(46, 26, 101, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-to-top:hover {
+    background-color: var(--accent);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 1024px) {
+    .social-links {
+        left: 20px;
+    }
+    .hero-image {
+        flex: 0 0 320px;
+        width: 320px;
+        height: 360px;
+    }
+    .contact-right {
+        flex: 0 0 300px;
+    }
+}
+
+@media (max-width: 900px) {
+    .nav {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-link {
+        font-size: 0.85rem;
+    }
+    .hero {
+        height: auto;
+        padding-top: 120px;
+        padding-bottom: 60px;
+    }
+    .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 40px;
+    }
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+    .hero-desc {
+        margin: 0 auto 30px auto;
+    }
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .hero-image {
+        flex: 0 0 auto;
+        width: 280px;
+        height: 320px;
+    }
+    .social-links {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        transform: none;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        order: 2;
+    }
+    .about-layout, .education-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-block {
+        flex-direction: column;
+    }
+    .contact-right {
+        flex: 0 0 300px;
+        order: -1;
+    }
+    .contact-left {
+        padding: 40px 20px;
+    }
+    .contact-row {
+        flex-wrap: wrap;
+    }
+    .contact-row span {
+        width: auto;
+    }
+}

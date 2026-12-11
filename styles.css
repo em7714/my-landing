@@ -1,43 +1,45 @@
-:root {
-    --bg: #faf9ff;
-    --accent: hsl(250, 63%, 49%);
-    --accent-hover: #5a47b5;
-    --text: #565164;
-    --title: #211d2e;
-    --card-bg: #ffffff;
+:root { /* Глобальные переменные */
+    --bg: #faf9ff; /* Фоновый цвет */
+    --accent: hsl(250, 63%, 49%); /* Основной фиолетовый */
+    --accent-hover: #5a47b5; /* Фиолетовый при наведении */
+    --text: #565164; /* Цвет текста */
+    --title: #211d2e; /* Цвет заголовков (темно-серый) */
+    --card-bg: #ffffff; /* Белый фон карточек */
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+* { /* Сброс стилей */
+    box-sizing: border-box; /* Учет границ в ширине */
+    margin: 0; /* Убираем отступы */
+    padding: 0; /* Убираем поля */
 }
 
-body {
-    font-family: 'Manrope', sans-serif;
-    background-color: var(--bg);
-    background-image: radial-gradient(circle at 85% 10%, rgba(115, 90, 226, 0.12) 0%, transparent 40%);
-    color: var(--text);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+body { /* Стили тела сайта */
+    font-family: 'Manrope', sans-serif; /* Шрифт */
+    background-color: var(--bg); /* Фон */
+    background-image: radial-gradient(circle at 85% 10%, rgba(115, 90, 226, 0.12) 0%, transparent 40%); /* Градиент */
+    color: var(--text); /* Цвет текста */
+    line-height: 1.6; /* Межстрочный интервал */
+    -webkit-font-smoothing: antialiased; /* Сглаживание шрифтов */
 }
 
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 20px;
+.container { /* Основной контейнер */
+    max-width: 1100px; /* Максимальная ширина */
+    margin: 0 auto; /* Центрирование */
+    padding: 0 20px; /* Боковые отступы */
 }
 
-/* НАВИГАЦИЯ */
+/* ========================================== */
+/* ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ                   */
+/* ========================================== */
 .header {
-    position: fixed;
+    position: fixed; /* Фиксация при скролле */
     top: 0;
     left: 0;
     width: 100%;
-    background-color: rgba(250, 249, 255, 0.85);
-    backdrop-filter: blur(12px);
-    z-index: 1000;
-    border-bottom: 1px solid rgba(115, 90, 226, 0.08);
+    background-color: rgba(250, 249, 255, 0.85); /* Полупрозрачный фон */
+    backdrop-filter: blur(12px); /* Размытие заднего фона */
+    z-index: 1000; /* Поверх всех элементов */
+    border-bottom: 1px solid rgba(115, 90, 226, 0.08); /* Легкая нижняя обводка */
 }
 
 .nav-container {
@@ -52,7 +54,7 @@ body {
 
 .nav {
     display: flex;
-    gap: 36px;
+    gap: 36px; /* Расстояние между ссылками */
 }
 
 .nav-link {
@@ -68,9 +70,11 @@ body {
     font-weight: 700;
 }
 
-/* ГЛАВНЫЙ ЭКРАН */
+/* ========================================== */
+/* ГЛАВНЫЙ ЭКРАН (HERO) - НА ВЕСЬ ЭКРАН       */
+/* ========================================== */
 .hero {
-    height: 100vh;
+    height: 100vh; /* Высота ровно 100% экрана */
     padding-top: 80px;
     display: flex;
     align-items: center;
@@ -90,16 +94,16 @@ body {
     max-width: 600px;
 }
 
-.eyebrow {
+.eyebrow { /* Надзаголовок */
     color: var(--accent);
     font-size: 0.85rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.15em; /* Разрядка букв */
     margin-bottom: 24px;
 }
 
-.hero-text h1 {
+.hero-text h1 { /* Имя и фамилия */
     font-size: 4rem;
     font-weight: 800;
     line-height: 1.1;
@@ -108,11 +112,11 @@ body {
 }
 
 .name-light {
-    color: #9e9ba5;
+    color: #9e9ba5; /* Светло-серый для "Елена" */
 }
 
 .name-dark {
-    color: var(--accent);
+    color: var(--accent); /* Фиолетовый для "Мордвинова" (как бизнес-аналитик) */
 }
 
 .hero-desc {
@@ -128,7 +132,7 @@ body {
     margin-bottom: 32px;
 }
 
-.more-about {
+.more-about { /* Кнопка "Больше обо мне" */
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -155,27 +159,50 @@ body {
     box-shadow: 0 8px 20px rgba(115, 90, 226, 0.2);
 }
 
+/* ========================================== */
+/* ФОТО В HERO (ДВОЙНАЯ РАМКА)                */
+/* ========================================== */
 .hero-image {
     flex: 0 0 400px;
     width: 400px;
     height: 450px;
+    position: relative; /* Важно для псевдоэлемента */
+    z-index: 1;
+}
+
+/* Задняя (фиолетовая) рамка со смещением */
+.hero-image::before {
+    content: '';
+    position: absolute;
+    top: 15px; /* Сдвиг вниз */
+    left: 15px; /* Сдвиг вправо */
+    width: 100%;
+    height: 100%;
+    border: 6px solid var(--accent); /* Толщина рамки */
+    border-radius: 32px; /* Скругление */
+    z-index: -1; /* Уводим назад */
+}
+
+/* Передняя часть с фото */
+.hero-image-inner {
+    width: 100%;
+    height: 100%;
     border-radius: 32px;
     overflow: hidden;
-    box-shadow: 0 20px 40px rgba(46, 26, 101, 0.15);
     background-color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 8px solid var(--accent);
+    border: 4px solid #ffffff; /* Белая рамка вокруг фото */
+    box-shadow: 0 20px 40px rgba(46, 26, 101, 0.15); /* Тень */
 }
 
 .hero-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* Заполнение без искажений */
 }
 
-/* ИКОНКИ СОЦСЕТЕЙ */
+/* ========================================== */
+/* ИКОНКИ СОЦСЕТЕЙ (СЛЕВА)                    */
+/* ========================================== */
 .social-links {
     position: fixed;
     left: 40px;
@@ -211,7 +238,9 @@ body {
     border-color: var(--accent);
 }
 
-/* СЕКЦИЯ "ОБО МНЕ" */
+/* ========================================== */
+/* СЕКЦИЯ "ОБО МНЕ"                           */
+/* ========================================== */
 .about-layout {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
@@ -261,7 +290,9 @@ body {
     color: var(--text);
 }
 
-/* СЕКЦИЯ "КАК ПРОХОДИТ РАБОТА" */
+/* ========================================== */
+/* СЕКЦИЯ "КАК ПРОХОДИТ РАБОТА"               */
+/* ========================================== */
 .process-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -297,7 +328,9 @@ body {
     margin-bottom: 12px;
 }
 
-/* СЕКЦИЯ "ОБРАЗОВАНИЕ" */
+/* ========================================== */
+/* СЕКЦИЯ "ОБРАЗОВАНИЕ"                       */
+/* ========================================== */
 .education-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -348,7 +381,9 @@ body {
     color: var(--text);
 }
 
-/* КНОПКИ */
+/* ========================================== */
+/* КНОПКИ                                     */
+/* ========================================== */
 .btn {
     display: inline-block;
     background-color: var(--accent);
@@ -385,7 +420,9 @@ body {
     box-shadow: none;
 }
 
-/* СЕКЦИИ */
+/* ========================================== */
+/* СЕКЦИИ                                     */
+/* ========================================== */
 .section {
     margin-bottom: 100px;
     scroll-margin-top: 90px;
@@ -399,7 +436,9 @@ h2 {
     letter-spacing: -0.5px;
 }
 
-/* КАРТОЧКИ И СЕТКА */
+/* ========================================== */
+/* КАРТОЧКИ И СЕТКА                           */
+/* ========================================== */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -435,10 +474,12 @@ h2 {
     color: var(--title);
 }
 
-/* СЕКЦИЯ "СВЯЗАТЬСЯ СО МНОЙ" */
+/* ========================================== */
+/* СЕКЦИЯ "СВЯЗАТЬСЯ СО МНОЙ"                 */
+/* ========================================== */
 .contact-block {
     display: flex;
-    background-color: #4a1a2e;
+    background-color: #4a1a2e; /* Темно-бордовый фон */
     border-radius: 32px;
     overflow: hidden;
     color: white;
@@ -501,7 +542,9 @@ h2 {
     object-fit: cover;
 }
 
-/* КНОПКА "НАВЕРХ" */
+/* ========================================== */
+/* КНОПКА "НАВЕРХ"                            */
+/* ========================================== */
 .scroll-to-top {
     position: fixed;
     bottom: 40px;
@@ -534,7 +577,11 @@ h2 {
     transform: translateY(-3px);
 }
 
-/* АДАПТИВНОСТЬ */
+/* ========================================== */
+/* АДАПТИВНОСТЬ                               */
+/* ========================================== */
+
+/* Планшеты */
 @media (max-width: 1024px) {
     .social-links {
         left: 20px;
@@ -549,6 +596,7 @@ h2 {
     }
 }
 
+/* Смартфоны */
 @media (max-width: 900px) {
     .nav {
         gap: 20px;
@@ -582,6 +630,12 @@ h2 {
         flex: 0 0 auto;
         width: 280px;
         height: 320px;
+    }
+    /* Уменьшаем сдвиг задней рамки на мобильных */
+    .hero-image::before {
+        top: 10px;
+        left: 10px;
+        border-width: 4px;
     }
     .social-links {
         position: static;

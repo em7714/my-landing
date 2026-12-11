@@ -1,193 +1,264 @@
-<!DOCTYPE html> <!-- Объявляем тип документа HTML5 -->
-<html lang="ru"> <!-- Корневой тег, язык сайта - русский -->
-<head> <!-- Начало служебного блока -->
-    <meta charset="UTF-8"> <!-- Кодировка UTF-8 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптивность -->
-    <title>Елена Мордвинова | Бизнес-аналитик</title> <!-- Заголовок во вкладке -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Елена Мордвинова | Бизнес-аналитик</title>
     
-    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Шрифты -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Шрифты -->
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"> <!-- Шрифт Manrope -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <!-- Иконки -->
-    <link rel="stylesheet" href="styles.css"> <!-- Наши стили -->
-</head> <!-- Конец служебного блока -->
-
-<body> <!-- Начало видимой части -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
     <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
-    <header class="header"> <!-- Шапка сайта -->
-        <div class="nav-container"> <!-- Контейнер меню -->
-            <nav class="nav"> <!-- Меню -->
-                <a href="#home" class="nav-link active">Главная</a> <!-- Ссылка -->
-                <a href="#about" class="nav-link">Обо мне</a> <!-- Ссылка -->
-                <a href="#skills" class="nav-link">Компетенции</a> <!-- Ссылка -->
-                <a href="#projects" class="nav-link">Проекты</a> <!-- Ссылка -->
-                <a href="#contact" class="nav-link">Контакты</a> <!-- Ссылка -->
-            </nav> <!-- Конец меню -->
-        </div> <!-- Конец контейнера меню -->
-    </header> <!-- Конец шапки -->
+    <header class="header">
+        <div class="nav-container">
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Главная</a>
+                <a href="#about" class="nav-link">Обо мне</a>
+                <a href="#skills" class="nav-link">Компетенции</a>
+                <a href="#projects" class="nav-link">Проекты</a>
+                <a href="#contact" class="nav-link">Контакты</a>
+            </nav>
+        </div>
+    </header>
 
     <!-- ПЛАВАЮЩИЕ ИКОНКИ (СЛЕВА) -->
-    <div class="social-links"> <!-- Контейнер иконок -->
-        <a href="#" target="_blank" title="MAX"> <!-- Ссылка MAX -->
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"> <!-- SVG иконка -->
+    <div class="social-links">
+        <a href="#" target="_blank" title="MAX">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 13.5h-2v-4l-1.5 3-1.5-3v4h-2v-7h2l1.5 3 1.5-3h2v7z"/>
-            </svg> <!-- Конец SVG -->
-        </a> <!-- Конец ссылки MAX -->
-        <a href="https://t.me/ваш_ник" target="_blank" title="Telegram"> <!-- Ссылка Telegram -->
-            <i class="fab fa-telegram-plane"></i> <!-- Иконка -->
-        </a> <!-- Конец ссылки Telegram -->
-        <a href="mailto:your@email.com" title="Написать на почту"> <!-- Ссылка Почты -->
-            <i class="fas fa-envelope"></i> <!-- Иконка -->
-        </a> <!-- Конец ссылки Почты -->
-    </div> <!-- Конец блока иконок -->
+            </svg>
+        </a>
+        <a href="https://t.me/ваш_ник" target="_blank" title="Telegram">
+            <i class="fab fa-telegram-plane"></i>
+        </a>
+        <a href="mailto:your@email.com" title="Написать на почту">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
 
     <!-- КНОПКА "НАВЕРХ" -->
-    <a href="#home" class="scroll-to-top" id="scrollTop" title="Наверх"> <!-- Кнопка -->
-        <i class="fas fa-arrow-up"></i> <!-- Иконка стрелки -->
-    </a> <!-- Конец кнопки -->
+    <a href="#home" class="scroll-to-top" id="scrollTop" title="Наверх">
+        <i class="fas fa-arrow-up"></i>
+    </a>
 
-    <div class="container"> <!-- Основной контейнер -->
+    <div class="container">
         
         <!-- ГЛАВНЫЙ ЭКРАН -->
-        <section class="hero" id="home"> <!-- Главный экран -->
-            <div class="hero-content"> <!-- Обертка -->
-                <div class="hero-text"> <!-- Левая часть (текст) -->
-                    <p class="eyebrow">БИЗНЕС-АНАЛИТИК, АНАЛИТИК ДАННЫХ, РУКОВОДИТЕЛЬ ПРОЕКТОВ</p> <!-- Надзаголовок -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <p class="eyebrow">БИЗНЕС-АНАЛИТИК, АНАЛИТИК ДАННЫХ, РУКОВОДИТЕЛЬ ПРОЕКТОВ</p>
                     <h1>
-                        <span class="name-light">Елена</span><br> <!-- Светлое имя -->
-                        <span class="name-dark">Мордвинова</span> <!-- Темная фамилия -->
+                        <span class="name-light">Елена</span><br>
+                        <span class="name-dark">Мордвинова</span>
                     </h1>
-                    <p class="hero-desc">Помогаю принимать решения на основе данных. Специализируюсь на BI-аналитике и финансовом моделировании.</p> <!-- Описание -->
-                    <div class="hero-buttons"> <!-- Кнопки -->
-                        <a href="#projects" class="btn">Посмотреть проекты</a> <!-- Кнопка 1 -->
-                        <a href="#contact" class="btn btn-outline">Обсудить задачу</a> <!-- Кнопка 2 -->
-                    </div> <!-- Конец кнопок -->
-                    
-                    <!-- Кнопка "Больше обо мне" -->
-                    <a href="#about" class="more-about"> <!-- Ссылка -->
-                        <i class="far fa-arrow-alt-circle-down"></i> Больше обо мне <!-- Иконка и текст -->
-                    </a> <!-- Конец ссылки -->
-                </div> <!-- Конец текста -->
-
-                <div class="hero-image"> <!-- Правая часть (фото) -->
-                    <img src="assets/images/my-photo.webp" alt="Елена Мордвинова"> <!-- Ваше фото -->
-                </div> <!-- Конец блока с фото -->
-            </div> <!-- Конец обертки -->
-        </section> <!-- Конец главного экрана -->
+                    <p class="hero-desc">Помогаю принимать решения на основе данных. Специализируюсь на BI-аналитике и финансовом моделировании.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn">Посмотреть проекты</a>
+                        <a href="#contact" class="btn btn-outline">Обсудить задачу</a>
+                    </div>
+                    <a href="#about" class="more-about">
+                        <i class="far fa-arrow-alt-circle-down"></i> Больше обо мне
+                    </a>
+                </div>
+                <div class="hero-image">
+                    <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
+                </div>
+            </div>
+        </section>
 
         <!-- СЕКЦИЯ "ОБО МНЕ" -->
-        <section id="about" class="section about-layout"> <!-- Секция -->
-            <div class="about-left"> <!-- Левая колонка (фото) -->
-                <img src="assets/images/my-photo.webp" alt="Елена Мордвинова" class="about-img"> <!-- Фото -->
-            </div> <!-- Конец левой колонки -->
-            <div class="about-right"> <!-- Правая колонка (текст) -->
-                <h2>Обо мне</h2> <!-- Заголовок -->
-                <p class="about-desc">Более 20 лет я работаю в сфере телекоммуникаций, превращая сложные данные в понятные бизнес-показатели. Прошла путь от специалиста до руководителя проектов. Моя главная задача — не просто построить отчет, а найти в цифрах ответы на вопросы, которые помогают бизнесу расти. Умею говорить на одном языке с технарями и финансистами.</p> <!-- Текст -->
-                <p class="about-desc">Этот опыт я использую в аналитике и консалтинге. На встрече разбираю рабочие задачи, нахожу узкие места в процессах и предлагаю решения, которые приносят измеримый результат.</p> <!-- Текст -->
+        <section id="about" class="section about-layout">
+            <div class="about-left">
+                <img src="assets/images/my-photo.webp" alt="Елена Мордвинова" class="about-img">
+            </div>
+            <div class="about-right">
+                <h2>Обо мне</h2>
+                <p class="about-desc">Более 20 лет я работаю в сфере телекоммуникаций, превращая сложные данные в понятные бизнес-показатели. Прошла путь от специалиста до руководителя проектов. Моя главная задача — не просто построить отчет, а найти в цифрах ответы на вопросы, которые помогают бизнесу расти. Умею говорить на одном языке с технарями и финансистами.</p>
+                <p class="about-desc">Этот опыт я использую в аналитике и консалтинге. На встрече разбираю рабочие задачи, нахожу узкие места в процессах и предлагаю решения, которые приносят измеримый результат.</p>
                 
-                <!-- БЛОК С ЦИФРАМИ -->
-                <div class="stats-grid"> <!-- Сетка цифр -->
-                    <div class="stat-item"> <!-- Цифра 1 -->
-                        <div class="stat-number">20 лет</div> <!-- Число -->
-                        <div class="stat-label">в телекоме</div> <!-- Подпись -->
-                    </div> <!-- Конец цифры 1 -->
-                    <div class="stat-item"> <!-- Цифра 2 -->
-                        <div class="stat-number">15+</div> <!-- Число -->
-                        <div class="stat-label">успешных проектов</div> <!-- Подпись -->
-                    </div> <!-- Конец цифры 2 -->
-                    <div class="stat-item"> <!-- Цифра 3 -->
-                        <div class="stat-number">5+</div> <!-- Число -->
-                        <div class="stat-label">лет в BI-аналитике</div> <!-- Подпись -->
-                    </div> <!-- Конец цифры 3 -->
-                    <div class="stat-item"> <!-- Цифра 4 -->
-                        <div class="stat-number">10+</div> <!-- Число -->
-                        <div class="stat-label">финансовых моделей</div> <!-- Подпись -->
-                    </div> <!-- Конец цифры 4 -->
-                </div> <!-- Конец сетки цифр -->
-
-                <a href="#" class="btn btn-outline btn-small">Образование и квалификация</a> <!-- Кнопка образования -->
-            </div> <!-- Конец правой колонки -->
-        </section> <!-- Конец секции обо мне -->
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">20 лет</div>
+                        <div class="stat-label">в телекоме</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">успешных проектов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">лет в BI-аналитике</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">финансовых моделей</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- СЕКЦИЯ "КОМПЕТЕНЦИИ" -->
-        <section id="skills" class="section"> <!-- Секция -->
-            <h2>Ключевые компетенции</h2> <!-- Заголовок -->
-            <div class="grid"> <!-- Сетка карточек -->
-                <div class="card"> <!-- Карточка 1 -->
-                    <h3>BI и визуализация данных</h3> <!-- Заголовок -->
-                    <p>Построение дашбордов и отчетности для руководства. Помогаю увидеть картину целиком, а не разрозненные цифры. Настройка алертов по отклонениям метрик.</p> <!-- Текст -->
-                </div> <!-- Конец карточки 1 -->
-                <div class="card"> <!-- Карточка 2 -->
-                    <h3>Финансовое моделирование</h3> <!-- Заголовок -->
-                    <p>Разработка и аудит финансовых моделей (P&L, Cash Flow, Unit-экономика). Оценка инвестиционных проектов и сценариев «что будет, если».</p> <!-- Текст -->
-                </div> <!-- Конец карточки 2 -->
-                <div class="card"> <!-- Карточка 3 -->
-                    <h3>Бизнес-анализ и требования</h3> <!-- Заголовок -->
-                    <p>Сбор, формализация и приоритизация требований. Перевод бизнес-задач в четкие технические задания для команд разработки.</p> <!-- Текст -->
-                </div> <!-- Конец карточки 3 -->
-            </div> <!-- Конец сетки -->
-        </section> <!-- Конец секции -->
+        <section id="skills" class="section">
+            <h2>Ключевые компетенции</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>BI и визуализация данных</h3>
+                    <p>Построение дашбордов и отчетности для руководства. Помогаю увидеть картину целиком, а не разрозненные цифры. Настройка алертов по отклонениям метрик.</p>
+                </div>
+                <div class="card">
+                    <h3>Финансовое моделирование</h3>
+                    <p>Разработка и аудит финансовых моделей (P&L, Cash Flow, Unit-экономика). Оценка инвестиционных проектов и сценариев «что будет, если».</p>
+                </div>
+                <div class="card">
+                    <h3>Бизнес-анализ и требования</h3>
+                    <p>Сбор, формализация и приоритизация требований. Перевод бизнес-задач в четкие технические задания для команд разработки.</p>
+                </div>
+            </div>
+        </section>
 
         <!-- СЕКЦИЯ "ПРОЕКТЫ" -->
-        <section id="projects" class="section"> <!-- Секция -->
-            <h2>Избранные проекты</h2> <!-- Заголовок -->
-            <div class="grid"> <!-- Сетка -->
-                <div class="card"> <!-- Проект 1 -->
-                    <h3>Единая BI-панель для руководства телеком-оператора</h3> <!-- Заголовок -->
-                    <p>Собрала и визуализировала данные из 5 разрозненных систем в единый дашборд. Сократила время подготовки еженедельной отчетности с 2 дней до 15 минут. Внедрила систему алертов по отклонениям ключевых метрик (ARPU, Churn Rate).</p> <!-- Текст -->
-                    <p><strong>Результат:</strong> Руководство получило инструмент для принятия решений в реальном времени.</p> <!-- Итог -->
-                </div> <!-- Конец проекта 1 -->
-                <div class="card"> <!-- Проект 2 -->
-                    <h3>Финансовая модель запуска нового продукта (B2B-сервис)</h3> <!-- Заголовок -->
-                    <p>Разработала трехлетнюю финансовую модель для оценки запуска нового продукта на рынке B2B. Провела анализ чувствительности и сценарное планирование (пессимистичный, базовый, оптимистичный). Обосновала точку безубыточности.</p> <!-- Текст -->
-                    <p><strong>Результат:</strong> Модель была защищена перед инвестиционным комитетом и легла в основу бизнес-плана.</p> <!-- Итог -->
-                </div> <!-- Конец проекта 2 -->
-            </div> <!-- Конец сетки -->
-        </section> <!-- Конец секции -->
+        <section id="projects" class="section">
+            <h2>Избранные проекты</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Единая BI-панель для руководства телеком-оператора</h3>
+                    <p>Собрала и визуализировала данные из 5 разрозненных систем в единый дашборд. Сократила время подготовки еженедельной отчетности с 2 дней до 15 минут. Внедрила систему алертов по отклонениям ключевых метрик (ARPU, Churn Rate).</p>
+                    <p><strong>Результат:</strong> Руководство получило инструмент для принятия решений в реальном времени.</p>
+                </div>
+                <div class="card">
+                    <h3>Финансовая модель запуска нового продукта (B2B-сервис)</h3>
+                    <p>Разработала трехлетнюю финансовую модель для оценки запуска нового продукта на рынке B2B. Провела анализ чувствительности и сценарное планирование (пессимистичный, базовый, оптимистичный). Обосновала точку безубыточности.</p>
+                    <p><strong>Результат:</strong> Модель была защищена перед инвестиционным комитетом и легла в основу бизнес-плана.</p>
+                </div>
+            </div>
+        </section>
 
-        <!-- СЕКЦИЯ "КОНТАКТЫ" -->
-        <section id="contact" class="section"> <!-- Секция -->
-            <h2>Обсудить задачу</h2> <!-- Заголовок -->
-            <div class="about-card"> <!-- Карточка -->
-                <p>Открыта к новым проектам и консультациям. Напишите мне в удобный мессенджер или на почту, и мы обсудим детали.</p> <!-- Текст -->
-                <div class="contact-buttons"> <!-- Кнопки -->
-                    <a href="https://t.me/ваш_ник" target="_blank" class="btn">Написать в Telegram</a> <!-- Кнопка Telegram -->
-                    <a href="mailto:your@email.com" class="btn btn-outline">Написать на почту</a> <!-- Кнопка Почты -->
-                </div> <!-- Конец кнопок -->
-            </div> <!-- Конец карточки -->
-        </section> <!-- Конец секции -->
+        <!-- СЕКЦИЯ "КАК ПРОХОДИТ РАБОТА" -->
+        <section id="process" class="section">
+            <h2>Как проходит работа</h2>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-num">1</div>
+                    <h3>Знакомство и запрос</h3>
+                    <p>Уточняем, что вас сейчас беспокоит или какую задачу нужно решить, и договариваемся о формате встречи.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-num">2</div>
+                    <h3>Разбор и ресурсы</h3>
+                    <p>Смотрим на данные, находим узкие места и определяем, на какие ресурсы и инструменты вы уже можете опереться.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-num">3</div>
+                    <h3>Первые шаги</h3>
+                    <p>Намечаем первые действия и решения, которые вы сможете внедрить самостоятельно после встречи.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-num">4</div>
+                    <h3>После встреч</h3>
+                    <p>Подводим итог, закрепляем результат и возвращаемся к тому, что помогает вам сохранять ощущение опоры.</p>
+                </div>
+            </div>
+        </section>
 
-    </div> <!-- Конец основного контейнера -->
+        <!-- СЕКЦИЯ "ОБРАЗОВАНИЕ И КВАЛИФИКАЦИИ" -->
+        <section id="education" class="section">
+            <h2>Образование и квалификации</h2>
+            <div class="education-grid">
+                <div class="edu-column">
+                    <h3>Высшее образование</h3>
+                    <div class="edu-item">
+                        <div class="edu-year">20XX</div>
+                        <div class="edu-title">Магистратура · ВУЗ</div>
+                        <div class="edu-desc">Специальность, диплом с отличием</div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-year">20XX</div>
+                        <div class="edu-title">Бакалавриат · ВУЗ</div>
+                        <div class="edu-desc">Специальность, диплом с отличием</div>
+                    </div>
+                </div>
+                <div class="edu-column">
+                    <h3>Курсы и сертификации</h3>
+                    <div class="edu-item">
+                        <div class="edu-year">20XX</div>
+                        <div class="edu-title">Название курса</div>
+                        <div class="edu-desc">Организация, выдавшая сертификат</div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-year">20XX</div>
+                        <div class="edu-title">Название курса</div>
+                        <div class="edu-desc">Организация, выдавшая сертификат</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ "СВЯЗАТЬСЯ СО МНОЙ" -->
+        <section id="contact" class="section">
+            <div class="contact-block">
+                <div class="contact-left">
+                    <h2>Связаться со мной</h2>
+                    <p>Напишите мне на почту или в Telegram либо позвоните. Буду рада помочь с решением вашей задачи!</p>
+                    <div class="contact-info">
+                        <div class="contact-row">
+                            <i class="fas fa-envelope"></i>
+                            <span>Почта</span>
+                            <a href="mailto:your@email.com">your@email.com</a>
+                        </div>
+                        <div class="contact-row">
+                            <i class="fab fa-telegram-plane"></i>
+                            <span>Telegram</span>
+                            <a href="https://t.me/ваш_ник" target="_blank">@ваш_ник</a>
+                        </div>
+                        <div class="contact-row">
+                            <i class="fas fa-phone"></i>
+                            <span>Телефон</span>
+                            <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-right">
+                    <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
+                </div>
+            </div>
+        </section>
+
+    </div>
 
     <!-- СКРИПТ ДЛЯ ПОДСВЕТКИ МЕНЮ И КНОПКИ "НАВЕРХ" -->
     <script>
-        const sections = document.querySelectorAll("section"); /* Находим все секции */
-        const navLinks = document.querySelectorAll(".nav-link"); /* Находим все ссылки меню */
-        const scrollTopBtn = document.getElementById("scrollTop"); /* Находим кнопку наверх */
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const scrollTopBtn = document.getElementById("scrollTop");
 
-        window.addEventListener("scroll", () => { /* Отслеживаем скролл */
-            let current = ""; /* Текущая секция */
-            sections.forEach((section) => { /* Проверяем каждую секцию */
-                const sectionTop = section.offsetTop; /* Верх секции */
-                if (scrollY >= sectionTop - 150) { /* Если прокрутили до секции */
-                    current = section.getAttribute("id"); /* Запоминаем ID */
-                } /* Конец условия */
-            }); /* Конец цикла */
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute("id");
+                }
+            });
 
-            navLinks.forEach((link) => { /* Проверяем каждую ссылку */
-                link.classList.remove("active"); /* Убираем активный класс */
-                if (link.getAttribute("href") === `#${current}`) { /* Если ссылка совпадает с секцией */
-                    link.classList.add("active"); /* Добавляем активный класс */
-                } /* Конец условия */
-            }); /* Конец цикла */
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${current}`) {
+                    link.classList.add("active");
+                }
+            });
 
-            if (window.scrollY > 300) { /* Если прокрутили больше 300px */
-                scrollTopBtn.classList.add("visible"); /* Показываем кнопку наверх */
-            } else { /* Иначе */
-                scrollTopBtn.classList.remove("visible"); /* Скрываем кнопку */
-            } /* Конец условия */
-        }); /* Конец события скролла */
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add("visible");
+            } else {
+                scrollTopBtn.classList.remove("visible");
+            }
+        });
     </script>
-</body> <!-- Конец видимой части -->
-</html> <!-- Конец документа -->
+</body>
+</html>

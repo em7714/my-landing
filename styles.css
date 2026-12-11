@@ -1,12 +1,11 @@
 :root {
-    --bg: #ffffff; /* Белый фон */
-    --accent: #1d2a3a; /* Глубокий темно-синий (как у Findir) */
-    --accent-hover: #111a24; /* Темнее при наведении */
-    --text: #4b5563; /* Серый текст */
-    --title: #111827; /* Почти черные заголовки */
-    --card-bg: #ffffff; /* Белый фон карточек */
-    --border-color: #e5e7eb; /* Светло-серая обводка */
-    --light-bg: #f9fafb; /* Очень светлый серый для фона блоков */
+    --bg: #ffffff;
+    --accent: #002D54; /* Глубокий синий (Big 4) */
+    --accent-hover: #001D36;
+    --text: #333333;
+    --title: #111111;
+    --border-color: #e0e0e0;
+    --light-bg: #f8f9fa;
 }
 
 * {
@@ -16,7 +15,7 @@
 }
 
 body {
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.6;
@@ -24,9 +23,9 @@ body {
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
 }
 
 /* НАВИГАЦИЯ */
@@ -35,16 +34,15 @@ body {
     top: 0;
     left: 0;
     width: 100%;
-    background-color: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
+    background-color: #ffffff;
     z-index: 1000;
     border-bottom: 1px solid var(--border-color);
 }
 
 .nav-container {
-    max-width: 1200px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 24px;
     height: 72px;
     display: flex;
     align-items: center;
@@ -76,14 +74,13 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--bg);
 }
 
 .hero-content {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 60px;
+    gap: 80px;
     width: 100%;
 }
 
@@ -94,35 +91,34 @@ body {
 
 .eyebrow {
     color: var(--accent);
-    font-size: 0.85rem;
-    font-weight: 800;
+    font-size: 0.8rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     margin-bottom: 24px;
 }
 
 .hero-text h1 {
-    font-size: 3.8rem;
-    font-weight: 800;
-    line-height: 1.1;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.15;
     margin-bottom: 24px;
-    letter-spacing: -1px;
     color: var(--title);
 }
 
 .name-light {
-    color: #9ca3af; /* Светло-серый для имени */
+    color: #9ca3af;
 }
 
 .name-dark {
-    color: var(--accent); /* Темно-синий для фамилии */
+    color: var(--accent);
 }
 
 .hero-desc {
     font-size: 1.15rem;
     margin-bottom: 40px;
     color: var(--text);
-    max-width: 500px;
+    max-width: 520px;
 }
 
 .hero-buttons {
@@ -137,9 +133,9 @@ body {
     gap: 8px;
     color: var(--accent);
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.95rem;
-    border-bottom: 2px solid transparent;
+    border-bottom: 1px solid transparent;
     transition: border-color 0.3s ease;
 }
 
@@ -147,14 +143,14 @@ body {
     border-color: var(--accent);
 }
 
-/* ФОТО В HERO (АККУРАТНАЯ ТЕНЬ, БЕЗ ЖИРНЫХ РАМОК) */
+/* ФОТО В HERO (СТРОГИЙ СТИЛЬ) */
 .hero-image {
-    flex: 0 0 400px;
-    width: 400px;
-    height: 500px;
-    border-radius: 8px; /* Строгое, аккуратное скругление */
+    flex: 0 0 380px;
+    width: 380px;
+    height: 460px;
+    border-radius: 2px; /* Минимальное скругление */
     overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); /* Мягкая тень */
+    box-shadow: 20px 20px 0px var(--light-bg); /* Аккуратная тень-подложка */
 }
 
 .hero-image img {
@@ -166,12 +162,12 @@ body {
 /* ИКОНКИ СОЦСЕТЕЙ */
 .social-links {
     position: fixed;
-    left: 40px;
+    left: 32px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     z-index: 100;
 }
 
@@ -179,15 +175,14 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     background-color: #ffffff;
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 2px;
     color: var(--accent);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     text-decoration: none;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
     transition: all 0.3s ease;
 }
 
@@ -197,11 +192,11 @@ body {
     border-color: var(--accent);
 }
 
-/* СЕКЦИЯ "ОБО МНЕ" (ТЕКСТ НА ВСЮ ШИРИНУ) */
+/* СЕКЦИЯ "ОБО МНЕ" */
 .about-text-full {
     font-size: 1.1rem;
     color: var(--text);
-    max-width: 900px;
+    max-width: 850px;
     margin-bottom: 40px;
     line-height: 1.8;
 }
@@ -211,35 +206,35 @@ body {
 }
 
 .mt-60 {
-    margin-top: 60px;
+    margin-top: 80px;
 }
 
 /* СЕКЦИЯ "КАК ПРОХОДИТ РАБОТА" */
 .process-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
 }
 
 .process-card {
     background: var(--bg);
-    padding: 32px;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    position: relative;
-    transition: border-color 0.3s ease;
+    padding: 32px 24px;
+    border-top: 3px solid var(--accent); /* Акцентная линия сверху */
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    transition: box-shadow 0.3s ease;
 }
 
 .process-card:hover {
-    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
 }
 
 .process-num {
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 800;
     color: var(--accent);
     margin-bottom: 16px;
-    letter-spacing: 0.1em;
 }
 
 .process-card h3 {
@@ -253,13 +248,13 @@ body {
     color: var(--text);
 }
 
-/* КНОПКИ (в стиле Findir) */
+/* КНОПКИ */
 .btn {
     display: inline-block;
     background-color: var(--accent);
     color: white;
     padding: 16px 32px;
-    border-radius: 4px; /* Строгие углы */
+    border-radius: 2px; /* Строгие углы */
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
@@ -287,31 +282,30 @@ body {
 
 /* СЕКЦИИ */
 .section {
-    padding: 80px 0;
+    padding: 100px 0;
     scroll-margin-top: 72px;
     border-bottom: 1px solid var(--border-color);
 }
 
 h2 {
     color: var(--title);
-    font-size: 2rem;
-    font-weight: 800;
-    margin-bottom: 40px;
-    letter-spacing: -0.5px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 48px;
 }
 
 /* КАРТОЧКИ И СЕТКА */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
+    gap: 32px;
 }
 
 .card {
     background: var(--bg);
     padding: 32px;
-    border-radius: 8px;
     border: 1px solid var(--border-color);
+    border-radius: 2px;
     transition: border-color 0.3s ease;
 }
 
@@ -322,12 +316,12 @@ h2 {
 .card h3 {
     color: var(--title);
     font-size: 1.2rem;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     line-height: 1.3;
 }
 
 .card p {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
     font-size: 0.95rem;
 }
 
@@ -338,14 +332,14 @@ h2 {
 /* СЕКЦИЯ "СВЯЗАТЬСЯ СО МНОЙ" */
 .contact-block {
     display: flex;
-    background-color: var(--accent); /* Темно-синий фон */
-    border-radius: 8px;
+    background-color: var(--accent);
+    border-radius: 2px;
     overflow: hidden;
     color: white;
 }
 
 .contact-left {
-    padding: 60px;
+    padding: 64px;
     flex: 1;
 }
 
@@ -355,14 +349,15 @@ h2 {
 }
 
 .contact-left p {
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 40px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 48px;
+    max-width: 400px;
 }
 
 .contact-info {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 24px;
 }
 
 .contact-row {
@@ -370,11 +365,11 @@ h2 {
     align-items: center;
     gap: 16px;
     padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .contact-row i {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.6);
     font-size: 1.2rem;
     width: 24px;
 }
@@ -383,8 +378,9 @@ h2 {
     font-weight: 600;
     width: 100px;
     color: rgba(255, 255, 255, 0.6);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .contact-row a {
@@ -396,14 +392,14 @@ h2 {
 
 .contact-right {
     flex: 0 0 400px;
-    background-color: #111a24;
+    background-color: #001D36;
 }
 
 .contact-right img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.8;
+    opacity: 0.9;
 }
 
 /* КНОПКА "НАВЕРХ" */
@@ -415,7 +411,7 @@ h2 {
     height: 48px;
     background-color: #ffffff;
     border: 1px solid var(--border-color);
-    border-radius: 8px;
+    border-radius: 2px;
     color: var(--accent);
     display: flex;
     align-items: center;
@@ -442,7 +438,7 @@ h2 {
 /* АДАПТИВНОСТЬ */
 @media (max-width: 1024px) {
     .social-links {
-        left: 20px;
+        left: 16px;
     }
     .hero-image {
         flex: 0 0 320px;
@@ -487,6 +483,7 @@ h2 {
         flex: 0 0 auto;
         width: 280px;
         height: 350px;
+        box-shadow: 10px 10px 0px var(--light-bg);
     }
     .social-links {
         position: static;
@@ -505,7 +502,7 @@ h2 {
         order: -1;
     }
     .contact-left {
-        padding: 40px 20px;
+        padding: 40px 24px;
     }
     .contact-row {
         flex-wrap: wrap;

@@ -4,96 +4,87 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Елена Мордвинова | Бизнес-аналитик</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- ВЕРХНЕЕ МЕНЮ -->
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
     <header class="header">
         <div class="nav-container">
             <nav class="nav">
-                <a href="#home" class="nav-link active" data-tab="home">Главная</a>
-                <a href="#about" class="nav-link" data-tab="about">Обо мне</a>
-                <a href="#skills" class="nav-link" data-tab="skills">Компетенции</a>
-                <a href="#projects" class="nav-link" data-tab="projects">Проекты</a>
-                <a href="#contact" class="nav-link" data-tab="contact">Контакты</a>
+                <a href="#home" class="nav-link active" data-target="home">Главная</a>
+                <a href="#about" class="nav-link" data-target="about">Обо мне</a>
+                <a href="#skills" class="nav-link" data-target="skills">Компетенции</a>
+                <a href="#projects" class="nav-link" data-target="projects">Проекты</a>
+                <a href="#contact" class="nav-link" data-target="contact">Контакты</a>
             </nav>
         </div>
     </header>
 
-    <!-- КНОПКА "НАВЕРХ" -->
-    <a href="#home" class="scroll-to-top" id="scrollTop" data-tab="home" title="Наверх">
-        <i class="fas fa-arrow-up"></i>
-    </a>
-
     <div class="container">
 
         <!-- ГЛАВНЫЙ ЭКРАН -->
-        <section id="home" class="tab-section hero active">
-            <div class="hero-content">
+        <section class="page active" id="home">
+            <div class="hero">
                 <div class="hero-text">
-                    <p class="eyebrow"><span class="eyebrow-line"></span>Бизнес-аналитик, аналитик данных, руководитель проектов</p>
+                    <p class="eyebrow"><span class="eyebrow-line"></span>Бизнес-аналитик · Аналитик данных · Руководитель проектов</p>
                     <h1>
-                        <span class="name-light">Елена</span><br>
+                        <span class="name-grad">Елена</span><br>
                         <span class="name-dark">Мордвинова</span>
                     </h1>
-                    <p class="hero-desc">Помогаю принимать решения на основе данных. Специализируюсь на BI-аналитике и финансовом моделировании.</p>
+                    <p class="hero-desc">Помогаю принимать решения на основе данных.<br>Специализируюсь на BI-аналитике и финансовом моделировании.</p>
                     <div class="hero-buttons">
-                        <a href="#projects" class="btn" data-tab="projects">Посмотреть проекты</a>
-                        <a href="#contact" class="btn btn-outline" data-tab="contact">Обсудить задачу</a>
+                        <a href="#projects" class="btn" data-target="projects">Посмотреть проекты</a>
+                        <a href="#contact" class="btn-outline" data-target="contact">Обсудить задачу</a>
                     </div>
-
-                    <!-- ССЫЛКИ НА СОЦСЕТИ -->
-                    <div class="social-links">
-                        <a href="#" target="_blank" title="MAX">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <div class="social-row">
+                        <a href="#" class="social-btn" target="_blank" title="MAX">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 13.5h-2v-4l-1.5 3-1.5-3v4h-2v-7h2l1.5 3 1.5-3h2v7z"/>
                             </svg>
                         </a>
-                        <a href="https://t.me/ваш_ник" target="_blank" title="Telegram">
+                        <a href="https://t.me/ваш_ник" class="social-btn" target="_blank" title="Telegram">
                             <i class="fab fa-telegram-plane"></i>
                         </a>
-                        <a href="mailto:your@email.com" title="Написать на почту">
+                        <a href="mailto:your@email.com" class="social-btn" title="Написать на почту">
                             <i class="fas fa-envelope"></i>
                         </a>
                     </div>
-
-                    <a href="#about" class="more-about" data-tab="about">
-                        <i class="fas fa-chevron-down"></i> Больше обо мне
+                    <a href="#about" class="more-about" data-target="about">
+                        <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        Больше обо мне
                     </a>
                 </div>
-                <div class="hero-image">
-                    <div class="hero-photo-wrap">
+                <div class="hero-photo-wrap">
+                    <div class="hero-image">
                         <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
                     </div>
                 </div>
             </div>
-            <div class="scroll-hint">Листайте вниз <i class="fas fa-arrow-down"></i></div>
         </section>
 
         <!-- ОБО МНЕ -->
-        <section id="about" class="tab-section section">
+        <section class="page" id="about">
             <div class="about-card">
-                <p class="card-eyebrow">Эксперт по данным &middot; Бизнес-аналитик &middot; Руководитель проектов</p>
-                <h2 class="card-name">Елена Мордвинова</h2>
-                <ul class="about-list">
-                    <li>Более 20 лет опыта в телекоммуникациях: путь от специалиста до руководителя проектов</li>
-                    <li>Превращаю сложные данные в понятные бизнес-показатели</li>
-                    <li>BI-аналитика: дашборды для руководства, отчётность, алерты по отклонениям ключевых метрик</li>
-                    <li>Финансовое моделирование: P&amp;L, Cash Flow, Unit-экономика, сценарный анализ</li>
-                    <li>Говорю на одном языке с технарями и финансистами</li>
-                    <li>На консалтинговых встречах разбираю рабочие задачи, нахожу узкие места и предлагаю решения с измеримым результатом</li>
+                <p class="card-eyebrow">Эксперт по данным · Бизнес-аналитик · Руководитель проектов</p>
+                <h2>Елена Мордвинова</h2>
+                <ul class="fact-list">
+                    <li>Более 20 лет опыта в телекоммуникациях — превращаю сложные данные в понятные бизнес-показатели</li>
+                    <li>Прошла путь от специалиста до руководителя проектов</li>
+                    <li>Строю отчётность и дашборды для руководства: картина целиком вместо разрозненных цифр, алерты по отклонению метрик</li>
+                    <li>Разрабатываю и аудирую финансовые модели: P&amp;L, Cash Flow, unit-экономика, сценарный анализ «что будет, если»</li>
+                    <li>Перевожу бизнес-задачи в чёткие технические задания для команд разработки</li>
+                    <li>Говорю на одном языке с технарями и финансистами — нахожу решения с измеримым результатом</li>
                 </ul>
             </div>
         </section>
 
-        <!-- КОМПЕТЕНЦИИ + КАК ПРОХОДИТ РАБОТА -->
-        <section id="skills" class="tab-section section">
+        <!-- КОМПЕТЕНЦИИ -->
+        <section class="page" id="skills">
             <h2>Ключевые компетенции</h2>
             <div class="grid">
                 <div class="card">
@@ -102,7 +93,7 @@
                 </div>
                 <div class="card">
                     <h3>Финансовое моделирование</h3>
-                    <p>Разработка и аудит финансовых моделей (P&L, Cash Flow, Unit-экономика). Оценка инвестиционных проектов и сценариев «что будет, если».</p>
+                    <p>Разработка и аудит финансовых моделей (P&amp;L, Cash Flow, Unit-экономика). Оценка инвестиционных проектов и сценариев «что будет, если».</p>
                 </div>
                 <div class="card">
                     <h3>Бизнес-анализ и требования</h3>
@@ -136,7 +127,7 @@
         </section>
 
         <!-- ПРОЕКТЫ -->
-        <section id="projects" class="tab-section section">
+        <section class="page" id="projects">
             <h2>Избранные проекты</h2>
             <div class="grid">
                 <div class="card">
@@ -152,66 +143,61 @@
             </div>
         </section>
 
-        <!-- КОНТАКТЫ -->
-        <section id="contact" class="tab-section section">
-            <div class="contact-card">
-                <div class="contact-left">
-                    <h2>Связаться со мной</h2>
-                    <p>Напишите мне на почту или в Telegram либо позвоните. Буду рада помочь с решением вашей задачи!</p>
-                    <div class="contact-info">
-                        <div class="contact-row">
-                            <i class="fas fa-envelope"></i>
-                            <span>Почта</span>
-                            <a href="mailto:your@email.com">your@email.com</a>
-                        </div>
-                        <div class="contact-row">
-                            <i class="fab fa-telegram-plane"></i>
-                            <span>Telegram</span>
-                            <a href="https://t.me/ваш_ник" target="_blank">@ваш_ник</a>
-                        </div>
-                        <div class="contact-row">
-                            <i class="fas fa-phone"></i>
-                            <span>Телефон</span>
-                            <a href="tel:+70000000000">+7 (000) 000-00-00</a>
-                        </div>
-                    </div>
+        <!-- КОНТАКТЫ (ФИНАЛЬНЫЙ CTA-БЛОК) -->
+        <section class="page" id="contact">
+            <div class="cta">
+                <p class="cta-eyebrow">Всё ещё думаете?</p>
+                <h2 class="cta-title">Сотни строк данных станут вашей <span class="grad">уверенной опорой в решениях</span></h2>
+                <p class="cta-sub">Напишите мне на почту или в Telegram либо позвоните. Буду рада помочь с решением вашей задачи!</p>
+                <div class="cta-buttons">
+                    <a href="mailto:your@email.com" class="btn cta-btn">
+                        Обсудить задачу
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                    <a href="https://t.me/ваш_ник" class="pill" target="_blank">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 3L2 10.5l6 2.2L19 6l-8.5 8.6L11 21l3.2-4.4 4.6 1.9L22 3z"/></svg>
+                        Написать в Telegram
+                    </a>
+                    <a href="#" class="pill">
+                        <span class="max-badge">M</span>
+                        Написать в MAX
+                    </a>
                 </div>
-                <div class="contact-right">
-                    <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
-                </div>
+                <p class="cta-phone">
+                    <i class="fas fa-phone"></i>
+                    Или позвоните: <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+                </p>
             </div>
         </section>
 
     </div>
 
+    <!-- КНОПКА "НАВЕРХ" -->
+    <a href="#home" class="scroll-to-top" id="scrollTop" data-target="home" title="Наверх">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
     <!-- СКРИПТ: ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК И КНОПКА "НАВЕРХ" -->
     <script>
-        var navLinks = document.querySelectorAll('.nav-link');
-        var scrollTopBtn = document.getElementById('scrollTop');
+        const pages = document.querySelectorAll(".page");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const scrollTopBtn = document.getElementById("scrollTop");
 
-        function activateTab(id) {
-            document.querySelectorAll('.tab-section').forEach(function (s) {
-                s.classList.toggle('active', s.id === id);
-            });
-            navLinks.forEach(function (l) {
-                l.classList.toggle('active', l.getAttribute('href') === '#' + id);
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        function showPage(id, scroll = true) {
+            pages.forEach(p => p.classList.toggle("active", p.id === id));
+            navLinks.forEach(l => l.classList.toggle("active", l.dataset.target === id));
+            if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        document.addEventListener('click', function (e) {
-            var link = e.target.closest('a[data-tab]');
-            if (!link) return;
-            e.preventDefault();
-            activateTab(link.dataset.tab);
+        document.querySelectorAll("[data-target]").forEach(el => {
+            el.addEventListener("click", e => {
+                e.preventDefault();
+                showPage(el.dataset.target);
+            });
         });
 
-        window.addEventListener('scroll', function () {
-            if (window.scrollY > 300) {
-                scrollTopBtn.classList.add('visible');
-            } else {
-                scrollTopBtn.classList.remove('visible');
-            }
+        window.addEventListener("scroll", () => {
+            scrollTopBtn.classList.toggle("visible", window.scrollY > 300);
         });
     </script>
 </body>

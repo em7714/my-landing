@@ -1,18 +1,11 @@
-/* =========================================================
-   ЕЛЕНА МОРДВИНОВА — лендинг в стиле fin-academy.pro
-   Палитра: светлая лаванда, тёмно-синие заголовки,
-   градиенты «синий → фиолетовый», белые карточки
-   ========================================================= */
-
 :root {
-    --bg: #f2f0fa;                          /* светлый лавандовый фон */
-    --dark: #1f2447;                        /* тёмно-синий заголовков (как «ДИРЕКТОР») */
-    --dark-2: #2a2f5e;                      /* чуть светлее тёмно-синий */
-    --text: #4b4e6d;                        /* серо-синий основной текст */
-    --accent: #5b4dff;                      /* фиолетово-синий акцент */
-    --accent-hover: #4a3de0;                /* темнее для hover */
+    --bg: #f2f0fa;
+    --dark: #1f2447;
+    --dark-2: #2a2f5e;
+    --text: #4b4e6d;
+    --accent: #5b4dff;
+    --accent-hover: #4a3de0;
     --grad: linear-gradient(93deg, #4353ff 0%, #7a5cf6 55%, #a55bf0 100%);
-    --grad-soft: linear-gradient(93deg, rgba(67, 83, 255, 0.12) 0%, rgba(165, 91, 240, 0.12) 100%);
     --card-bg: #ffffff;
     --border-color: rgba(88, 76, 190, 0.10);
     --shadow-soft: 0 10px 30px rgba(31, 36, 71, 0.06);
@@ -25,10 +18,13 @@
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Manrope', sans-serif;
     background-color: var(--bg);
-    /* мягкие фиолетовые пятна, как на первом экране fin-academy */
     background-image:
         radial-gradient(circle at 85% 8%, rgba(122, 92, 246, 0.16) 0%, transparent 42%),
         radial-gradient(circle at 8% 30%, rgba(67, 83, 255, 0.08) 0%, transparent 38%);
@@ -110,7 +106,6 @@ body {
     max-width: 640px;
 }
 
-/* Плашка-бейдж: белая капсула + градиентная капсула (как «ОНЛАЙН-КУРС / старт 14 декабря») */
 .hero-badge {
     display: inline-flex;
     align-items: center;
@@ -144,7 +139,6 @@ body {
     white-space: nowrap;
 }
 
-/* Крупный заголовок: первая строка — градиентный текст, вторая — тёмно-синяя */
 .hero-text h1 {
     font-size: clamp(3rem, 7.5vw, 6rem);
     font-weight: 800;
@@ -166,7 +160,6 @@ body {
     color: var(--dark);
 }
 
-/* Подзаголовок в две стороны, как «который влияет / на прибыль бизнеса» */
 .hero-sub {
     display: flex;
     justify-content: space-between;
@@ -194,7 +187,6 @@ body {
     flex-wrap: wrap;
 }
 
-/* Пилюля «листайте вниз» внизу hero */
 .scroll-down {
     display: inline-flex;
     align-items: center;
@@ -226,7 +218,6 @@ body {
     50% { transform: translateY(4px); }
 }
 
-/* ФОТО В HERO */
 .hero-image {
     flex: 0 0 420px;
     width: 420px;
@@ -237,7 +228,6 @@ body {
     position: relative;
 }
 
-/* градиентная подсветка за фото, как ореол у героини курса */
 .hero-image::before {
     content: "";
     position: absolute;
@@ -295,7 +285,7 @@ body {
 
 .section {
     padding: 100px 0;
-    scroll-margin-top: 80px;
+    scroll-margin-top: 76px; /* Отступ, чтобы заголовки не прятались под шапку */
 }
 
 h2 {
@@ -306,7 +296,6 @@ h2 {
     letter-spacing: -0.5px;
 }
 
-/* СЕКЦИЯ "ОБО МНЕ" */
 .about-text-full {
     font-size: 1.15rem;
     color: var(--text);
@@ -322,8 +311,6 @@ h2 {
 .mt-60 {
     margin-top: 60px;
 }
-
-/* ===================== КАРТОЧКИ И СЕТКА ===================== */
 
 .grid {
     display: grid;
@@ -342,7 +329,6 @@ h2 {
     overflow: hidden;
 }
 
-/* тонкая градиентная полоска сверху карточки при наведении */
 .card::before {
     content: "";
     position: absolute;
@@ -395,7 +381,6 @@ h2 {
     position: relative;
 }
 
-/* номер шага — градиентный текст вместо бледного */
 .process-num {
     font-size: 2.2rem;
     font-weight: 800;
@@ -415,7 +400,7 @@ h2 {
     margin-bottom: 12px;
 }
 
-/* ===================== КНОПКИ (ГРАДИЕНТНЫЕ КАПСУЛЫ) ===================== */
+/* ===================== КНОПКИ ===================== */
 
 .btn {
     display: inline-block;
@@ -454,92 +439,151 @@ h2 {
     filter: none;
 }
 
-/* ===================== ТЁМНАЯ СЕКЦИЯ КОНТАКТОВ ===================== */
+/* ===================== НОВЫЙ БЛОК КОНТАКТОВ ===================== */
 
-.dark-section {
-    background-color: var(--dark);
-    color: #ffffff;
-    border-radius: 40px 40px 0 0;
-    padding-bottom: 0;
-    background-image: radial-gradient(circle at 80% 20%, rgba(122, 92, 246, 0.25) 0%, transparent 45%);
+.contact-final-section {
+    padding: 120px 0;
+    text-align: center;
+    background-image: radial-gradient(circle at 50% 50%, rgba(122, 92, 246, 0.1) 0%, transparent 60%);
 }
 
-.contact-block {
-    display: flex;
-    align-items: stretch;
-}
-
-.contact-left {
-    padding: 60px 60px 80px 60px;
-    flex: 1;
-}
-
-.contact-left h2 {
-    color: #ffffff;
-    margin-bottom: 16px;
-}
-
-.contact-left p {
-    color: rgba(255, 255, 255, 0.7);
-    margin-bottom: 40px;
-    font-size: 1.1rem;
-}
-
-.contact-info {
+.contact-final-content {
+    max-width: 900px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 24px;
-}
-
-.contact-row {
-    display: flex;
     align-items: center;
-    gap: 16px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.contact-row i {
-    color: #ffffff;
+.contact-eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+}
+
+.contact-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.grad-text {
     background: var(--grad);
-    width: 40px;
-    height: 40px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.contact-subtitle {
+    font-size: 1.15rem;
+    color: var(--text);
+    max-width: 600px;
+    margin-bottom: 48px;
+}
+
+.contact-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.btn-gradient {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--grad);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(90, 77, 240, 0.35);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(90, 77, 240, 0.45);
+}
+
+.btn-gradient i {
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    font-size: 1.1rem;
+    font-size: 0.8rem;
 }
 
-.contact-row span {
-    font-weight: 600;
-    width: 100px;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 0.9rem;
-}
-
-.contact-row a {
-    color: #ffffff;
+.btn-contact-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    color: var(--dark);
+    padding: 16px 32px;
+    border-radius: 40px;
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 700;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.btn-contact-light:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+}
+
+.btn-contact-light i {
+    color: var(--accent);
     font-size: 1.1rem;
-    transition: color 0.3s ease;
 }
 
-.contact-row a:hover {
-    color: #a58cf7;
+.max-icon {
+    background: var(--accent);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 800;
 }
 
-.contact-right {
-    flex: 0 0 400px;
-    padding: 40px 40px 0 0;
+.contact-phone {
+    color: var(--text);
+    font-size: 1rem;
 }
 
-.contact-right img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 24px 24px 0 0;
+.contact-phone i {
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+.contact-phone a {
+    color: var(--dark);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--border-color);
+    transition: border-color 0.3s ease;
+}
+
+.contact-phone a:hover {
+    border-color: var(--accent);
 }
 
 /* ===================== КНОПКА "НАВЕРХ" ===================== */
@@ -585,9 +629,6 @@ h2 {
         flex: 0 0 320px;
         width: 320px;
         height: 380px;
-    }
-    .contact-right {
-        flex: 0 0 300px;
     }
 }
 
@@ -643,24 +684,14 @@ h2 {
         margin-bottom: 20px;
         order: 2;
     }
-    .contact-block {
+    .contact-actions {
         flex-direction: column;
+        width: 100%;
+        align-items: center;
     }
-    .contact-right {
-        flex: 0 0 300px;
-        order: -1;
-        padding: 20px 20px 0 20px;
-    }
-    .contact-left {
-        padding: 40px 20px;
-    }
-    .contact-row {
-        flex-wrap: wrap;
-    }
-    .contact-row span {
-        width: auto;
-    }
-    .dark-section {
-        border-radius: 24px 24px 0 0;
+    .btn-gradient, .btn-contact-light {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
     }
 }

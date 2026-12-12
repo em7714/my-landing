@@ -1,5 +1,5 @@
 /* =========================================
-   1. БАЗОВЫЕ ПЕРЕМЕННЫЕ (ПАЛИТРА И СЕТКА)
+   1. БАЗОВЫЕ ПЕРЕМЕННЫЕ
    ========================================= */
 :root {
   --lavender-bg: #F5F2FC;
@@ -17,18 +17,26 @@
 }
 
 /* =========================================
-   2. СБРОС СТИЛЕЙ И БАЗОВЫЕ НАСТРОЙКИ
+   2. СБРОС И БАЗА (С ЗАЩИТОЙ)
    ========================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { 
+  scroll-behavior: smooth; 
+  /* Фиксируем базовый размер шрифта, чтобы rem были предсказуемы */
+  font-size: 16px; 
+}
 
 body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
   color: var(--text);
   background: var(--white);
   line-height: 1.6;
+  
+  /* ЗАЩИТА: не даем сайту сжаться меньше 1100px, чтобы блоки не ломались */
+  min-width: 1100px; 
 }
 
+/* Контейнер центрирует контент */
 .container {
   max-width: 1140px;
   margin: 0 auto;
@@ -36,370 +44,203 @@ body {
   width: 100%;
 }
 
-h1, h2, h3 { font-weight: 700; line-height: 1.2; }
-h1 { font-size: clamp(32px, 5vw, 52px); }
-h2 { font-size: clamp(26px, 3.5vw, 38px); margin-bottom: 12px; }
-h3 { font-size: 20px; }
+h1 { font-size: 3.25rem; font-weight: 700; line-height: 1.2; } /* 52px */
+h2 { font-size: 2.375rem; font-weight: 700; line-height: 1.2; margin-bottom: 1.25rem; } /* 38px */
+h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.3; } /* 22px */
 
-.section { padding: 80px 0; }
+/* Секции с хорошими отступами */
+.section { padding: 6.25rem 0; } /* 100px */
 .section--lavender { background: var(--lavender-bg); }
 .section--gradient {
   background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
   color: var(--white);
 }
 .section--gradient h2 { color: var(--white); }
-.section__subtitle { color: var(--muted); margin-bottom: 40px; }
+.section__subtitle { color: var(--muted); margin-bottom: 2.5rem; font-size: 1.125rem; }
 
 /* =========================================
-   3. ШАПКА (HEADER)
+   3. ШАПКА
    ========================================= */
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  position: sticky; top: 0; z-index: 10;
   background: rgba(255, 255, 255, .92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(124, 58, 237, .12);
 }
-.header__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  height: 72px;
-}
-.logo {
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: .5px;
-  color: #000000;
-  text-decoration: none;
-}
+.header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 5rem; }
+.logo { font-weight: 800; font-size: 1.5rem; letter-spacing: .5px; color: #000000; text-decoration: none; }
 .logo span { color: var(--purple); }
-.nav { display: flex; gap: 26px; }
-.nav a {
-  color: var(--navy-soft);
-  text-decoration: none;
-  font-weight: 500;
-  transition: color .2s;
-}
+.nav { display: flex; gap: 1.75rem; }
+.nav a { color: var(--navy-soft); text-decoration: none; font-weight: 500; font-size: 1rem; transition: color .2s; }
 .nav a:hover { color: var(--purple); }
-.burger { display: none; background: none; border: none; font-size: 26px; color: var(--navy); cursor: pointer; }
+.burger { display: none; background: none; border: none; font-size: 1.75rem; color: var(--navy); cursor: pointer; }
 
 /* =========================================
    4. КНОПКИ
    ========================================= */
 .btn {
-  display: inline-block;
-  padding: 13px 28px;
-  border-radius: 999px;
-  font-weight: 600;
-  text-decoration: none;
-  border: 2px solid transparent;
-  transition: all .2s;
-  cursor: pointer;
-  font-size: 16px;
+  display: inline-block; padding: 1rem 2.25rem; border-radius: 999px;
+  font-weight: 600; text-decoration: none; border: 2px solid transparent;
+  transition: all .2s; cursor: pointer; font-size: 1.125rem; text-align: center;
+  flex-shrink: 0; /* ЗАЩИТА: кнопка не сжимается */
 }
-.btn--primary {
-  background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
-  color: var(--white);
-  box-shadow: var(--shadow);
-}
+.btn--primary { background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2)); color: var(--white); box-shadow: var(--shadow); }
 .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(109, 40, 217, .25); }
-.btn--outline {
-  border-color: var(--purple);
-  color: var(--purple);
-  background: transparent;
-}
+.btn--outline { border-color: var(--purple); color: var(--purple); background: transparent; }
 .btn--outline:hover { background: var(--purple); color: var(--white); }
-.btn--full { width: 100%; text-align: center; }
+.btn--full { width: 100%; }
 
 /* =========================================
-   5. ПЕРВЫЙ ЭКРАН (HERO)
+   5. HERO
    ========================================= */
 .hero {
   background: radial-gradient(600px 300px at 85% 15%, rgba(139, 92, 246, .18), transparent), var(--lavender-bg);
-  padding: 90px 0;
+  padding: 6.25rem 0;
 }
-.hero__inner {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 60px;
-  align-items: center;
-}
-.hero__tag {
-  display: inline-block;
-  background: rgba(124, 58, 237, .1);
-  color: var(--purple-dark);
-  padding: 6px 16px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-.hero h1 { color: var(--navy); margin-bottom: 20px; }
-.hero-subtitle {
-  font-size: clamp(30px, 4.5vw, 36px);
-  font-weight: 800;
-  line-height: 1.15;
-  margin-bottom: 16px;
-  color: var(--navy);
-}
-.hero__desc { margin-bottom: 8px; }
-.hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
-.small-list { list-style: none; padding: 0; margin-top: 16px; margin-bottom: 24px; }
-.small-list li { margin-bottom: 10px; font-size: 1.05rem; }
+.hero__inner { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3.75rem; align-items: center; }
+.hero__tag { display: inline-block; background: rgba(124, 58, 237, .1); color: var(--purple-dark); padding: .625rem 1.5rem; border-radius: 999px; font-size: .9375rem; font-weight: 600; margin-bottom: 1.75rem; }
+.hero h1 { color: var(--navy); margin-bottom: 1.5rem; }
+.hero-subtitle { font-size: 2.375rem; font-weight: 800; line-height: 1.15; margin-bottom: 1.5rem; color: var(--navy); }
+.hero__desc { margin-bottom: 1rem; font-size: 1.125rem; }
+.hero__buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.25rem; }
+.small-list { list-style: none; padding: 0; margin-top: 1.5rem; margin-bottom: 2.25rem; }
+.small-list li { margin-bottom: .875rem; font-size: 1.0625rem; }
 .small-list li::before { content: "✓ "; color: var(--purple); font-weight: 700; }
-.hero__card {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 24px 16px;
-  text-align: center;
-  box-shadow: var(--shadow);
-}
-.hero__card img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 24px;
-  display: block;
-  margin-bottom: 18px;
-}
-.hero__name { font-weight: 700; font-size: 20px; color: var(--navy); }
-.hero__role { color: var(--purple); font-weight: 500; }
+.hero__card { background: var(--white); border-radius: var(--radius); padding: 2rem 1.5rem; text-align: center; box-shadow: var(--shadow); }
+.hero__card img { width: 100%; height: auto; object-fit: contain; border-radius: 1.5rem; display: block; margin-bottom: 1.5rem; }
+.hero__name { font-weight: 700; font-size: 1.5rem; color: var(--navy); margin-bottom: .375rem; }
+.hero__role { color: var(--purple); font-weight: 500; font-size: 1.125rem; }
 
-/* =========================================
-   6. ОБО МНЕ (СТАТИСТИКА 2x2)
-   ========================================= */
+/* ==========================================================================
+   6. ОБО МНЕ (С ЗАЩИТОЙ ОТ СЖАТИЯ)
+   ========================================================================== */
 .about {
   display: grid;
   grid-template-columns: 1.2fr .8fr;
-  gap: 48px;
-  align-items: center;
-  margin-top: 24px;
+  gap: 3.75rem;
+  align-items: stretch;
+  margin-top: 2.5rem;
 }
-.about__text { font-size: 17px; line-height: 1.6; }
+.about__text { font-size: 1.125rem; line-height: 1.8; display: flex; flex-direction: column; justify-content: center; }
 
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-auto-rows: 1fr;
-  gap: 16px;
-  width: 100%;
-}
+/* Сетка статистики */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; width: 100%; height: 100%; }
+
+/* Сами карточки */
 .stat {
   background: var(--lavender-bg);
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 1.875rem 1.25rem;
   text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 100%;
+  min-height: 11.25rem; /* 180px */
+  flex-shrink: 0; /* ЗАЩИТА: не сжимается */
 }
-.stat b { display: block; font-size: 36px; color: var(--purple); line-height: 1.1; margin-bottom: 8px; }
-.stat span { font-size: 15px; color: var(--muted); line-height: 1.3; }
+.stat b { display: block; font-size: 3rem; color: var(--purple); line-height: 1.1; margin-bottom: .75rem; }
+.stat span { font-size: 1rem; color: var(--muted); line-height: 1.4; }
 
-/* =========================================
-   7. НАПРАВЛЕНИЯ
-   ========================================= */
-.cards {
+/* ==========================================================================
+   7. НАПРАВЛЕНИЯ, КЕЙСЫ, ОТЗЫВЫ (ЗАЩИТА ОТ СЖАТИЯ)
+   ========================================================================== */
+.cards, .cases, .reviews {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
   width: 100%;
   align-items: stretch;
 }
+.cards { grid-template-columns: repeat(4, 1fr); } /* Для направлений — 4 колонки */
 
-.card {
+/* Общие стили для всех карточек */
+.card, .case, .review, .price-card {
   background: var(--white);
   border-radius: var(--radius);
-  padding: 28px;
+  padding: 2rem;
   box-shadow: var(--shadow);
   transition: transform .2s;
+  
   display: flex;
   flex-direction: column;
   height: 100%;
-}
-.card:hover { transform: translateY(-4px); }
-.card h3 { color: var(--navy); margin-bottom: 10px; }
-.card p { color: var(--muted); font-size: 15px; flex-grow: 1; margin-bottom: 0; }
-.card__link {
-  display: inline-block;
-  margin-top: auto;
-  padding-top: 24px;
-  color: var(--purple);
-  font-weight: 600;
-  text-decoration: none;
+  flex-shrink: 0; /* ЗАЩИТА: карточка не сжимается меньше своего контента */
+  min-width: 0; /* Но может сжиматься, если нужно */
 }
 
-/* =========================================
+.card:hover { transform: translateY(-4px); }
+.card h3, .case h3, .review h3, .price-card h3 { color: var(--navy); margin-bottom: 1rem; font-size: 1.375rem; }
+
+/* ТЕКСТ (Растягивается, выталкивая низ) */
+.card p, .case p, .review p, .price-card__desc {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  flex-grow: 1;
+  margin-bottom: 0;
+}
+
+/* Нижние элементы прижимаются к низу */
+.card__link, .case__metric, .review__author, .price-card .btn {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  display: block;
+}
+
+.card__link { color: var(--purple); font-weight: 600; text-decoration: none; }
+.case__metric { border-top: 1px solid rgba(0,0,0,0.05); }
+.case__metric b { font-size: 2rem; color: var(--purple); display: block; margin-bottom: .5rem;}
+.case__metric span { display: block; font-size: .9375rem; color: var(--muted); }
+.review__author { font-weight: 600; color: var(--purple); font-size: 1rem; }
+
+/* ==========================================================================
    8. ФОРМАТЫ
-   ========================================= */
+   ========================================================================== */
 .pricing {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 32px;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
   width: 100%;
   align-items: stretch;
 }
-
-.price-card {
-  border: 1px solid rgba(124, 58, 237, .18);
-  border-radius: var(--radius);
-  padding: 32px 24px;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-.price-card--featured {
-  background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2));
-  color: var(--white);
-  border: none;
-  box-shadow: 0 16px 40px rgba(109, 40, 217, .35);
-}
-.price-card--featured .price-card__desc,
-.price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
-.price-card__time { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
-.price-card__desc { color: var(--muted); font-size: 15px; flex-grow: 1; margin-bottom: 24px; }
-.price-card__value { font-size: 32px; font-weight: 800; color: var(--purple); margin-bottom: 16px;}
+.price-card { border: 1px solid rgba(124, 58, 237, .18); padding: 2.5rem 2rem; }
+.price-card--featured { background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2)); color: var(--white); border: none; box-shadow: 0 16px 40px rgba(109, 40, 217, .35); }
+.price-card--featured .price-card__desc, .price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
+.price-card__time { color: var(--muted); font-size: 1rem; margin-bottom: .75rem; }
+.price-card__value { font-size: 2.5rem; font-weight: 800; color: var(--purple); margin-bottom: 1.5rem;}
 .price-card--featured .price-card__value { color: var(--white); }
-.price-card .btn { margin-top: auto; }
 
 /* =========================================
-   9. КЕЙСЫ
+   9. КОНТАКТЫ
    ========================================= */
-.cases {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 32px;
-  width: 100%;
-  align-items: stretch;
-}
-
-.case {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 28px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-.case__meta { color: var(--purple); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px;}
-.case h3 { color: var(--navy); margin-bottom: 12px; }
-.case p { color: var(--muted); font-size: 15px; margin-bottom: 24px;}
-.case__metric { margin-top: auto; padding-top: 16px; }
-.case__metric b { font-size: 28px; color: var(--purple); display: block; margin-bottom: 4px;}
-.case__metric span { display: block; font-size: 14px; color: var(--muted); }
-
-/* =========================================
-   10. ОТЗЫВЫ
-   ========================================= */
-.reviews {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 32px;
-  width: 100%;
-  align-items: stretch;
-}
-
-.review {
-  background: var(--white); /* Сделал фон белым, чтобы отличать от секции */
-  border-radius: var(--radius);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  box-shadow: var(--shadow);
-}
-.review p { color: var(--navy-soft); font-size: 16px; }
-.review p:first-child { flex-grow: 1; margin-bottom: 24px;}
-.review__author { margin-top: auto; font-weight: 600; color: var(--purple); font-size: 15px; }
-
-/* =========================================
-   11. КОНТАКТЫ + ФОРМА
-   ========================================= */
-.contact {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: start;
-  width: 100%;
-}
-.contact__info p { margin-bottom: 20px; color: rgba(255, 255, 255, .9); }
-.contact__list { list-style: none; }
-.contact__list li { margin-bottom: 10px; }
-.contact__list a { color: var(--white); font-weight: 600; }
-
-.form {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-}
-.form label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--navy);
-}
-.form input, .form textarea {
-  border: 1px solid rgba(124, 58, 237, .25);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font: inherit;
-  color: var(--text);
-  background: var(--lavender-bg);
-  outline: none;
-  transition: border .2s;
-}
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 3.75rem; align-items: start; width: 100%; }
+.contact__info p { margin-bottom: 1.5rem; color: rgba(255, 255, 255, .9); font-size: 1.125rem; line-height: 1.6;}
+.contact__list { list-style: none; font-size: 1.125rem; }
+.contact__list li { margin-bottom: 1rem; }
+.contact__list a { color: var(--white); font-weight: 600; text-decoration: none;}
+.form { background: var(--white); border-radius: var(--radius); padding: 3rem; display: flex; flex-direction: column; gap: 1.25rem; width: 100%; }
+.form label { display: flex; flex-direction: column; gap: .5rem; font-size: .9375rem; font-weight: 600; color: var(--navy); }
+.form input, .form textarea { border: 1px solid rgba(124, 58, 237, .25); border-radius: 12px; padding: 1rem 1.25rem; font: inherit; color: var(--text); background: var(--lavender-bg); outline: none; transition: border .2s; }
 .form input:focus, .form textarea:focus { border-color: var(--purple); }
-.form__check { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; color: var(--muted); }
+.form__check { flex-direction: row; align-items: center; gap: .75rem; font-weight: 400; color: var(--muted); font-size: .875rem;}
 
 /* =========================================
-   12. ПОДВАЛ (FOOTER)
+   10. ПОДВАЛ
    ========================================= */
-.footer {
-  background: var(--navy);
-  color: rgba(255, 255, 255, .8);
-  padding: 36px 0;
-}
-.footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
+.footer { background: var(--navy); color: rgba(255, 255, 255, .8); padding: 3rem 0; }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
 .footer .logo { color: var(--white); }
-.footer__social { display: flex; gap: 20px; }
+.footer__social { display: flex; gap: 1.5rem; font-size: 1rem; }
 .footer__social a { color: rgba(255, 255, 255, .85); text-decoration: none; }
 .footer__social a:hover { color: #C4B5FD; }
-.footer__copy { font-size: 14px; }
+.footer__copy { font-size: .9375rem; }
 
 /* =========================================
-   13. АДАПТИВНОСТЬ
+   11. АДАПТИВНОСТЬ (МИНИМАЛЬНАЯ, ЧТОБЫ НЕ ЛОМАЛОСЬ)
    ========================================= */
-@media (max-width: 1024px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
-  .pricing, .cases, .reviews { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 900px) {
-  .nav { display: none; }
-  .burger { display: block; }
-  .hero__inner, .about, .contact { grid-template-columns: 1fr; }
-  .section { padding: 56px 0; }
-  .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
-}
+/* Мы убрали жесткие медиа-запросы, которые ломали сетку. 
+   Теперь сайт будет использовать min-width: 1100px и просто скроллиться на маленьких экранах. 
+   Это гарантирует, что блоки не будут сжиматься. */

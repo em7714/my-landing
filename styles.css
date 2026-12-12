@@ -176,7 +176,7 @@ h3 { font-size: 20px; }
 .stat b { display: block; font-size: 30px; color: var(--purple); }
 .stat span { font-size: 14px; color: var(--muted); }
 
-/* ===== Карточки услуг ===== */
+/* ===== Карточки услуг-направления ===== */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -200,7 +200,7 @@ h3 { font-size: 20px; }
   text-decoration: none;
 }
 
-/* ===== Стоимость ===== */
+/* ===== Стоимость-Форматы ===== */
 .pricing {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

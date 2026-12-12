@@ -17,32 +17,43 @@
 }
 
 /* =========================================
-   2. СБРОС И БАЗА
+   2. СБРОС И ЖЕСТКАЯ ФИКСАЦИЯ
    ========================================= */
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+}
 
 body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
   color: var(--text);
   background: var(--white);
   line-height: 1.6;
+  
+  /* ГЛАВНОЕ: Запрещаем сайту сжиматься меньше 1200px. 
+     Появится горизонтальный скролл, как на findir */
+  min-width: 1200px; 
 }
 
-/* ФИКСИРОВАННЫЙ КОНТЕЙНЕР (не сжимается) */
+/* Контейнер имеет жесткую ширину и не сжимается */
 .container {
   max-width: 1140px;
   margin: 0 auto;
   padding: 0 20px;
-  width: 100%;
+  width: 1140px; /* Жесткая ширина */
 }
 
-/* ЗАГОЛОВКИ (фиксированные, не сжимаются) */
+/* Заголовки фиксированного размера */
 h1 { font-size: 52px; font-weight: 700; line-height: 1.2; }
 h2 { font-size: 38px; font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
 h3 { font-size: 22px; font-weight: 700; line-height: 1.3; }
 
-/* ОГРОМНЫЕ ОТСТУПЫ СЕКЦИЙ */
+/* Отступы секций */
 .section { padding: 120px 0; }
 .section--lavender { background: var(--lavender-bg); }
 .section--gradient {
@@ -60,6 +71,7 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.3; }
   background: rgba(255, 255, 255, .92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(124, 58, 237, .12);
+  min-width: 1200px; /* Шапка тоже не сжимается */
 }
 .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 80px; }
 .logo { font-weight: 800; font-size: 24px; letter-spacing: .5px; color: #000000; text-decoration: none; }
@@ -67,7 +79,7 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.3; }
 .nav { display: flex; gap: 28px; }
 .nav a { color: var(--navy-soft); text-decoration: none; font-weight: 500; font-size: 16px; transition: color .2s; }
 .nav a:hover { color: var(--purple); }
-.burger { display: none; background: none; border: none; font-size: 28px; color: var(--navy); cursor: pointer; }
+.burger { display: none; } /* Убираем бургер, т.к. сайт не адаптивный */
 
 /* =========================================
    4. КНОПКИ
@@ -90,59 +102,59 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.3; }
   background: radial-gradient(600px 300px at 85% 15%, rgba(139, 92, 246, .18), transparent), var(--lavender-bg);
   padding: 120px 0;
 }
-.hero__inner { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: center; }
+.hero__inner { display: grid; grid-template-columns: 680px 400px; gap: 60px; align-items: center; }
 .hero__tag { display: inline-block; background: rgba(124, 58, 237, .1); color: var(--purple-dark); padding: 10px 24px; border-radius: 999px; font-size: 15px; font-weight: 600; margin-bottom: 28px; }
 .hero h1 { color: var(--navy); margin-bottom: 24px; }
 .hero-subtitle { font-size: 38px; font-weight: 800; line-height: 1.15; margin-bottom: 24px; color: var(--navy); }
 .hero__desc { margin-bottom: 16px; font-size: 18px; }
-.hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 36px; }
+.hero__buttons { display: flex; gap: 16px; margin-top: 36px; }
 .small-list { list-style: none; padding: 0; margin-top: 24px; margin-bottom: 36px; }
 .small-list li { margin-bottom: 14px; font-size: 17px; }
 .small-list li::before { content: "✓ "; color: var(--purple); font-weight: 700; }
-.hero__card { background: var(--white); border-radius: var(--radius); padding: 32px 24px; text-align: center; box-shadow: var(--shadow); }
+.hero__card { background: var(--white); border-radius: var(--radius); padding: 32px 24px; text-align: center; box-shadow: var(--shadow); width: 400px; }
 .hero__card img { width: 100%; height: auto; object-fit: contain; border-radius: 24px; display: block; margin-bottom: 24px; }
 .hero__name { font-weight: 700; font-size: 24px; color: var(--navy); margin-bottom: 6px; }
 .hero__role { color: var(--purple); font-weight: 500; font-size: 18px; }
 
-/* ==========================================================================
-   6. ОБО МНЕ (ФИКСИРОВАННАЯ ВЫСОТА БЛОКОВ)
-   ========================================================================== */
+/* =========================================
+   6. ОБО МНЕ (ЖЕСТКИЕ БЛОКИ)
+   ========================================= */
 .about {
   display: grid;
-  grid-template-columns: 1.2fr .8fr;
+  grid-template-columns: 680px 380px; /* Жесткая ширина колонок */
   gap: 60px;
   align-items: stretch;
   margin-top: 48px;
 }
 .about__text { font-size: 18px; line-height: 1.8; display: flex; flex-direction: column; justify-content: center; }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; height: 100%; }
+.stats { display: grid; grid-template-columns: 180px 180px; gap: 20px; }
 
-/* ФИКСИРОВАННАЯ ВЫСОТА КАЖДОЙ КАРТОЧКИ */
+/* Фиксированная высота блоков */
 .stat {
   background: var(--lavender-bg);
   border-radius: var(--radius);
-  padding: 40px 24px;
+  padding: 30px 20px;
   text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 200px; /* Фиксированная высота, не сжимается */
+  height: 200px;
+  width: 180px;
 }
 .stat b { display: block; font-size: 52px; color: var(--purple); line-height: 1.1; margin-bottom: 12px; }
-.stat span { font-size: 17px; color: var(--muted); line-height: 1.4; }
+.stat span { font-size: 16px; color: var(--muted); line-height: 1.4; }
 
-/* ==========================================================================
-   7. НАПРАВЛЕНИЯ (ФИКСИРОВАННАЯ ВЫСОТА)
-   ========================================================================== */
+/* =========================================
+   7. НАПРАВЛЕНИЯ (ЖЕСТКАЯ ШИРИНА)
+   ========================================= */
 .cards {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 260px); /* 4 колонки по 260px */
   gap: 24px;
   width: 100%;
 }
 .card {
-  width: calc(25% - 18px); /* 4 колонки */
   background: var(--white);
   border-radius: var(--radius);
   padding: 40px 32px;
@@ -150,31 +162,32 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.3; }
   transition: transform .2s;
   display: flex;
   flex-direction: column;
-  min-height: 320px; /* Фиксированная минимальная высота */
+  width: 260px; /* Жесткая ширина */
+  min-height: 320px;
 }
 .card:hover { transform: translateY(-4px); }
 .card h3 { color: var(--navy); margin-bottom: 16px; font-size: 20px; }
 .card p { color: var(--muted); font-size: 16px; line-height: 1.6; flex-grow: 1; margin-bottom: 0; }
 .card__link { display: inline-block; margin-top: auto; padding-top: 24px; color: var(--purple); font-weight: 600; text-decoration: none; font-size: 16px; }
 
-/* ==========================================================================
-   8. ФОРМАТЫ (ФИКСИРОВАННАЯ ВЫСОТА)
-   ========================================================================== */
+/* =========================================
+   8. ФОРМАТЫ (ЖЕСТКАЯ ШИРИНА)
+   ========================================= */
 .pricing {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 360px); /* 3 колонки по 360px */
   gap: 24px;
   margin-top: 48px;
   width: 100%;
 }
 .price-card {
-  width: calc(33.333% - 16px); /* 3 колонки */
+  width: 360px; /* Жесткая ширина */
   border: 1px solid rgba(124, 58, 237, .18);
   border-radius: var(--radius);
   padding: 48px 36px;
   display: flex;
   flex-direction: column;
-  min-height: 420px; /* Фиксированная высота */
+  min-height: 420px;
 }
 .price-card--featured { background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2)); color: var(--white); border: none; box-shadow: 0 16px 40px rgba(109, 40, 217, .35); }
 .price-card--featured .price-card__desc, .price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
@@ -184,19 +197,25 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.3; }
 .price-card--featured .price-card__value { color: var(--white); }
 .price-card .btn { margin-top: auto; }
 
-/* ==========================================================================
-   9. КЕЙСЫ (ФИКСИРОВАННАЯ ВЫСОТА)
-   ========================================================================== */
-.cases { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 48px; width: 100%; }
+/* =========================================
+   9. КЕЙСЫ (ЖЕСТКАЯ ШИРИНА)
+   ========================================= */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 360px); /* 3 колонки по 360px */
+  gap: 24px;
+  margin-top: 48px;
+  width: 100%;
+}
 .case {
-  width: calc(33.333% - 16px); /* 3 колонки */
+  width: 360px;
   background: var(--white);
   border-radius: var(--radius);
   padding: 40px 32px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  min-height: 360px; /* Фиксированная высота */
+  min-height: 360px;
 }
 .case__meta { color: var(--purple); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;}
 .case h3 { color: var(--navy); margin-bottom: 16px; font-size: 20px; }
@@ -205,18 +224,24 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.3; }
 .case__metric b { font-size: 32px; color: var(--purple); display: block; margin-bottom: 8px;}
 .case__metric span { display: block; font-size: 15px; color: var(--muted); }
 
-/* ==========================================================================
-   10. ОТЗЫВЫ (ФИКСИРОВАННАЯ ВЫСОТА)
-   ========================================================================== */
-.reviews { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 48px; width: 100%; }
+/* =========================================
+   10. ОТЗЫВЫ (ЖЕСТКАЯ ШИРИНА)
+   ========================================= */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 360px); /* 3 колонки по 360px */
+  gap: 24px;
+  margin-top: 48px;
+  width: 100%;
+}
 .review {
-  width: calc(33.333% - 16px); /* 3 колонки */
+  width: 360px;
   background: var(--lavender-bg);
   border-radius: var(--radius);
   padding: 40px 32px;
   display: flex;
   flex-direction: column;
-  min-height: 300px; /* Фиксированная высота */
+  min-height: 300px;
 }
 .review p { color: var(--navy-soft); font-size: 17px; line-height: 1.7; }
 .review p:first-child { flex-grow: 1; margin-bottom: 32px;}
@@ -240,34 +265,11 @@ h3 { font-size: 22px; font-weight: 700; line-height: 1.3; }
    12. ПОДВАЛ
    ========================================= */
 .footer { background: var(--navy); color: rgba(255, 255, 255, .8); padding: 48px 0; }
-.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .footer .logo { color: var(--white); }
 .footer__social { display: flex; gap: 24px; font-size: 16px; }
 .footer__social a { color: rgba(255, 255, 255, .85); text-decoration: none; }
 .footer__social a:hover { color: #C4B5FD; }
 .footer__copy { font-size: 15px; }
 
-/* =========================================
-   13. АДАПТИВНОСТЬ (чтобы не ломалось на мобильных)
-   ========================================= */
-@media (max-width: 1024px) {
-  /* На планшетах карточки по 2 в ряд */
-  .card, .price-card, .case, .review { width: calc(50% - 12px); }
-  .section { padding: 80px 0; }
-  .about { gap: 40px; }
-  .hero__inner { grid-template-columns: 1fr; }
-  h1 { font-size: 40px; }
-  h2 { font-size: 32px; }
-}
-
-@media (max-width: 768px) {
-  /* На телефонах карточки по 1 в ряд */
-  .card, .price-card, .case, .review { width: 100%; }
-  .hero__inner, .about, .contact { grid-template-columns: 1fr; }
-  .section { padding: 60px 0; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .stat { height: auto; min-height: 160px; padding: 30px 20px; }
-  h1 { font-size: 32px; }
-  h2 { font-size: 26px; }
-  .form { padding: 32px 24px; }
-}
+/* МЕДИА-ЗАПРОСОВ БОЛЬШЕ НЕТ — сайт не сжимается, появляется горизонтальный скролл */

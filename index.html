@@ -3,427 +3,271 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f2f0fa">
-    <meta
-        name="description"
-        content="Елена Мордвинова — бизнес-аналитик. BI-аналитика, финансовое моделирование и управленческая отчетность."
-    >
-    <title>Елена Мордвинова — бизнес-аналитик</title>
+    <title>Елена Мордвинова | Бизнес-аналитик</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
     <header class="header">
         <div class="nav-container">
-            <a class="brand" href="#home" aria-label="Елена Мордвинова — на главную">
-                <span class="brand-mark">ЕМ</span>
-                <span class="brand-name">Елена Мордвинова</span>
-            </a>
-
-            <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
-                <span></span>
-                <span></span>
-            </button>
-
-            <nav class="nav" aria-label="Основная навигация">
+            <nav class="nav">
                 <a href="#home" class="nav-link active">Главная</a>
                 <a href="#about" class="nav-link">Обо мне</a>
                 <a href="#solutions" class="nav-link">Направления</a>
                 <a href="#expertise" class="nav-link">Экспертиза</a>
                 <a href="#contact" class="nav-link">Контакты</a>
             </nav>
-
-            <a class="nav-cta" href="#contact">Обсудить задачу <span>↗</span></a>
         </div>
     </header>
 
-    <main>
+    <!-- ПЛАВАЮЩИЕ ИКОНКИ -->
+    <div class="social-links">
+        <a href="#" target="_blank" title="MAX">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 13.5h-2v-4l-1.5 3-1.5-3v4h-2v-7h2l1.5 3 1.5-3h2v7z"/></svg>
+        </a>
+        <a href="https://t.me/ваш_ник" target="_blank" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        <a href="mailto:your@email.com" title="Написать на почту"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <!-- КНОПКА "НАВЕРХ" -->
+    <a href="#home" class="scroll-to-top" id="scrollTop" title="Наверх"><i class="fas fa-arrow-up"></i></a>
+
+    <div class="container">
+
+        <!-- ГЛАВНЫЙ ЭКРАН -->
         <section class="hero" id="home">
-            <div class="container hero-content">
+            <div class="hero-content">
                 <div class="hero-text">
-                    <div class="hero-badge">
-                        <span class="hero-badge-accent">Бизнес-аналитик</span>
-                        <span class="hero-badge-label">Аналитик данных · Руководитель проектов</span>
-                    </div>
-
-                    <p class="hero-kicker">Данные, которые помогают двигаться вперёд</p>
-
+                   <!-- ИЗМЕНЕНО: Бейдж в две строки -->
+<div class="hero-badge">
+    <span class="hero-badge-accent">Бизнес-аналитик</span>
+    <span class="hero-badge-label">Аналитик данных · Руководитель проектов</span>
+</div>
                     <h1>
                         <span class="name-grad">Елена</span><br>
                         <span class="name-dark">Мордвинова</span>
                     </h1>
-
-                    <p class="hero-sub">
-                        Помогаю принимать решения<br class="desktop-break">
-                        <span>на основе данных</span>
-                    </p>
-
-                    <p class="hero-desc">
-                        Специализируюсь на BI-аналитике и финансовом моделировании.
-                        Превращаю сложные цифры в понятные бизнес-показатели.
-                    </p>
-
-                    <div class="hero-buttons">
-                        <a href="#solutions" class="btn">
-                            Посмотреть направления <span>↗</span>
-                        </a>
-                        <a href="#contact" class="btn btn-outline">
-                            Обсудить задачу
-                        </a>
+                    <div class="hero-sub">
+                        <span class="hero-sub-left">Помогаю принимать решения</span>
+                        <span class="hero-sub-right">на основе данных</span>
                     </div>
-
-                    <div class="hero-proof">
-                        <span class="proof-icon"><i class="fa-solid fa-chart-line"></i></span>
-                        <span>20+ лет опыта в аналитике и управлении проектами</span>
+                    <p class="hero-desc">Специализируюсь на BI-аналитике и финансовом моделировании. Превращаю сложные цифры в понятные бизнес-показатели.</p>
+                    <div class="hero-buttons">
+                        <a href="#solutions" class="btn">Посмотреть направления</a>
+                        <a href="#contact" class="btn btn-outline">Обсудить задачу</a>
                     </div>
                 </div>
-
-                <div class="hero-visual">
-                    <div class="hero-visual-orbit orbit-one"></div>
-                    <div class="hero-visual-orbit orbit-two"></div>
-                    <div class="hero-image">
-                        <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
-                        <div class="hero-image-caption">
-                            <span class="caption-dot"></span>
-                            <span>
-                                <strong>Аналитика без лишней сложности</strong>
-                                <small>От данных — к понятным решениям</small>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="floating-stat">
-                        <span class="floating-stat-icon"><i class="fa-solid fa-chart-simple"></i></span>
-                        <span><strong>BI · DATA</strong><small>Аналитика и модели</small></span>
-                    </div>
-                    <div class="hero-sticker">DATA<br>TO<br>DECISIONS</div>
+                <div class="hero-image">
+                    <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
                 </div>
             </div>
-
             <a href="#about" class="scroll-down">
                 Листайте вниз <i class="fas fa-arrow-down"></i>
             </a>
         </section>
 
-        <div class="expertise-strip" aria-label="Области работы">
-            <div class="container expertise-strip-inner">
-                <span>BI-АНАЛИТИКА</span>
-                <i></i>
-                <span>ФИНАНСОВОЕ МОДЕЛИРОВАНИЕ</span>
-                <i></i>
-                <span>УПРАВЛЕНЧЕСКАЯ ОТЧЕТНОСТЬ</span>
-            </div>
-        </div>
-
+        <!-- ОБО МНЕ (ТЕМНЫЙ БЛОК + СВЕТЛОЕ ОКНО С ОБРАЗОВАНИЕМ) -->
         <section id="about" class="section dark-about-section">
-            <div class="container about-grid">
-                <div class="about-left">
-                    <p class="section-kicker section-kicker-light">Знакомство</p>
-                    <h2 class="text-white">Обо мне</h2>
-                    <p class="about-intro">
-                        Помогаю бизнесу видеть за цифрами главное — возможности,
-                        риски и точки роста.
-                    </p>
-
-                    <ul class="about-list text-light">
-                        <li>Более 20 лет опыта в телекоммуникациях на позициях аналитика и руководителя проектов.</li>
-                        <li>Специализируюсь на BI-аналитике, финансовом моделировании и управленческой отчетности.</li>
-                        <li>Умею говорить на одном языке с технарями и финансистами, переводя сложные данные в понятные бизнес-показатели.</li>
-                        <li>Помогаю находить узкие места в процессах и принимать решения, опираясь на цифры, а не на интуицию.</li>
-                    </ul>
-
-                    <a class="about-link" href="#contact">Обсудить вашу задачу <span>↗</span></a>
-                </div>
-
-                <div class="about-right light-box">
-                    <div class="box-heading">
-                        <span class="box-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-                        <span class="section-kicker">Образование</span>
+            <div class="dark-about-content">
+                <div class="about-grid">
+                    <!-- Левая колонка: Текст -->
+                    <div class="about-left">
+                        <h2 class="text-white">Обо мне</h2>
+                        <ul class="about-list text-light">
+                            <li>Более 20 лет опыта в телекоммуникациях на позициях аналитика и руководителя проектов.</li>
+                            <li>Специализируюсь на BI-аналитике, финансовом моделировании и управленческой отчетности.</li>
+                            <li>Умею говорить на одном языке с технарями и финансистами, переводя сложные данные в понятные бизнес-показатели.</li>
+                            <li>Помогаю находить узкие места в процессах и принимать решения, опираясь на цифры, а не на интуицию.</li>
+                        </ul>
                     </div>
-                    <h2 class="h2-small">Образование и квалификации</h2>
 
-                    <div class="edu-block">
-                        <h3>Высшее образование</h3>
-                        <div class="edu-item">
-                            <div class="edu-year">20XX</div>
-                            <div class="edu-title">Магистратура · ВУЗ</div>
-                            <div class="edu-desc">Специальность</div>
+                    <!-- Правая колонка: Образование (светлое окно) -->
+                    <div class="about-right light-box">
+                        <h2 class="h2-small">Образование и квалификации</h2>
+                        
+                        <div class="edu-block">
+                            <h3>Высшее образование</h3>
+                            <div class="edu-item">
+                                <div class="edu-year">20XX</div>
+                                <div class="edu-title">Магистратура · ВУЗ</div>
+                                <div class="edu-desc">Специальность</div>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="edu-block mt-30">
-                        <h3>Курсы и сертификации</h3>
-                        <div class="edu-item">
-                            <div class="edu-year">20XX</div>
-                            <div class="edu-title">Название курса</div>
-                            <div class="edu-desc">Организация</div>
+                        <div class="edu-block mt-30">
+                            <h3>Курсы и сертификации</h3>
+                            <div class="edu-item">
+                                <div class="edu-year">20XX</div>
+                                <div class="edu-title">Название курса</div>
+                                <div class="edu-desc">Организация</div>
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="education-note">
-                        <i class="fa-solid fa-circle-check"></i>
-                        Практический опыт и постоянное развитие
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- НАПРАВЛЕНИЯ И РЕШЕНИЯ -->
         <section id="solutions" class="section light-section">
-            <div class="container">
-                <div class="section-heading">
-                    <div>
-                        <p class="section-kicker">Чем могу помочь</p>
-                        <h2>Направления <span class="heading-grad">и решения</span></h2>
+            <h2>Направления и решения</h2>
+            <div class="grid">
+                <div class="solution-card">
+                    <div class="solution-img">
+                        <img src="assets/images/solution-1.webp" alt="Pivot и КУБ">
                     </div>
-                    <p class="section-lead">
-                        Подбираю инструменты и формат работы под конкретные задачи бизнеса.
-                    </p>
+                    <div class="solution-content">
+                        <h3>Pivot и КУБ</h3>
+                        <p>Построение сводных таблиц и кубов для глубокого анализа данных. Помогаю увидеть скрытые закономерности.</p>
+                    </div>
                 </div>
 
-                <div class="grid solutions-grid">
-                    <article class="solution-card">
-                        <div class="solution-img">
-                            <img src="assets/images/solution-1.webp" alt="Иллюстрация сводных таблиц и кубов" loading="lazy">
-                            <span class="solution-number">01</span>
-                        </div>
-                        <div class="solution-content">
-                            <span class="card-tag">АНАЛИЗ ДАННЫХ</span>
-                            <h3>Pivot и КУБ</h3>
-                            <p>Построение сводных таблиц и кубов для глубокого анализа данных. Помогаю увидеть скрытые закономерности.</p>
-                            <a href="#contact" class="card-link">Обсудить направление <span>↗</span></a>
-                        </div>
-                    </article>
+                <div class="solution-card">
+                    <div class="solution-img">
+                        <img src="assets/images/solution-2.webp" alt="Дашборды Power BI и SuperSet">
+                    </div>
+                    <div class="solution-content">
+                        <h3>Дашборды Power BI и SuperSet</h3>
+                        <p>Создание интерактивных дашбордов для руководства. Визуализация ключевых метрик в реальном времени.</p>
+                    </div>
+                </div>
 
-                    <article class="solution-card">
-                        <div class="solution-img">
-                            <img src="assets/images/solution-2.webp" alt="Иллюстрация дашборда Power BI и SuperSet" loading="lazy">
-                            <span class="solution-number">02</span>
-                        </div>
-                        <div class="solution-content">
-                            <span class="card-tag">ВИЗУАЛИЗАЦИЯ</span>
-                            <h3>Дашборды Power BI и SuperSet</h3>
-                            <p>Создание интерактивных дашбордов для руководства. Визуализация ключевых метрик в реальном времени.</p>
-                            <a href="#contact" class="card-link">Обсудить направление <span>↗</span></a>
-                        </div>
-                    </article>
+                <div class="solution-card">
+                    <div class="solution-img">
+                        <img src="assets/images/solution-3.webp" alt="Управленческая отчетность">
+                    </div>
+                    <div class="solution-content">
+                        <h3>Управленческая отчетность и продуктовая аналитика</h3>
+                        <p>Настройка управленческого учета и продуктовой аналитики. Отчеты, которые помогают принимать решения.</p>
+                    </div>
+                </div>
 
-                    <article class="solution-card">
-                        <div class="solution-img">
-                            <img src="assets/images/solution-3.webp" alt="Иллюстрация управленческой отчетности" loading="lazy">
-                            <span class="solution-number">03</span>
-                        </div>
-                        <div class="solution-content">
-                            <span class="card-tag">УПРАВЛЕНИЕ</span>
-                            <h3>Управленческая отчетность и продуктовая аналитика</h3>
-                            <p>Настройка управленческого учета и продуктовой аналитики. Отчеты, которые помогают принимать решения.</p>
-                            <a href="#contact" class="card-link">Обсудить направление <span>↗</span></a>
-                        </div>
-                    </article>
-
-                    <article class="solution-card">
-                        <div class="solution-img">
-                            <img src="assets/images/solution-4.webp" alt="Иллюстрация разработки сайтов" loading="lazy">
-                            <span class="solution-number">04</span>
-                        </div>
-                        <div class="solution-content">
-                            <span class="card-tag">ВЕБ-РАЗРАБОТКА</span>
-                            <h3>Создание сайтов</h3>
-                            <p>Разработка лендингов и корпоративных сайтов. Создание удобных интерфейсов для бизнеса.</p>
-                            <a href="#contact" class="card-link">Обсудить направление <span>↗</span></a>
-                        </div>
-                    </article>
+                <div class="solution-card">
+                    <div class="solution-img">
+                        <img src="assets/images/solution-4.webp" alt="Создание сайтов">
+                    </div>
+                    <div class="solution-content">
+                        <h3>Создание сайтов</h3>
+                        <p>Разработка лендингов и корпоративных сайтов. Создание удобных интерфейсов для бизнеса.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- ЭКСПЕРТИЗА (ТЕМНЫЙ БЛОК) -->
         <section id="expertise" class="section dark-section">
-            <div class="container">
-                <div class="section-heading section-heading-dark">
-                    <div>
-                        <p class="section-kicker section-kicker-light">Опыт и подход</p>
-                        <h2>Экспертиза <span class="heading-grad">и компетенции</span></h2>
-                    </div>
-                    <p class="section-lead">
-                        Соединяю бизнес-понимание, работу с данными и управление проектами.
-                    </p>
-                </div>
-
-                <div class="grid expertise-grid">
-                    <article class="card-dark">
-                        <span class="card-icon"><i class="fa-solid fa-chart-pie"></i></span>
-                        <span class="card-index">01 / BI</span>
+            <div class="dark-content">
+                <h2>Экспертиза и компетенции</h2>
+                <div class="grid">
+                    <div class="card-dark">
                         <h3>BI и визуализация данных</h3>
                         <p>Построение дашбордов и отчетности для руководства. Помогаю увидеть картину целиком, а не разрозненные цифры.</p>
-                    </article>
-                    <article class="card-dark">
-                        <span class="card-icon"><i class="fa-solid fa-calculator"></i></span>
-                        <span class="card-index">02 / FINANCE</span>
+                    </div>
+                    <div class="card-dark">
                         <h3>Финансовое моделирование</h3>
-                        <p>Разработка и аудит финансовых моделей (P&amp;L, Cash Flow, Unit-экономика). Оценка инвестиционных проектов.</p>
-                    </article>
-                    <article class="card-dark">
-                        <span class="card-icon"><i class="fa-solid fa-list-check"></i></span>
-                        <span class="card-index">03 / BUSINESS</span>
+                        <p>Разработка и аудит финансовых моделей (P&L, Cash Flow, Unit-экономика). Оценка инвестиционных проектов.</p>
+                    </div>
+                    <div class="card-dark">
                         <h3>Бизнес-анализ и требования</h3>
                         <p>Сбор и приоритизация требований. Перевод бизнес-задач в четкие технические задания для разработки.</p>
-                    </article>
-                    <article class="card-dark">
-                        <span class="card-icon"><i class="fa-solid fa-file-lines"></i></span>
-                        <span class="card-index">04 / REPORTS</span>
+                    </div>
+                    <div class="card-dark">
                         <h3>Управленческая отчетность</h3>
                         <p>Настройка управленческого учета. Создание отчетов, которые помогают принимать решения.</p>
-                    </article>
+                    </div>
                 </div>
 
-                <div class="process-heading">
-                    <p class="section-kicker section-kicker-light">Просто и прозрачно</p>
-                    <h2>Как проходит <span class="heading-grad">работа</span></h2>
-                </div>
-
-                <div class="process-grid">
-                    <article class="process-card">
-                        <span class="process-num-dark">01</span>
+                <h2 class="mt-60">Как проходит работа</h2>
+                <div class="grid">
+                    <div class="card-dark">
+                        <div class="process-num-dark">01</div>
                         <h3>Знакомство и запрос</h3>
                         <p>Уточняем задачу и договариваемся о формате встречи.</p>
-                    </article>
-                    <article class="process-card">
-                        <span class="process-num-dark">02</span>
+                    </div>
+                    <div class="card-dark">
+                        <div class="process-num-dark">02</div>
                         <h3>Разбор и ресурсы</h3>
                         <p>Смотрим на данные, находим узкие места и определяем ресурсы.</p>
-                    </article>
-                    <article class="process-card">
-                        <span class="process-num-dark">03</span>
+                    </div>
+                    <div class="card-dark">
+                        <div class="process-num-dark">03</div>
                         <h3>Первые шаги</h3>
                         <p>Намечаем первые действия, которые вы сможете внедрить.</p>
-                    </article>
-                    <article class="process-card">
-                        <span class="process-num-dark">04</span>
+                    </div>
+                    <div class="card-dark">
+                        <div class="process-num-dark">04</div>
                         <h3>После встреч</h3>
                         <p>Подводим итог и закрепляем результат.</p>
-                    </article>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- СЕКЦИЯ "СВЯЗАТЬСЯ СО МНОЙ" (КАК НА СКРИНШОТЕ) -->
         <section id="contact" class="section contact-final-section">
-            <div class="contact-bg-elements" aria-hidden="true">
+            <div class="contact-bg-elements">
                 <div class="bg-shape bg-shape-1"></div>
                 <div class="bg-shape bg-shape-2"></div>
                 <div class="bg-shape bg-shape-3"></div>
             </div>
 
-            <div class="container contact-final-content">
-                <span class="contact-eyebrow">ЕСТЬ ЗАДАЧА?</span>
+            <div class="contact-final-content">
+                <span class="contact-eyebrow">ВСЁ ЕЩЁ ДУМАЕТЕ?</span>
                 <h2 class="contact-title">
-                    Давайте превратим данные<br>
-                    в <span class="grad-text">уверенную опору</span><br>
-                    для решений
+                    Сотни строк данных станут<br>вашей <span class="grad-text">уверенной опорой</span> в<br>решениях
                 </h2>
-                <p class="contact-subtitle">
-                    Напишите мне на почту или в Telegram либо позвоните.
-                    Буду рада помочь с решением вашей задачи!
-                </p>
-
+                <p class="contact-subtitle">Напишите мне на почту или в Telegram либо позвоните. Буду рада помочь с решением вашей задачи!</p>
+                
                 <div class="contact-actions">
-                    <a href="mailto:your@email.com" class="btn btn-gradient">
-                        Обсудить задачу <i class="fas fa-arrow-right"></i>
-                    </a>
-                    <a href="https://t.me/ваш_ник" target="_blank" rel="noopener noreferrer" class="btn-contact-light">
+                    <a href="mailto:your@email.com" class="btn btn-gradient">Обсудить задачу <i class="fas fa-arrow-right"></i></a>
+                    <a href="https://t.me/ваш_ник" target="_blank" class="btn-contact-light">
                         <i class="fab fa-telegram-plane"></i> Написать в Telegram
                     </a>
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="btn-contact-light">
+                    <a href="#" target="_blank" class="btn-contact-light">
                         <span class="max-icon">M</span> Написать в MAX
                     </a>
                 </div>
 
                 <div class="contact-phone">
-                    <i class="fas fa-phone"></i>
-                    <span>Или позвоните:</span>
-                    <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+                    <i class="fas fa-phone"></i> Или позвоните: <a href="tel:+70000000000">+7 (000) 000-00-00</a>
                 </div>
             </div>
         </section>
-    </main>
 
-    <footer class="footer">
-        <div class="container footer-inner">
-            <a class="brand footer-brand" href="#home">
-                <span class="brand-mark">ЕМ</span>
-                <span class="brand-name">Елена Мордвинова</span>
-            </a>
-            <span>Бизнес-аналитик · BI · Финансовое моделирование</span>
-            <a href="#home" class="footer-top">Наверх ↑</a>
-        </div>
-    </footer>
-
-    <div class="social-links" aria-label="Связаться">
-        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="MAX" title="MAX">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 13.5h-2v-4l-1.5 3-1.5-3v4h-2v-7h2l1.5 3 1.5-3h2v7z"/>
-            </svg>
-        </a>
-        <a href="https://t.me/ваш_ник" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
-            <i class="fab fa-telegram-plane"></i>
-        </a>
-        <a href="mailto:your@email.com" aria-label="Написать на почту" title="Написать на почту">
-            <i class="fas fa-envelope"></i>
-        </a>
     </div>
 
-    <a href="#home" class="scroll-to-top" id="scrollTop" aria-label="Наверх" title="Наверх">
-        <i class="fas fa-arrow-up"></i>
-    </a>
-
+    <!-- СКРИПТ -->
     <script>
-        const sections = document.querySelectorAll("main section[id]");
+        const sections = document.querySelectorAll("section");
         const navLinks = document.querySelectorAll(".nav-link");
         const scrollTopBtn = document.getElementById("scrollTop");
-        const menuToggle = document.querySelector(".menu-toggle");
-        const nav = document.querySelector(".nav");
 
-        function updatePageState() {
-            let current = "home";
-
+        window.addEventListener("scroll", () => {
+            let current = "";
             sections.forEach((section) => {
-                if (window.scrollY >= section.offsetTop - 180) {
-                    current = section.id;
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute("id");
                 }
             });
 
             navLinks.forEach((link) => {
-                const isActive = link.getAttribute("href") === `#${current}`;
-                link.classList.toggle("active", isActive);
-                if (isActive) {
-                    link.setAttribute("aria-current", "page");
-                } else {
-                    link.removeAttribute("aria-current");
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${current}`) {
+                    link.classList.add("active");
                 }
             });
 
-            scrollTopBtn.classList.toggle("visible", window.scrollY > 400);
-        }
-
-        window.addEventListener("scroll", updatePageState, { passive: true });
-        window.addEventListener("load", updatePageState);
-
-        menuToggle.addEventListener("click", () => {
-            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-            menuToggle.setAttribute("aria-expanded", String(!isOpen));
-            menuToggle.setAttribute("aria-label", isOpen ? "Открыть меню" : "Закрыть меню");
-            nav.classList.toggle("is-open", !isOpen);
-            document.body.classList.toggle("menu-open", !isOpen);
-        });
-
-        navLinks.forEach((link) => {
-            link.addEventListener("click", () => {
-                nav.classList.remove("is-open");
-                menuToggle.setAttribute("aria-expanded", "false");
-                menuToggle.setAttribute("aria-label", "Открыть меню");
-                document.body.classList.remove("menu-open");
-            });
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add("visible");
+            } else {
+                scrollTopBtn.classList.remove("visible");
+            }
         });
     </script>
 </body>

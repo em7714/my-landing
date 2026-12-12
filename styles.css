@@ -102,38 +102,40 @@ body { /* Тело */
     max-width: 640px; /* Ширина */
 }  /* Конец текста */
 
-/* ИЗМЕНЕНО: Бейдж в одну строку */
-.hero-badge {
+.hero-badge { /* Контейнер бейджа */
     display: inline-flex; /* Строчный флекс */
-    align-items: center; /* Центрирование */
-    gap: 6px; /* Расстояние */
-    background-color: #ffffff; /* Фон */
-    padding: 6px; /* Отступы */
-    border-radius: 40px; /* Скругление */
+    flex-direction: column; /* Выстраиваем элементы в колонку (друг под другом) */
+    align-items: flex-start; /* Прижимаем элементы к левому краю */
+    gap: 8px; /* Расстояние между строками */
+    background-color: #ffffff; /* Белый фон */
+    padding: 12px 20px; /* Внутренние отступы, чтобы текст не прилипал */
+    border-radius: 30px; /* Скругление всего блока */
     box-shadow: var(--shadow-soft); /* Тень */
     border: 1px solid var(--border-color); /* Обводка */
     margin-bottom: 28px; /* Отступ снизу */
-} /* Конец бейджа */
+}
 
-.hero-badge-accent { /* Акцент */
+.hero-badge-accent { /* Плашка "Бизнес-аналитик" */
     background: var(--grad); /* Градиент */
-    color: #ffffff; /* Цвет */
-    font-size: 1.1rem; /* Размер */
+    color: #ffffff; /* Белый текст */
+    font-size: 0.95rem; /* Размер шрифта */
     font-weight: 800; /* Жирный */
     text-transform: uppercase; /* Заглавные */
     letter-spacing: 0.08em; /* Разрядка */
-    padding: 8px 16px; /* Отступы */
-    border-radius: 30px; /* Скругление */
-} /* Конец акцента */
+    padding: 8px 20px; /* Отступы внутри плашки */
+    border-radius: 30px; /* Скругление плашки */
+    white-space: nowrap; /* Запрет переноса */
+}
 
-.hero-badge-label { /* Текст */
-    color: var(--dark); /* Цвет */
-    font-size: 1.1rem; /* Размер */
+.hero-badge-label { /* Текст "Аналитик данных..." */
+    color: var(--dark); /* Темный цвет */
+    font-size: 0.95rem; /* Размер шрифта */
     font-weight: 800; /* Жирный */
     text-transform: uppercase; /* Заглавные */
     letter-spacing: 0.12em; /* Разрядка */
-    padding: 0 12px; /* Отступы */
-} /* Конец текста */
+    padding-left: 4px; /* Небольшой отступ слева для выравнивания с плашкой */
+    white-space: nowrap; /* Запрет переноса */
+}
 
 .hero-text h1 { /* Заголовок */
     font-size: 3rem; /* Размер */

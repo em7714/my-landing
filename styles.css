@@ -1,5 +1,5 @@
 /* =========================================
-   1. БАЗОВЫЕ ПЕРЕМЕННЫЕ (ПАЛИТРА И СЕТКА)
+   1. БАЗОВЫЕ ПЕРЕМЕННЫЕ
    ========================================= */
 :root {
   --lavender-bg: #F5F2FC;
@@ -17,7 +17,7 @@
 }
 
 /* =========================================
-   2. СБРОС СТИЛЕЙ И БАЗОВЫЕ НАСТРОЙКИ
+   2. СБРОС И БАЗА
    ========================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -41,7 +41,7 @@ h1 { font-size: clamp(32px, 5vw, 52px); }
 h2 { font-size: clamp(26px, 3.5vw, 38px); margin-bottom: 12px; }
 h3 { font-size: 20px; }
 
-.section { padding: 100px 0; } /* Оставил большие отступы между секциями */
+.section { padding: 100px 0; }
 .section--lavender { background: var(--lavender-bg); }
 .section--gradient {
   background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
@@ -51,38 +51,19 @@ h3 { font-size: 20px; }
 .section__subtitle { color: var(--muted); margin-bottom: 40px; }
 
 /* =========================================
-   3. ШАПКА (HEADER)
+   3. ШАПКА
    ========================================= */
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  position: sticky; top: 0; z-index: 10;
   background: rgba(255, 255, 255, .92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(124, 58, 237, .12);
 }
-.header__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  height: 72px;
-}
-.logo {
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: .5px;
-  color: #000000;
-  text-decoration: none;
-}
+.header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
+.logo { font-weight: 800; font-size: 22px; letter-spacing: .5px; color: #000; text-decoration: none; }
 .logo span { color: var(--purple); }
 .nav { display: flex; gap: 26px; }
-.nav a {
-  color: var(--navy-soft);
-  text-decoration: none;
-  font-weight: 500;
-  transition: color .2s;
-}
+.nav a { color: var(--navy-soft); text-decoration: none; font-weight: 500; transition: color .2s; }
 .nav a:hover { color: var(--purple); }
 .burger { display: none; background: none; border: none; font-size: 26px; color: var(--navy); cursor: pointer; }
 
@@ -90,181 +71,127 @@ h3 { font-size: 20px; }
    4. КНОПКИ
    ========================================= */
 .btn {
-  display: inline-block;
-  padding: 14px 30px;
-  border-radius: 999px;
-  font-weight: 600;
-  text-decoration: none;
-  border: 2px solid transparent;
-  transition: all .2s;
-  cursor: pointer;
-  font-size: 16px;
+  display: inline-block; padding: 14px 30px; border-radius: 999px;
+  font-weight: 600; text-decoration: none; border: 2px solid transparent;
+  transition: all .2s; cursor: pointer; font-size: 16px;
 }
-.btn--primary {
-  background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
-  color: var(--white);
-  box-shadow: var(--shadow);
-}
+.btn--primary { background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2)); color: var(--white); box-shadow: var(--shadow); }
 .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(109, 40, 217, .25); }
-.btn--outline {
-  border-color: var(--purple);
-  color: var(--purple);
-  background: transparent;
-}
+.btn--outline { border-color: var(--purple); color: var(--purple); background: transparent; }
 .btn--outline:hover { background: var(--purple); color: var(--white); }
 .btn--full { width: 100%; text-align: center; }
 
 /* =========================================
-   5. ПЕРВЫЙ ЭКРАН (HERO)
+   5. HERO
    ========================================= */
 .hero {
   background: radial-gradient(600px 300px at 85% 15%, rgba(139, 92, 246, .18), transparent), var(--lavender-bg);
   padding: 90px 0;
 }
-.hero__inner {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 60px;
-  align-items: center;
-}
-.hero__tag {
-  display: inline-block;
-  background: rgba(124, 58, 237, .1);
-  color: var(--purple-dark);
-  padding: 6px 16px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
+.hero__inner { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: center; }
+.hero__tag { display: inline-block; background: rgba(124, 58, 237, .1); color: var(--purple-dark); padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
 .hero h1 { color: var(--navy); margin-bottom: 20px; }
-.hero-subtitle {
-  font-size: clamp(30px, 4.5vw, 36px);
-  font-weight: 800;
-  line-height: 1.15;
-  margin-bottom: 16px;
-  color: var(--navy);
-}
+.hero-subtitle { font-size: clamp(30px, 4.5vw, 36px); font-weight: 800; line-height: 1.15; margin-bottom: 16px; color: var(--navy); }
 .hero__desc { margin-bottom: 8px; }
 .hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
 .small-list { list-style: none; padding: 0; margin-top: 16px; margin-bottom: 24px; }
 .small-list li { margin-bottom: 10px; font-size: 1.05rem; }
 .small-list li::before { content: "✓ "; color: var(--purple); font-weight: 700; }
-.hero__card {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 24px 16px;
-  text-align: center;
-  box-shadow: var(--shadow);
-}
-.hero__card img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  border-radius: 24px;
-  display: block;
-  margin-bottom: 18px;
-}
+.hero__card { background: var(--white); border-radius: var(--radius); padding: 24px 16px; text-align: center; box-shadow: var(--shadow); }
+.hero__card img { width: 100%; height: auto; object-fit: contain; border-radius: 24px; display: block; margin-bottom: 18px; }
 .hero__name { font-weight: 700; font-size: 20px; color: var(--navy); }
 .hero__role { color: var(--purple); font-weight: 500; }
 
 /* =========================================
    6. ОБО МНЕ
    ========================================= */
-.about {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 48px;
-  align-items: center;
-  margin-top: 24px;
-}
+.about { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; margin-top: 24px; }
 .about__text { font-size: 17px; line-height: 1.6; }
 
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-auto-rows: 1fr;
-  gap: 16px;
-  width: 100%;
-}
+/* Сетка статистики: растягиваем по высоте */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+
 .stat {
-  background: var(--lavender-bg);
-  border-radius: var(--radius);
+  background: var(--lavender-bg); 
+  border-radius: var(--radius); 
   padding: 24px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  text-align: center; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
   align-items: center;
-  height: 100%;
-  min-height: auto; /* Фиксированная высота статов */
+  height: 100%; /* Растягивается на всю высоту ячейки */
+  min-height: 160px;
 }
 .stat b { display: block; font-size: 36px; color: var(--purple); line-height: 1.1; margin-bottom: 8px; }
 .stat span { font-size: 15px; color: var(--muted); line-height: 1.3; }
 
 /* =========================================
-   7. НАПРАВЛЕНИЯ
+   7. НАПРАВЛЕНИЯ (РОВНЫЙ НИЗ)
    ========================================= */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  width: 100%;
-  align-items: stretch;
+.cards { 
+  display: grid; 
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 24px; 
+  width: 100%; 
+  align-items: stretch; /* Карточки одной высоты */
 }
 
 .card {
-  background: var(--white);
-  border-radius: var(--radius);
+  background: var(--white); 
+  border-radius: var(--radius); 
   padding: 32px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow); 
   transition: transform .2s;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: auto; /* ВЫСОТА ВОЗВРАЩЕНА */
+  display: flex; 
+  flex-direction: column; 
+  height: 100%; /* Занимает всю высоту ячейки */
+  min-height: 320px;
 }
 .card:hover { transform: translateY(-4px); }
 .card h3 { color: var(--navy); margin-bottom: 12px; }
-.card p { color: var(--muted); font-size: 15px; flex-grow: 1; margin-bottom: 0; }
-.card__link {
-  display: inline-block;
-  margin-top: auto;
-  padding-top: 24px;
-  color: var(--purple);
-  font-weight: 600;
-  text-decoration: none;
+
+/* Текст растягивается, выталкивая ссылку вниз */
+.card p { 
+  color: var(--muted); 
+  font-size: 15px; 
+  flex-grow: 1; /* Занимает свободное место */
+  margin-bottom: 0; 
+}
+
+/* Ссылка прижата к низу */
+.card__link { 
+  display: inline-block; 
+  margin-top: auto; /* Прижимает к низу */
+  padding-top: 24px; 
+  color: var(--purple); 
+  font-weight: 600; 
+  text-decoration: none; 
 }
 
 /* =========================================
-   8. ФОРМАТЫ
+   8. ФОРМАТЫ (РОВНЫЙ НИЗ)
    ========================================= */
-.pricing {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 32px;
-  width: 100%;
-  align-items: stretch;
+.pricing { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 24px; 
+  margin-top: 32px; 
+  width: 100%; 
+  align-items: stretch; 
 }
 
 .price-card {
-  border: 1px solid rgba(124, 58, 237, .18);
-  border-radius: var(--radius);
+  border: 1px solid rgba(124, 58, 237, .18); 
+  border-radius: var(--radius); 
   padding: 36px 28px;
-  display: flex;
-  flex-direction: column;
+  display: flex; 
+  flex-direction: column; 
   height: 100%;
-  min-height: auto; /* ВЫСОТА ВОЗВРАЩЕНА */
+  min-height: 320px;
 }
-.price-card--featured {
-  background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2));
-  color: var(--white);
-  border: none;
-  box-shadow: 0 16px 40px rgba(109, 40, 217, .35);
-}
-.price-card--featured .price-card__desc,
-.price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
+.price-card--featured { background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2)); color: var(--white); border: none; box-shadow: 0 16px 40px rgba(109, 40, 217, .35); }
+.price-card--featured .price-card__desc, .price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
 .price-card__time { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
 .price-card__desc { color: var(--muted); font-size: 15px; flex-grow: 1; margin-bottom: 24px; }
 .price-card__value { font-size: 32px; font-weight: 800; color: var(--purple); margin-bottom: 16px;}
@@ -272,124 +199,103 @@ h3 { font-size: 20px; }
 .price-card .btn { margin-top: auto; }
 
 /* =========================================
-   9. КЕЙСЫ
+   9. КЕЙСЫ (РОВНЫЙ НИЗ)
    ========================================= */
-.cases {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 32px;
-  width: 100%;
-  align-items: stretch;
+.cases { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 24px; 
+  margin-top: 32px; 
+  width: 100%; 
+  align-items: stretch; 
 }
 
 .case {
-  background: var(--white);
-  border-radius: var(--radius);
+  background: var(--white); 
+  border-radius: var(--radius); 
   padding: 32px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
+  box-shadow: var(--shadow); 
+  display: flex; 
+  flex-direction: column; 
   height: 100%;
-  min-height: auto; /* ВЫСОТА ВОЗВРАЩЕНА */
+  min-height: 320px;
 }
 .case__meta { color: var(--purple); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px;}
 .case h3 { color: var(--navy); margin-bottom: 12px; }
 .case p { color: var(--muted); font-size: 15px; margin-bottom: 24px;}
-.case__metric { margin-top: auto; padding-top: 16px; }
+.case__metric { margin-top: auto; padding-top: 16px; } /* Прижата к низу */
 .case__metric b { font-size: 28px; color: var(--purple); display: block; margin-bottom: 4px;}
 .case__metric span { display: block; font-size: 14px; color: var(--muted); }
 
 /* =========================================
-   10. ОТЗЫВЫ
+   10. ОТЗЫВЫ (РОВНЫЙ НИЗ)
    ========================================= */
-.reviews-title {
-  margin-top: 80px; 
-}
+.reviews-title { margin-top: 80px; }
 
-.reviews {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 32px;
-  width: 100%;
-  align-items: stretch;
+.reviews { 
+  display: grid; 
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 24px; 
+  margin-top: 32px; 
+  width: 100%; 
+  align-items: stretch; 
 }
 
 .review {
   background: var(--white); 
-  border-radius: var(--radius);
+  border-radius: var(--radius); 
   padding: 32px;
-  display: flex;
-  flex-direction: column;
+  display: flex; 
+  flex-direction: column; 
+  box-shadow: var(--shadow); 
   height: 100%;
-  box-shadow: var(--shadow);
-  min-height: auto; /* ВЫСОТА ВОЗВРАЩЕНА */
+  min-height: 320px;
 }
 .review p { color: var(--navy-soft); font-size: 16px; }
-.review p:first-child { flex-grow: 1; margin-bottom: 24px;}
-.review__author { margin-top: auto; font-weight: 600; color: var(--purple); font-size: 15px; }
+.review p:first-child { flex-grow: 1; margin-bottom: 24px;} /* Растягиваем текст */
+.review__author { margin-top: auto; font-weight: 600; color: var(--purple); font-size: 15px; } /* Прижат к низу */
 
 /* =========================================
    11. КОНТАКТЫ + ФОРМА
    ========================================= */
-.contact {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: start;
-  width: 100%;
+.contact { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 60px; 
+  align-items: stretch; /* Форма и текст одинаковой высоты */
+  width: 100%; 
+}
+
+.contact__info { 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; /* Текст по центру по вертикали */
 }
 .contact__info p { margin-bottom: 20px; color: rgba(255, 255, 255, .9); }
 .contact__list { list-style: none; }
 .contact__list li { margin-bottom: 10px; }
 .contact__list a { color: var(--white); font-weight: 600; }
 
-.form {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
+.form { 
+  background: var(--white); 
+  border-radius: var(--radius); 
+  padding: 36px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 16px; 
+  width: 100%; 
+  height: 100%; /* Форма на всю высоту */
 }
-.form label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--navy);
-}
-.form input, .form textarea {
-  border: 1px solid rgba(124, 58, 237, .25);
-  border-radius: 10px;
-  padding: 14px 16px;
-  font: inherit;
-  color: var(--text);
-  background: var(--lavender-bg);
-  outline: none;
-  transition: border .2s;
-}
+.form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--navy); }
+.form input, .form textarea { border: 1px solid rgba(124, 58, 237, .25); border-radius: 10px; padding: 14px 16px; font: inherit; color: var(--text); background: var(--lavender-bg); outline: none; transition: border .2s; }
 .form input:focus, .form textarea:focus { border-color: var(--purple); }
 .form__check { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; color: var(--muted); }
 
 /* =========================================
-   12. ПОДВАЛ (FOOTER)
+   12. ПОДВАЛ
    ========================================= */
-.footer {
-  background: var(--navy);
-  color: rgba(255, 255, 255, .8);
-  padding: 40px 0;
-}
-.footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
+.footer { background: var(--navy); color: rgba(255, 255, 255, .8); padding: 40px 0; }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .footer .logo { color: var(--white); }
 .footer__social { display: flex; gap: 20px; }
 .footer__social a { color: rgba(255, 255, 255, .85); text-decoration: none; }
@@ -411,5 +317,5 @@ h3 { font-size: 20px; }
   .section { padding: 60px 0; }
   .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
-  .card, .price-card, .case, .review { min-height: auto; } /* На мобильных высота авто */
+  .card, .price-card, .case, .review { min-height: auto; }
 }

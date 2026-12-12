@@ -138,7 +138,12 @@ h3 { font-size: 20px; }
   color: var(--navy);
   margin-bottom: 20px;
 }
-.hero__subtitle { font-size: 18px; color: var(--muted); margin-bottom: 32px; }
+.hero-subtitle {
+  font-size: 18px;          /* меньше, чем у h1 */
+  color: var(--muted);      /* приглушённый, не такой яркий */
+  line-height: 1.4;
+}
+
 .hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; }
 
 /* ===== Список с галочками ===== */

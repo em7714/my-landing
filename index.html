@@ -44,6 +44,7 @@
         <section class="hero" id="home">
             <div class="hero-content">
                 <div class="hero-text">
+                    <!-- ИЗМЕНЕНО: Бейдж в две строки -->
                     <div class="hero-badge">
                         <span class="hero-badge-accent">Бизнес-аналитик</span>
                         <span class="hero-badge-label">Аналитик данных · Руководитель проектов</span>
@@ -71,13 +72,16 @@
             </a>
         </section>
 
-        <!-- СЕКЦИЯ "ОБО МНЕ" И "ОБРАЗОВАНИЕ" -->
-        <section id="about" class="section light-section">
+        <!-- СЕКЦИЯ "ОБО МНЕ" (3 КОЛОНКИ, ВЫСОТА ЭКРАНА) -->
+        <section id="about" class="section about-section">
+            <div class="about-header">
+                <h2>Обо мне</h2>
+                <h2 class="h2-small">Образование и квалификации</h2>
+            </div>
+            
             <div class="about-grid">
-                
                 <!-- Левая колонка: Тезисы -->
                 <div class="about-left">
-                    <h2>Обо мне</h2>
                     <ul class="about-list">
                         <li>Более 20 лет опыта в телекоммуникациях на позициях аналитика и руководителя проектов.</li>
                         <li>Специализируюсь на BI-аналитике, финансовом моделировании и управленческой отчетности.</li>
@@ -86,33 +90,79 @@
                     </ul>
                 </div>
 
-                <!-- Правая колонка: Образование -->
-                <div class="about-right">
-                    <h2 class="h2-small">Образование и квалификации</h2>
-                    <div class="edu-timeline">
-                        <div class="edu-block">
-                            <h3>Высшее образование</h3>
-                            <div class="edu-item">
-                                <div class="edu-year">20XX</div>
-                                <div class="edu-title">Магистратура · ВУЗ</div>
-                                <div class="edu-desc">Специальность</div>
-                            </div>
-                        </div>
-                        <div class="edu-block">
-                            <h3>Курсы и сертификации</h3>
-                            <div class="edu-item">
-                                <div class="edu-year">20XX</div>
-                                <div class="edu-title">Название курса</div>
-                                <div class="edu-desc">Организация</div>
-                            </div>
+                <!-- Центральная колонка: Высшее образование -->
+                <div class="about-center">
+                    <div class="edu-block">
+                        <h3>Высшее образование</h3>
+                        <div class="edu-item">
+                            <div class="edu-year">20XX</div>
+                            <div class="edu-title">Магистратура · ВУЗ</div>
+                            <div class="edu-desc">Специальность</div>
                         </div>
                     </div>
                 </div>
 
+                <!-- Правая колонка: Курсы -->
+                <div class="about-right">
+                    <div class="edu-block">
+                        <h3>Курсы и сертификации</h3>
+                        <div class="edu-item">
+                            <div class="edu-year">20XX</div>
+                            <div class="edu-title">Название курса</div>
+                            <div class="edu-desc">Организация</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- СЕКЦИЯ "ЭКСПЕРТИЗА" (ТЕМНЫЙ ФОН, ОБЪЕДИНЯЕТ КОМПЕТЕНЦИИ И РАБОТУ) -->
+        <!-- СЕКЦИЯ "НАПРАВЛЕНИЯ И РЕШЕНИЯ" (СРАЗУ ПОСЛЕ ОБО МНЕ) -->
+        <section id="solutions" class="section light-section">
+            <h2>Направления и решения</h2>
+            <div class="grid">
+                <div class="solution-card">
+                    <div class="solution-img">
+                        <img src="assets/images/solution-1.webp" alt="Pivot и КУБ">
+                    </div>
+                    <div class="solution-content">
+                        <h3>Pivot и КУБ</h3>
+                        <p>Построение сводных таблиц и кубов для глубокого анализа данных. Помогаю увидеть скрытые закономерности.</p>
+                    </div>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-img">
+                        <img src="assets/images/solution-2.webp" alt="Дашборды Power BI и SuperSet">
+                    </div>
+                    <div class="solution-content">
+                        <h3>Дашборды Power BI и SuperSet</h3>
+                        <p>Создание интерактивных дашбордов для руководства. Визуализация ключевых метрик в реальном времени.</p>
+                    </div>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-img">
+                        <img src="assets/images/solution-3.webp" alt="Управленческая отчетность">
+                    </div>
+                    <div class="solution-content">
+                        <h3>Управленческая отчетность и продуктовая аналитика</h3>
+                        <p>Настройка управленческого учета и продуктовой аналитики. Отчеты, которые помогают принимать решения.</p>
+                    </div>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-img">
+                        <img src="assets/images/solution-4.webp" alt="Создание сайтов">
+                    </div>
+                    <div class="solution-content">
+                        <h3>Создание сайтов</h3>
+                        <p>Разработка лендингов и корпоративных сайтов. Создание удобных интерфейсов для бизнеса.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ "ЭКСПЕРТИЗА" (ТЕМНЫЙ ФОН) -->
         <section id="expertise" class="section dark-section">
             <div class="dark-content">
                 <h2>Экспертиза и компетенции</h2>
@@ -158,54 +208,6 @@
                         <p>Подводим итог и закрепляем результат.</p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- СЕКЦИЯ "НАПРАВЛЕНИЯ И РЕШЕНИЯ" (ВМЕСТО ПРОЕКТОВ) -->
-        <section id="solutions" class="section light-section">
-            <h2>Направления и решения</h2>
-            <div class="grid">
-                
-                <div class="solution-card">
-                    <div class="solution-img">
-                        <img src="assets/images/solution-1.webp" alt="Pivot и КУБ">
-                    </div>
-                    <div class="solution-content">
-                        <h3>Pivot и КУБ</h3>
-                        <p>Построение сводных таблиц и кубов для глубокого анализа данных. Помогаю увидеть скрытые закономерности.</p>
-                    </div>
-                </div>
-
-                <div class="solution-card">
-                    <div class="solution-img">
-                        <img src="assets/images/solution-2.webp" alt="Дашборды Power BI и SuperSet">
-                    </div>
-                    <div class="solution-content">
-                        <h3>Дашборды Power BI и SuperSet</h3>
-                        <p>Создание интерактивных дашбордов для руководства. Визуализация ключевых метрик в реальном времени.</p>
-                    </div>
-                </div>
-
-                <div class="solution-card">
-                    <div class="solution-img">
-                        <img src="assets/images/solution-3.webp" alt="Управленческая отчетность">
-                    </div>
-                    <div class="solution-content">
-                        <h3>Управленческая отчетность и продуктовая аналитика</h3>
-                        <p>Настройка управленческого учета и продуктовой аналитики. Отчеты, которые помогают принимать решения.</p>
-                    </div>
-                </div>
-
-                <div class="solution-card">
-                    <div class="solution-img">
-                        <img src="assets/images/solution-4.webp" alt="Создание сайтов">
-                    </div>
-                    <div class="solution-content">
-                        <h3>Создание сайтов</h3>
-                        <p>Разработка лендингов и корпоративных сайтов. Создание удобных интерфейсов для бизнеса.</p>
-                    </div>
-                </div>
-
             </div>
         </section>
 

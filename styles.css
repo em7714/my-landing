@@ -107,39 +107,40 @@ body { /* Основные стили */
 
 .hero-badge { /* Бейдж */
     display: inline-flex; /* Строчный флекс */
-    align-items: center; /* Центрирование */
-    gap: 4px; /* Расстояние */
+    flex-direction: column; /* Колонка (для переноса строки) */
+    align-items: flex-start; /* По левому краю */
     background-color: #ffffff; /* Белый фон */
-    padding: 6px; /* Отступы */
-    border-radius: 40px; /* Скругление */
+    padding: 12px 18px; /* Отступы */
+    border-radius: 24px; /* Скругление */
     box-shadow: var(--shadow-soft); /* Тень */
     border: 1px solid var(--border-color); /* Обводка */
     margin-bottom: 28px; /* Отступ снизу */
+    gap: 8px; /* Расстояние между строками */
 } /* Конец бейджа */
-
-.hero-badge-label { /* Текст бейджа */
-    color: var(--dark); /* Цвет */
-    font-size: 1.2rem; /* Увеличенный размер */
-    font-weight: 800; /* Жирный */
-    text-transform: uppercase; /* Заглавные */
-    letter-spacing: 0.12em; /* Разрядка */
-    padding: 8px 16px; /* Отступы */
-} /* Конец текста бейджа */
 
 .hero-badge-accent { /* Акцентный бейдж */
     background: var(--grad); /* Градиент */
     color: #ffffff; /* Белый текст */
-    font-size: 1.2rem; /* Увеличенный размер */
+    font-size: 1.1rem; /* Размер */
     font-weight: 800; /* Жирный */
     text-transform: uppercase; /* Заглавные */
     letter-spacing: 0.08em; /* Разрядка */
-    padding: 8px 18px; /* Отступы */
-    border-radius: 40px; /* Скругление */
+    padding: 6px 16px; /* Отступы */
+    border-radius: 16px; /* Скругление */
     white-space: nowrap; /* Без переноса */
 } /* Конец акцентного бейджа */
 
+.hero-badge-label { /* Текст бейджа */
+    color: var(--dark); /* Цвет */
+    font-size: 1.1rem; /* Увеличенный размер */
+    font-weight: 800; /* Жирный */
+    text-transform: uppercase; /* Заглавные */
+    letter-spacing: 0.12em; /* Разрядка */
+    padding: 0 8px; /* Отступы */
+} /* Конец текста бейджа */
+
 .hero-text h1 { /* Заголовок */
-    font-size: 3rem; /* Уменьшенный размер (в 2 раза) */
+    font-size: 3rem; /* Уменьшенный размер */
     font-weight: 800; /* Жирный */
     line-height: 1.2; /* Интервал */
     margin-bottom: 20px; /* Отступ снизу */
@@ -299,10 +300,28 @@ h2 { /* Заголовки */
 } /* Конец маленького заголовка */
 
 /* ОБО МНЕ */
+.about-section { /* Секция Обо мне */
+    min-height: 100vh; /* Высота экрана */
+    display: flex; /* Флекс */
+    flex-direction: column; /* Колонка */
+    justify-content: center; /* Центрирование */
+} /* Конец секции */
+
+.about-header { /* Заголовки секции */
+    display: flex; /* Флекс */
+    justify-content: space-between; /* По краям */
+    align-items: flex-end; /* По низу */
+    margin-bottom: 40px; /* Отступ снизу */
+} /* Конец заголовков */
+
+.about-header h2 { /* Заголовок */
+    margin-bottom: 0; /* Без отступа */
+} /* Конец заголовка */
+
 .about-grid { /* Сетка обо мне */
     display: grid; /* Грид */
-    grid-template-columns: 1fr 1fr; /* Две колонки */
-    gap: 60px; /* Расстояние */
+    grid-template-columns: 1.2fr 1fr 1fr; /* Три колонки */
+    gap: 40px; /* Расстояние */
 } /* Конец сетки */
 
 .about-list { /* Список */
@@ -329,12 +348,6 @@ h2 { /* Заголовки */
 } /* Конец маркера */
 
 /* ОБРАЗОВАНИЕ */
-.edu-timeline { /* Таймлайн */
-    display: flex; /* Флекс */
-    flex-direction: column; /* Колонка */
-    gap: 32px; /* Расстояние */
-} /* Конец таймлайна */
-
 .edu-block h3 { /* Заголовок блока */
     font-size: 1.2rem; /* Размер */
     color: var(--dark); /* Цвет */
@@ -356,41 +369,4 @@ h2 { /* Заголовки */
     width: 10px; /* Ширина */
     height: 10px; /* Высота */
     background: var(--accent); /* Фон */
-    border-radius: 50%; /* Круг */
-} /* Конец точки */
-
-.edu-year { /* Год */
-    font-size: 0.85rem; /* Размер */
-    font-weight: 800; /* Жирный */
-    color: var(--accent); /* Цвет */
-    margin-bottom: 4px; /* Отступ снизу */
-} /* Конец года */
-
-.edu-title { /* Название */
-    font-size: 1.1rem; /* Размер */
-    font-weight: 700; /* Жирный */
-    color: var(--dark); /* Цвет */
-    margin-bottom: 4px; /* Отступ снизу */
-} /* Конец названия */
-
-.edu-desc { /* Описание */
-    font-size: 0.9rem; /* Размер */
-    color: var(--text); /* Цвет */
-} /* Конец описания */
-
-/* ТЕМНЫЙ БЛОК (ЭКСПЕРТИЗА) */
-.dark-section { /* Темная секция */
-    background-color: var(--dark-bg); /* Темный фон */
-    color: #ffffff; /* Белый текст */
-    padding: 100px 0; /* Отступы */
-} /* Конец темной секции */
-
-.dark-section h2 { /* Заголовок */
-    color: #ffffff; /* Белый */
-} /* Конец заголовка */
-
-.dark-content { /* Контент */
-    max-width: 1160px; /* Ширина */
-    margin: 0 auto; /* Центрирование */
-    padding: 0 20px; /* Отступы */
-} /* Конец конт
+    border-radius: 50%; /*

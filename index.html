@@ -1,213 +1,372 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Финансовый аналитик — обучение и консультации</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ff">
+  <meta
+    name="description"
+    content="Финансовая аналитика, дашборды и обучение SQL для аналитиков и команд."
+  >
+  <title>Имя Фамилия — финансовый аналитик</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home" aria-label="На главную">
+        <span class="logo-mark">FA</span>
+        <span>FIN ACADEMY</span>
+      </a>
 
-  <!-- Шапка -->
-  <header class="header">
-    <div class="container header__inner">
-      <a href="#home" class="logo">FIN<span>ACADEMY</span></a>
-      <nav class="nav">
+      <nav class="main-nav" aria-label="Основная навигация">
         <a href="#about">Обо мне</a>
         <a href="#services">Услуги</a>
-        <a href="#pricing">Стоимость</a>
-        <a href="#results">Кейсы</a>
+        <a href="#process">Как работаю</a>
+        <a href="#cases">Кейсы</a>
         <a href="#reviews">Отзывы</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      <a href="#contacts" class="btn btn--outline">Обсудить задачу</a>
-      <button class="burger" aria-label="Меню">&#9776;</button>
+
+      <a class="header-cta" href="#contacts">Обсудить задачу <span>↗</span></a>
     </div>
   </header>
 
-  <!-- Первый экран -->
-  <section class="hero" id="home">
-    <div class="container hero__inner">
-      <div class="hero__text">
-        <p class="hero__tag">Финансовый аналитик · SQL · BI · Power BI</p>
-        <h1>Превращаю цифры<br>в решения для бизнеса</h1>
-        <p class="hero__subtitle">Помогаю командам видеть деньги в данных: отчётность,
-          моделирование, обучение аналитике с нуля до уверенных SQL-запросов.</p>
-        <div class="hero__buttons">
-          <a href="#services" class="btn btn--primary">Смотреть услуги</a>
-          <a href="#contacts" class="btn btn--outline">Обсудить задачу</a>
-        </div>
-      </div>
-      <div class="hero__card">
-        <!-- Замените на своё фото -->
-        <div class="hero__photo">Ваше фото</div>
-        <div class="hero__name">Имя Фамилия</div>
-        <div class="hero__role">Финансовый аналитик</div>
-      </div>
-    </div>
-  </section>
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Финансовый аналитик · SQL · BI</p>
+          <h1>Превращаю цифры<br>в <span>решения</span><br>для бизнеса</h1>
+          <p class="hero-text">
+            Помогаю командам видеть деньги в данных: настраиваю отчётность,
+            строю финансовые модели и обучаю аналитике — от первых запросов
+            до уверенной работы с данными.
+          </p>
 
-  <!-- Обо мне -->
-  <section class="section" id="about">
-    <div class="container">
-      <h2>Обо мне</h2>
-      <div class="about">
-        <p class="about__text">Более N лет в финансовой аналитике: строю отчётность,
-          автоматизирую процессы и обучаю команды работать с данными. Свободно владею
-          SQL, Excel и инструментами визуализации. Верю, что аналитика — это не про
-          таблицы, а про решения, которые принимают люди.</p>
-        <div class="stats">
-          <div class="stat"><b>5+</b><span>лет в аналитике</span></div>
-          <div class="stat"><b>100+</b><span>подготовленных отчётов</span></div>
-          <div class="stat"><b>3</b><span>года в обучении</span></div>
-          <div class="stat"><b>50+</b><span>учеников прошли курс</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#services">Посмотреть услуги <span>↗</span></a>
+            <a class="button button-secondary" href="#contacts">Обсудить задачу</a>
+          </div>
 
-  <!-- Услуги -->
-  <section class="section section--lavender" id="services">
-    <div class="container">
-      <h2>Услуги</h2>
-      <p class="section__subtitle">Индивидуальная работа и обучение для команд</p>
-      <div class="cards">
-        <div class="card">
-          <h3>Финансовая аналитика</h3>
-          <p>Построение управленческой отчётности, план-факт, юнит-экономика и моделирование.</p>
-          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
+          <div class="hero-note">
+            <span class="note-icon">✳</span>
+            <span>Понятная аналитика, на которую можно опереться при принятии решений</span>
+          </div>
         </div>
-        <div class="card">
-          <h3>SQL для аналитиков</h3>
-          <p>Обучение с нуля до уверенных запросов: JOIN, оконные функции, оптимизация.</p>
-          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
-        </div>
-        <div class="card">
-          <h3>Дашборды и BI</h3>
-          <p>Дашборды в Power BI и Google Sheets: от источника данных до наглядного отчёта.</p>
-          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
-        </div>
-        <div class="card">
-          <h3>Менторство</h3>
-          <p>Индивидуальные сессии: разбор вашей задачи, план развития и переход в аналитику.</p>
-          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Стоимость -->
-  <section class="section" id="pricing">
-    <div class="container">
-      <h2>Стоимость</h2>
-      <div class="pricing">
-        <div class="price-card">
-          <h3>Консультация</h3>
-          <p class="price-card__time">1 час</p>
-          <p class="price-card__desc">Разбор конкретной задачи: отчёт, модель, SQL-запрос.</p>
-          <p class="price-card__value">3 000 ₽</p>
-          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
-        </div>
-        <div class="price-card price-card--featured">
-          <h3>Менторство</h3>
-          <p class="price-card__time">4 встречи</p>
-          <p class="price-card__desc">Сопровождение: план развития, домашние задания и обратная связь.</p>
-          <p class="price-card__value">10 000 ₽</p>
-          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
-        </div>
-        <div class="price-card">
-          <h3>Корпоративное обучение</h3>
-          <p class="price-card__time">Тренинговый день</p>
-          <p class="price-card__desc">Практикум для команды с разбором кейсов вашей компании.</p>
-          <p class="price-card__value">от 30 000 ₽</p>
-          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
-        </div>
-      </div>
-    </div>
-  </section>
+        <div class="hero-visual" aria-label="Иллюстрация аналитического дашборда">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-glow"></div>
 
-  <!-- Кейсы -->
-  <section class="section section--lavender" id="results">
-    <div class="container">
-      <h2>Кейсы</h2>
-      <div class="cases">
-        <div class="case">
-          <p class="case__meta">Retail · 2024</p>
-          <h3>Автоматизация отчётности</h3>
-          <p>Перевели ежемесячный отчёт из Excel в автоматический дашборд на SQL и Power BI.</p>
-          <p class="case__metric"><b>10 часов</b><span>экономии в неделю</span></p>
-        </div>
-        <div class="case">
-          <p class="case__meta">E-commerce · 2025</p>
-          <h3>Юнит-экономика продукта</h3>
-          <p>Построили модель юнит-экономики, которая помогла пересмотреть маркетинговый план.</p>
-          <p class="case__metric"><b>+25%</b><span>рост маржи за квартал</span></p>
-        </div>
-        <div class="case">
-          <p class="case__meta">Обучение · 2025</p>
-          <h3>Курс SQL для финансистов</h3>
-          <p>Провели внутренний курс для команды: от простых выборок до оконных функций.</p>
-          <p class="case__metric"><b>20+</b><span>сотрудников самостоятельно пишут запросы</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
+          <div class="dashboard-card">
+            <div class="dashboard-top">
+              <span class="dashboard-label">Финансовый обзор</span>
+              <span class="dashboard-dots">•••</span>
+            </div>
+            <div class="dashboard-caption">Выручка за период</div>
+            <div class="dashboard-number">₽ 8,42 <small>млн</small></div>
+            <div class="dashboard-growth">↗ 12,8% <span>к прошлому периоду</span></div>
+            <div class="chart">
+              <div class="chart-grid"></div>
+              <svg viewBox="0 0 420 150" role="img" aria-label="График роста выручки">
+                <defs>
+                  <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#a889ff" stop-opacity=".34"/>
+                    <stop offset="100%" stop-color="#a889ff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 118 C35 110 48 92 78 101 S122 112 150 79 S190 91 216 65 S258 78 285 49 S330 58 354 31 S393 38 420 10 L420 150 L0 150Z" fill="url(#area)"/>
+                <path d="M0 118 C35 110 48 92 78 101 S122 112 150 79 S190 91 216 65 S258 78 285 49 S330 58 354 31 S393 38 420 10" fill="none" stroke="#8b69f7" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="354" cy="31" r="6" fill="#fff" stroke="#8b69f7" stroke-width="4"/>
+              </svg>
+            </div>
+            <div class="chart-months"><span>Янв</span><span>Фев</span><span>Мар</span><span>Апр</span><span>Май</span><span>Июн</span></div>
+          </div>
 
-  <!-- Отзывы -->
-  <section class="section" id="reviews">
-    <div class="container">
-      <h2>Отзывы</h2>
-      <div class="reviews">
-        <div class="review">
-          <p>«Впервые понял SQL не как набор символов, а как инструмент. Занятия структурированы, без воды.»</p>
-          <p class="review__author">Анна, финансовый аналитик</p>
-        </div>
-        <div class="review">
-          <p>«Дашборд построили за неделю. Руководство наконец видит то, что мы видели в таблицах.»</p>
-          <p class="review__author">Дмитрий, руководитель отдела</p>
-        </div>
-        <div class="review">
-          <p>«Очень чуткое менторство: помогли собрать план перехода в аналитику и не потерять мотивацию.»</p>
-          <p class="review__author">Мария, студентка курса</p>
+          <div class="floating-card floating-card-top">
+            <span class="floating-icon">↗</span>
+            <span><strong>+18,6%</strong><small>рост маржи</small></span>
+          </div>
+          <div class="floating-card floating-card-bottom">
+            <span class="avatar-stack"><i>А</i><i>М</i><i>+</i></span>
+            <span><strong>Данные работают</strong><small>на вашу команду</small></span>
+          </div>
+          <div class="hero-sticker">DATA<br>TO<br>DECISIONS</div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Форма заявки -->
-  <section class="section section--gradient" id="contacts">
-    <div class="container contact">
-      <div class="contact__info">
-        <h2>Оставить заявку</h2>
-        <p>Коротко опишите задачу — отвечу в течение рабочего дня.</p>
-        <ul class="contact__list">
-          <li>Telegram: <a href="https://t.me/username">@username</a></li>
-          <li>Почта: <a href="mailto:you@example.com">you@example.com</a></li>
-          <li>Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
-        </ul>
+    <section class="trust-strip" aria-label="Направления работы">
+      <div class="container trust-inner">
+        <span>АНАЛИТИКА</span><i></i><span>АВТОМАТИЗАЦИЯ</span><i></i>
+        <span>ОБУЧЕНИЕ</span><i></i><span>РОСТ БИЗНЕСА</span>
       </div>
-      <form class="form" action="#" method="post">
-        <label>Имя<input type="text" name="name" placeholder="Как вас зовут?" required></label>
-        <label>Как с вами связаться<input type="text" name="contact" placeholder="Telegram, почта или телефон" required></label>
-        <label>Коротко о запросе<textarea name="message" rows="4" placeholder="Например: нужен дашборд по продажам"></textarea></label>
-        <label class="form__check"><input type="checkbox" required> Даю согласие на обработку данных для ответа на заявку</label>
-        <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
-      </form>
-    </div>
-  </section>
+    </section>
 
-  <!-- Футер -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <a href="#home" class="logo">FIN<span>ACADEMY</span></a>
-      <div class="footer__social">
-        <a href="#">Telegram</a>
-        <a href="#">VK</a>
-        <a href="#">GitHub</a>
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="about-photo">
+            <div class="photo-placeholder">
+              <span class="photo-initials">ИФ</span>
+              <span>Здесь можно добавить ваше фото</span>
+            </div>
+            <div class="photo-caption">
+              <span class="caption-dot"></span>
+              <span><strong>Имя Фамилия</strong><small>Финансовый аналитик</small></span>
+            </div>
+          </div>
+          <div class="about-decoration">DATA<br>×<br>INSIGHT</div>
+        </div>
+
+        <div class="about-copy">
+          <p class="eyebrow">Знакомство</p>
+          <h2 class="section-title">Аналитика —<br>это не таблицы.<br><span>Это ясность.</span></h2>
+          <p>
+            Более 5 лет помогаю бизнесу превращать данные в понятные действия:
+            выстраиваю отчётность, автоматизирую процессы и обучаю команды
+            пользоваться аналитическими инструментами.
+          </p>
+          <p>
+            Работаю с SQL, Excel и Power BI. Сначала разбираюсь в задаче,
+            затем подбираю решение — без сложных систем ради самих систем.
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-item"><strong>5<span>+</span></strong><small>лет в аналитике</small></div>
+            <div class="stat-item"><strong>100<span>+</span></strong><small>подготовленных отчётов</small></div>
+            <div class="stat-item"><strong>3</strong><small>года в обучении</small></div>
+            <div class="stat-item"><strong>50<span>+</span></strong><small>учеников прошли курс</small></div>
+          </div>
+          <a class="text-link" href="#contacts">Познакомиться и обсудить задачу <span>↗</span></a>
+        </div>
       </div>
-      <p class="footer__copy">&copy; 2026 Имя Фамилия</p>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Чем могу помочь</p>
+            <h2 class="section-title">Услуги для ваших<br><span>задач и целей</span></h2>
+          </div>
+          <p class="section-intro">Индивидуальная работа и обучение для команд — с фокусом на практический результат.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card service-card-featured">
+            <div class="service-icon">↗</div>
+            <span class="card-index">01 / АНАЛИТИКА</span>
+            <h3>Финансовая аналитика</h3>
+            <p>Управленческая отчётность, план-факт анализ, юнит-экономика и финансовое моделирование.</p>
+            <a href="#contacts">Обсудить <span>↗</span></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
+            <span class="card-index">02 / ОБУЧЕНИЕ</span>
+            <h3>SQL для аналитиков</h3>
+            <p>От основ до уверенных запросов: JOIN, оконные функции и приёмы оптимизации.</p>
+            <a href="#contacts">Обсудить <span>↗</span></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">▥</div>
+            <span class="card-index">03 / ВИЗУАЛИЗАЦИЯ</span>
+            <h3>Дашборды и BI</h3>
+            <p>Настраиваю Power BI и Google Sheets: от источников данных до наглядного отчёта.</p>
+            <a href="#contacts">Обсудить <span>↗</span></a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">✳</div>
+            <span class="card-index">04 / РАЗВИТИЕ</span>
+            <h3>Менторство</h3>
+            <p>Разбираем вашу задачу, составляем план развития и намечаем переход в аналитику.</p>
+            <a href="#contacts">Обсудить <span>↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section" id="process">
+      <div class="container process-layout">
+        <div class="process-heading">
+          <p class="eyebrow">Понятный процесс</p>
+          <h2 class="section-title">От первого<br>вопроса к<br><span>результату</span></h2>
+          <p>Согласуем цель и формат заранее, чтобы каждая встреча приближала к решению.</p>
+          <a class="button button-primary" href="#contacts">Начать разговор <span>↗</span></a>
+        </div>
+        <div class="steps-list">
+          <article class="step">
+            <span class="step-number">01</span>
+            <div><h3>Знакомство и запрос</h3><p>Уточняем вашу ситуацию, цель и желаемый результат.</p></div>
+            <span class="step-arrow">↗</span>
+          </article>
+          <article class="step">
+            <span class="step-number">02</span>
+            <div><h3>Разбор и план</h3><p>Изучаем данные или задачу и выбираем подходящий формат работы.</p></div>
+            <span class="step-arrow">↗</span>
+          </article>
+          <article class="step">
+            <span class="step-number">03</span>
+            <div><h3>Работа над решением</h3><p>Создаём отчёт, модель или навыки, которые можно применять на практике.</p></div>
+            <span class="step-arrow">↗</span>
+          </article>
+          <article class="step">
+            <span class="step-number">04</span>
+            <div><h3>Результат и следующие шаги</h3><p>Подводим итоги и определяем, что поможет двигаться дальше.</p></div>
+            <span class="step-arrow">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Форматы работы</p>
+            <h2 class="section-title">Стоимость и<br><span>условия</span></h2>
+          </div>
+          <p class="section-intro">Выберите формат или напишите мне — обсудим задачу и подберём подходящий вариант.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <span class="price-label">01 / ТОЧЕЧНАЯ ЗАДАЧА</span>
+            <h3>Консультация</h3>
+            <p class="price-duration">1 час</p>
+            <p>Разбор конкретной задачи: отчёт, финансовая модель или SQL-запрос.</p>
+            <div class="price">3 000 ₽</div>
+            <a class="button button-secondary" href="#contacts">Оставить заявку <span>↗</span></a>
+          </article>
+          <article class="price-card price-card-popular">
+            <span class="price-label">02 / ИНДИВИДУАЛЬНО</span>
+            <h3>Менторство</h3>
+            <p class="price-duration">4 встречи</p>
+            <p>План развития, практические задания и обратная связь между встречами.</p>
+            <div class="price">10 000 ₽</div>
+            <a class="button button-primary" href="#contacts">Оставить заявку <span>↗</span></a>
+          </article>
+          <article class="price-card">
+            <span class="price-label">03 / ДЛЯ КОМАНД</span>
+            <h3>Корпоративное обучение</h3>
+            <p class="price-duration">Тренинговый день</p>
+            <p>Практикум с упражнениями и разбором кейсов вашей компании.</p>
+            <div class="price">от 30 000 ₽</div>
+            <a class="button button-secondary" href="#contacts">Оставить заявку <span>↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cases-section" id="cases">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Практика и результаты</p>
+            <h2 class="section-title">Задачи, которые<br><span>уже решили</span></h2>
+          </div>
+          <p class="section-intro">Примеры форматов работы и результатов. Публикуйте только кейсы, которые можете подтвердить.</p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card case-purple">
+            <div class="case-top"><span>RETAIL · 2024</span><span class="case-arrow">↗</span></div>
+            <div class="case-visual case-visual-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <h3>Автоматизация отчётности</h3>
+            <p>Перевели ежемесячный отчёт из Excel в автоматический дашборд на SQL и Power BI.</p>
+            <div class="case-result"><strong>10 часов</strong><span>экономии в неделю</span></div>
+          </article>
+          <article class="case-card case-light">
+            <div class="case-top"><span>E-COMMERCE · 2025</span><span class="case-arrow">↗</span></div>
+            <div class="case-visual case-visual-lines"><span>₽</span><i></i><i></i><i></i></div>
+            <h3>Юнит-экономика продукта</h3>
+            <p>Построили финансовую модель, которая помогла пересмотреть маркетинговый план.</p>
+            <div class="case-result"><strong>+25%</strong><span>рост маржи за квартал</span></div>
+          </article>
+          <article class="case-card case-dark">
+            <div class="case-top"><span>ОБУЧЕНИЕ · 2025</span><span class="case-arrow">↗</span></div>
+            <div class="case-visual case-visual-code"><span>SELECT</span><span>FROM team</span><span>WHERE skills = 'SQL'</span></div>
+            <h3>Курс SQL для финансистов</h3>
+            <p>Провели внутренний курс: от простых выборок до оконных функций.</p>
+            <div class="case-result"><strong>20+</strong><span>сотрудников пишут запросы</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Что говорят клиенты</p>
+            <h2 class="section-title">Отзывы о<br><span>совместной работе</span></h2>
+          </div>
+          <span class="review-mark">“</span>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <blockquote>«Впервые понял SQL не как набор символов, а как инструмент. Занятия структурированы, без воды.»</blockquote>
+            <div class="review-person"><span class="review-avatar">А</span><span><strong>Анна</strong><small>Финансовый аналитик</small></span></div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <blockquote>«Дашборд построили за неделю. Руководство наконец видит то, что раньше было только в таблицах.»</blockquote>
+            <div class="review-person"><span class="review-avatar">Д</span><span><strong>Дмитрий</strong><small>Руководитель отдела</small></span></div>
+          </article>
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <blockquote>«Очень чуткое менторство: помогли собрать план перехода в аналитику и не потерять мотивацию.»</blockquote>
+            <div class="review-person"><span class="review-avatar">М</span><span><strong>Мария</strong><small>Студентка курса</small></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section" id="contacts">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Давайте обсудим</p>
+          <h2 class="section-title">Есть задача?<br><span>Найдём решение.</span></h2>
+          <p>Коротко опишите, что хотите сделать. Я отвечу в течение рабочего дня и предложу следующий шаг.</p>
+          <div class="contact-links">
+            <a href="https://t.me/username"><span class="contact-link-icon">↗</span><span><small>Telegram</small><strong>@username</strong></span></a>
+            <a href="mailto:you@example.com"><span class="contact-link-icon">✉</span><span><small>Почта</small><strong>you@example.com</strong></span></a>
+            <a href="tel:+79000000000"><span class="contact-link-icon">⌕</span><span><small>Телефон</small><strong>+7 (900) 000-00-00</strong></span></a>
+          </div>
+        </div>
+
+        <form class="contact-form" action="#" method="post">
+          <h3>Оставить заявку</h3>
+          <p>Заполните форму — и я свяжусь с вами.</p>
+          <label for="name">Как вас зовут?</label>
+          <input id="name" name="name" type="text" placeholder="Ваше имя" autocomplete="name" required>
+          <label for="contact">Как с вами связаться?</label>
+          <input id="contact" name="contact" type="text" placeholder="Telegram, почта или телефон" required>
+          <label for="message">Коротко о запросе</label>
+          <textarea id="message" name="message" rows="3" placeholder="Опишите задачу"></textarea>
+          <label class="consent">
+            <input type="checkbox" name="consent" required>
+            <span>Согласен(на) на обработку данных для ответа на заявку</span>
+          </label>
+          <button class="button button-primary form-button" type="submit">Отправить заявку <span>↗</span></button>
+          <small class="form-note">Чтобы получать заявки, подключите к форме сервис обработки данных.</small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#home"><span class="logo-mark">FA</span><span>FIN ACADEMY</span></a>
+      <span>© 2026 Имя Фамилия</span>
+      <a href="#home">Наверх ↑</a>
     </div>
   </footer>
-
 </body>
 </html>

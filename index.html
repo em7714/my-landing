@@ -1,4 +1,137 @@
-  <!-- Кейсы и Отзывы -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Финансовый аналитик — обучение и консультации</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo">FIN<span>DATA</span></a>
+
+      <nav class="nav">
+        <a href="#about">Обо мне</a>
+        <a href="#services">Направления</a>
+        <a href="#pricing">Форматы</a>
+        <a href="#results">Кейсы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="#contacts" class="btn btn--outline">Обсудить задачу</a>
+      <button class="burger" aria-label="Меню">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="hero" id="home">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="hero__tag">Бизнес-аналитик · Аналитик данных · Руководитель проекта</p>
+        <h1 class="hero-subtitle">Превращаю данные<br>в управленческие решения</h1>
+        <p class="hero__desc">Аналитика и сайты, которые превращают цифры в прибыль:</p>
+        
+        <ul class="small-list">
+          <li><strong>Прозрачность.</strong> Отчётность и дашборды, которым доверяет бизнес</li>
+          <li><strong>Прогноз.</strong> Финансовые модели и сценарии «что, если»</li>
+          <li><strong>Разработка.</strong> Сайты и лендинги под задачи бизнеса — от идеи до запуска</li>
+          <li><strong>Инструменты.</strong> Pivot · OLAP-кубы · SQL · Power Query · Power BI · Superset</li>
+        </ul>
+
+        <div class="hero__buttons">
+          <a href="#services" class="btn btn--primary">Смотреть услуги</a>
+          <a href="#contacts" class="btn btn--outline">Обсудить задачу</a>
+        </div>
+      </div>
+    
+      <div class="hero__card">
+        <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
+        <div class="hero__name">Елена Мордвинова</div>
+        <div class="hero__role">Бизнес-аналитик</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Обо мне -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2>Обо мне</h2>
+      <div class="about">
+        <p class="about__text">Более 5 лет в финансовой аналитике: строю отчётность, автоматизирую процессы и обучаю команды работать с данными. Свободно владею SQL, Excel и инструментами визуализации. Верю, что аналитика — это не про таблицы, а про решения, которые принимают люди.</p>
+        <div class="stats">
+          <div class="stat"><b>5+</b><span>лет в аналитике</span></div>
+          <div class="stat"><b>100+</b><span>подготовленных отчётов</span></div>
+          <div class="stat"><b>3</b><span>года в обучении</span></div>
+          <div class="stat"><b>50+</b><span>учеников прошли курс</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Направления -->
+  <section class="section section--lavender" id="services">
+    <div class="container">
+      <h2>Направления</h2>
+      <p class="section__subtitle">Индивидуальная работа и обучение для команд</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Финансовая аналитика</h3>
+          <p>Построение управленческой отчётности, план-факт, юнит-экономика и моделирование.</p>
+          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>SQL для аналитиков</h3>
+          <p>Обучение с нуля до уверенных запросов: JOIN, оконные функции, оптимизация.</p>
+          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Дашборды и BI</h3>
+          <p>Дашборды в Power BI и Google Sheets: от источника данных до наглядного отчёта.</p>
+          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Менторство</h3>
+          <p>Индивидуальные сессии: разбор вашей задачи, план развития и переход в аналитику.</p>
+          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форматы -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <h2>Форматы</h2>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Консультация</h3>
+          <p class="price-card__time">1 час</p>
+          <p class="price-card__desc">Разбор конкретной задачи: отчёт, модель, SQL-запрос.</p>
+          <p class="price-card__value">3 000 ₽</p>
+          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
+        </div>
+        <div class="price-card price-card--featured">
+          <h3>Менторство</h3>
+          <p class="price-card__time">4 встречи</p>
+          <p class="price-card__desc">Сопровождение: план развития, домашние задания и обратная связь.</p>
+          <p class="price-card__value">10 000 ₽</p>
+          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
+        </div>
+        <div class="price-card">
+          <h3>Корпоративное обучение</h3>
+          <p class="price-card__time">Тренинговый день</p>
+          <p class="price-card__desc">Практикум для команды с разбором кейсов вашей компании.</p>
+          <p class="price-card__value">от 30 000 ₽</p>
+          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Кейсы -->
   <section class="section section--lavender" id="results">
     <div class="container">
       <h2>Кейсы</h2>
@@ -22,22 +155,44 @@
           <p class="case__metric"><b>20+</b><span>сотрудников пишут запросы</span></p>
         </div>
       </div>
-
-      <!-- Блок Отзывы (перенесен сюда) -->
-      <h2 style="margin-top: 80px;">Отзывы</h2>
-      <div class="reviews">
-        <div class="review">
-          <p>«Впервые понял SQL не как набор символов, а как инструмент. Занятия структурированы, без воды.»</p>
-          <p class="review__author">Анна, финансовый аналитик</p>
-        </div>
-        <div class="review">
-          <p>«Дашборд построили за неделю. Руководство наконец видит то, что мы видели в таблицах.»</p>
-          <p class="review__author">Дмитрий, руководитель отдела</p>
-        </div>
-        <div class="review">
-          <p>«Очень чуткое менторство: помогли собрать план перехода в аналитику и не потерять мотивацию.»</p>
-          <p class="review__author">Мария, студентка курса</p>
-        </div>
-      </div>
     </div>
   </section>
+
+  <!-- Форма заявки -->
+  <section class="section section--gradient" id="contacts">
+    <div class="container contact">
+      <div class="contact__info">
+        <h2>Оставить заявку</h2>
+        <p>Коротко опишите задачу — отвечу в течение рабочего дня.</p>
+        <ul class="contact__list">
+          <li>Telegram: <a href="https://t.me/username">@username</a></li>
+          <li>Почта: <a href="mailto:you@example.com">you@example.com</a></li>
+          <li>Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+        </ul>
+      </div>
+      <form class="form" action="#" method="post">
+        <label>Имя<input type="text" name="name" placeholder="Как вас зовут?" required></label>
+        <label>Как с вами связаться<input type="text" name="contact" placeholder="Telegram, почта или телефон" required></label>
+        <label>Коротко о запросе<textarea name="message" rows="4" placeholder="Например: нужен дашборд по продажам"></textarea></label>
+        <label class="form__check"><input type="checkbox" required> Даю согласие на обработку данных для ответа на заявку</label>
+        <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container footer__inner">
+     <a href="#home" class="logo">FIN<span>DATA</span></a>
+
+      <div class="footer__social">
+        <a href="#">Telegram</a>
+        <a href="#">VK</a>
+        <a href="#">GitHub</a>
+      </div>
+      <p class="footer__copy">&copy; 2026 Елена Мордвинова</p>
+    </div>
+  </footer>
+
+</body>
+</html>

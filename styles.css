@@ -1,5 +1,5 @@
 /* =========================================
-   1. БАЗОВЫЕ ПЕРЕМЕННЫЕ (ПАЛИТРА И СЕТКА)
+   1. БАЗОВЫЕ ПЕРЕМЕННЫЕ
    ========================================= */
 :root {
   --lavender-bg: #F5F2FC;
@@ -17,7 +17,7 @@
 }
 
 /* =========================================
-   2. СБРОС СТИЛЕЙ И БАЗОВЫЕ НАСТРОЙКИ
+   2. СБРОС СТИЛЕЙ
    ========================================= */
 * { 
   margin: 0; 
@@ -205,14 +205,14 @@ h3 { font-size: 20px; }
 .stat span { font-size: 14px; color: var(--muted); }
 
 /* ==========================================================================
-   7. НАПРАВЛЕНИЯ — ВЫРАВНИВАНИЕ НИЗА (СТРОГО ОДНА ВЫСОТА)
+   7. НАПРАВЛЕНИЯ — ЖЕСТКОЕ ВЫРАВНИВАНИЕ НИЗА (БРОНИРОВАННЫЙ ВАРИАНТ)
    ========================================================================== */
 .cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 равные колонки */
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important; /* 4 колонки */
   gap: 24px;
   width: 100%;
-  align-items: stretch; /* КРИТИЧЕСКИ ВАЖНО: Растягивает все ячейки в ряду до самой высокой */
+  align-items: stretch !important; /* Растягиваем все карточки до одной высоты */
 }
 
 .card {
@@ -222,50 +222,52 @@ h3 { font-size: 20px; }
   box-shadow: var(--shadow);
   transition: transform .2s;
   
-  /* Включаем Flexbox для управления контентом внутри */
-  display: flex;
-  flex-direction: column;
-  height: 100%; /* Карточка заполняет всю ячейку по высоте */
+  /* Ключевые настройки для ровного низа */
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 100%;
 }
 .card:hover { transform: translateY(-4px); }
 .card h3 { color: var(--navy); margin-bottom: 10px; }
 
-/* Этот параграф растягивается и выталкивает ссылку вниз */
+/* Текст занимает всё свободное пространство */
 .card p { 
   color: var(--muted); 
   font-size: 15px; 
-  flex-grow: 1; /* ЗАСТАВЛЯЕТ текст занять всё свободное место */
+  flex-grow: 1 !important; /* Выталкивает ссылку вниз */
+  margin-bottom: 0;
 }
 
+/* Ссылка "Обсудить" прижата к низу */
 .card__link {
-  display: inline-block;
-  margin-top: auto; /* ПРИЖИМАЕТ ссылку к самому низу карточки */
-  padding-top: 16px;
+  display: inline-block !important;
+  margin-top: auto !important; /* Автоматический отступ сверху */
+  padding-top: 24px;
   color: var(--purple);
   font-weight: 600;
   text-decoration: none;
 }
 
 /* ==========================================================================
-   8. ФОРМАТЫ — ВЫРАВНИВАНИЕ НИЗА
+   8. ФОРМАТЫ (БРОНИРОВАННЫЙ ВАРИАНТ)
    ========================================================================== */
 .pricing {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
   gap: 24px;
   margin-top: 32px;
   width: 100%;
-  align-items: stretch; /* Ячейки одной высоты */
+  align-items: stretch !important;
 }
 
 .price-card {
   border: 1px solid rgba(124, 58, 237, .18);
   border-radius: var(--radius);
   padding: 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  height: 100%; /* Карточка на всю высоту ячейки */
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
 }
 
 .price-card--featured {
@@ -276,28 +278,28 @@ h3 { font-size: 20px; }
 }
 .price-card--featured .price-card__desc,
 .price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
-.price-card__time { color: var(--muted); font-size: 14px; }
+.price-card__time { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
 
-/* Описание растягивается, прижимая цену и кнопку к низу */
 .price-card__desc { 
   color: var(--muted); 
   font-size: 15px; 
-  flex-grow: 1; 
+  flex-grow: 1 !important; 
+  margin-bottom: 16px;
 }
-.price-card__value { font-size: 30px; font-weight: 800; color: var(--purple); }
+.price-card__value { font-size: 30px; font-weight: 800; color: var(--purple); margin-bottom: 16px;}
 .price-card--featured .price-card__value { color: var(--white); }
-.price-card .btn { margin-top: auto; } /* Кнопка прижата к низу */
+.price-card .btn { margin-top: auto !important; }
 
 /* ==========================================================================
-   9. КЕЙСЫ — ВЫРАВНИВАНИЕ НИЗА
+   9. КЕЙСЫ (БРОНИРОВАННЫЙ ВАРИАНТ)
    ========================================================================== */
 .cases {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
   gap: 24px;
   margin-top: 32px;
   width: 100%;
-  align-items: stretch;
+  align-items: stretch !important;
 }
 
 .case {
@@ -305,49 +307,46 @@ h3 { font-size: 20px; }
   border-radius: var(--radius);
   padding: 28px;
   box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
 }
-.case__meta { color: var(--purple); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
-.case h3 { color: var(--navy); margin: 8px 0; }
-.case p { color: var(--muted); font-size: 15px; }
+.case__meta { color: var(--purple); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px;}
+.case h3 { color: var(--navy); margin-bottom: 12px; }
+.case p { color: var(--muted); font-size: 15px; margin-bottom: 16px;}
 
-/* Метрика прижимается к низу */
 .case__metric { 
-  margin-top: auto; 
+  margin-top: auto !important; 
   padding-top: 16px; 
 }
-.case__metric b { font-size: 24px; color: var(--purple); }
+.case__metric b { font-size: 24px; color: var(--purple); display: block; }
 .case__metric span { display: block; font-size: 14px; color: var(--muted); }
 
 /* ==========================================================================
-   10. ОТЗЫВЫ — ВЫРАВНИВАНИЕ НИЗА
+   10. ОТЗЫВЫ (БРОНИРОВАННЫЙ ВАРИАНТ)
    ========================================================================== */
 .reviews {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
   gap: 24px;
   margin-top: 32px;
   width: 100%;
-  align-items: stretch;
+  align-items: stretch !important;
 }
 
 .review {
   background: var(--lavender-bg);
   border-radius: var(--radius);
   padding: 28px;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
 }
-.review p { color: var(--navy-soft); }
+.review p { color: var(--navy-soft); font-size: 16px; }
 
-/* Текст растягивается, автор внизу */
-.review p:first-child { flex-grow: 1; }
+.review p:first-child { flex-grow: 1 !important; margin-bottom: 16px;}
 .review__author { 
-  margin-top: auto; 
-  padding-top: 14px; 
+  margin-top: auto !important; 
   font-weight: 600; 
   color: var(--purple); 
   font-size: 14px; 
@@ -420,11 +419,11 @@ h3 { font-size: 20px; }
 .footer__copy { font-size: 14px; }
 
 /* =========================================
-   13. АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА)
+   13. АДАПТИВНОСТЬ
    ========================================= */
 @media (max-width: 1024px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
-  .pricing, .cases, .reviews { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr) !important; }
+  .pricing, .cases, .reviews { grid-template-columns: repeat(2, 1fr) !important; }
 }
 
 @media (max-width: 900px) {
@@ -432,5 +431,5 @@ h3 { font-size: 20px; }
   .burger { display: block; }
   .hero__inner, .about, .contact { grid-template-columns: 1fr; }
   .section { padding: 56px 0; }
-  .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; }
+  .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr !important; }
 }

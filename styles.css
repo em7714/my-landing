@@ -1,20 +1,19 @@
-/* ==========================================================================
-   ДОПОЛНЕНИЯ: КНОПКА В "ОБО МНЕ" И БЛОК "ОБРАЗОВАНИЕ"
-   ========================================================================== */
+/* =========================================
+   ДОПОЛНЕНИЯ (КНОПКА И БЛОК ОБРАЗОВАНИЯ)
+   ========================================= */
 
-/* --- Кнопка в блоке "Обо мне" --- */
+/* Кнопка в блоке "Обо мне" */
 .about__content {
   display: flex;
   flex-direction: column;
-  justify-content: center; /* Выравниваем текст и кнопку по центру */
+  justify-content: center; /* Центрируем текст и кнопку по вертикали */
 }
-
 .about__btn {
-  margin-top: 24px;      /* Отступ от текста до кнопки */
-  align-self: flex-start; /* Кнопка не растягивается на всю ширину */
+  margin-top: 32px;      /* Отступ от текста */
+  align-self: flex-start; /* Кнопка не на всю ширину */
 }
 
-/* --- Блок "Образование и квалификации" --- */
+/* Сетка для блока образования (2 колонки) */
 .education-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -22,7 +21,6 @@
   margin-top: 40px;
   margin-bottom: 60px;
 }
-
 .education-col h3 {
   font-size: 24px;
   color: var(--navy);
@@ -32,10 +30,9 @@
 /* Таймлайн (красные точки и линия) */
 .timeline {
   position: relative;
-  border-left: 2px solid rgba(124, 58, 237, 0.15); /* Светлая линия */
+  border-left: 2px solid rgba(124, 58, 237, 0.15);
   padding-left: 24px;
 }
-
 .timeline__item {
   position: relative;
   margin-bottom: 32px;
@@ -43,8 +40,6 @@
 .timeline__item:last-child {
   margin-bottom: 0;
 }
-
-/* Красная точка на линии */
 .timeline__item::before {
   content: '';
   position: absolute;
@@ -52,61 +47,54 @@
   top: 4px;
   width: 14px;
   height: 14px;
-  background-color: #b91c1c; /* Красный цвет, как на скрине */
+  background-color: #b91c1c; /* Темно-красный цвет */
   border-radius: 50%;
   border: 3px solid var(--white);
 }
-
 .timeline__year {
   font-weight: 700;
-  color: #b91c1c; /* Красный год */
+  color: #b91c1c; /* Красные года */
   font-size: 16px;
   margin-bottom: 4px;
 }
-
 .timeline__content h4 {
   font-size: 18px;
   color: var(--navy);
   margin-bottom: 4px;
 }
-
 .timeline__content p {
   color: var(--muted);
   font-size: 15px;
 }
 
-/* Блок с дипломами (сетка 5 в ряд) */
+/* Сетка для дипломов (5 в ряд) */
 .diplomas-title {
   font-size: 24px;
   color: var(--navy);
   margin-bottom: 24px;
 }
-
 .diplomas-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 20px;
 }
-
 .diploma-card {
   background: var(--white);
-  border: 1px solid rgba(0,0,0,0.08); /* Легкая рамка */
+  border: 1px solid rgba(0,0,0,0.08);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0,0,0,0.04);
   display: flex;
   flex-direction: column;
 }
-
 .diploma-card__img {
   width: 100%;
   height: 220px;
-  object-fit: contain; /* Картинка диплома видна целиком */
+  object-fit: contain;
   padding: 12px;
   background: #fdfdfd;
   border-bottom: 1px solid rgba(0,0,0,0.05);
 }
-
 .diploma-card__text {
   padding: 16px;
   font-size: 14px;
@@ -120,7 +108,6 @@
 @media (max-width: 1024px) {
   .diplomas-grid { grid-template-columns: repeat(3, 1fr); }
 }
-
 @media (max-width: 900px) {
   .education-grid { grid-template-columns: 1fr; gap: 40px; }
   .diplomas-grid { grid-template-columns: repeat(2, 1fr); }

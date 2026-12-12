@@ -248,7 +248,7 @@ h3 { font-size: 20px; }
   display: flex; 
   flex-direction: column; 
   box-shadow: var(--shadow); 
-  height: 50%;
+  height: 100%;
   min-height: 100px;
 }
 .review p { color: var(--navy-soft); font-size: 16px; }

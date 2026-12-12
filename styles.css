@@ -228,12 +228,11 @@ h3 { font-size: 20px; }
 .case__metric span { display: block; font-size: 13px; color: var(--muted); }
 
 /* =========================================
-   10. ОТЗЫВЫ (МАЛЕНЬКИЕ И КОМПАКТНЫЕ)
+   10. ОТЗЫВЫ (БЕЛЫЙ ФОН И БЛИЖЕ К КЕЙСАМ)
    ========================================= */
 .reviews-title { 
-  margin-top: 32px; /* Убрали огромный отступ (было 80px) */
-  margin-bottom: 16px;
-  font-size: 28px; 
+  margin-top: 32px; /* Отступ от кейсов до заголовка "Отзывы" */
+  margin-bottom: 20px;
 }
 
 .reviews { 
@@ -246,17 +245,19 @@ h3 { font-size: 20px; }
 }
 
 .review {
-  background: var(--lavender-bg); /* Оставил лавандовый фон, чтобы отличать от кейсов */
+  background: var(--white); /* ВЕРНУЛИ БЕЛЫЙ ФОН */
   border-radius: var(--radius); 
-  padding: 20px; /* Уменьшили отступы внутри */
+  padding: 24px; /* Чуть увеличили отступы внутри для объема */
   display: flex; 
   flex-direction: column; 
   height: 100%;
-  min-height: 140px; /* УМЕНЬШИЛИ ВЫСОТУ ОТЗЫВОВ (было 180-320px) */
+  min-height: 140px; /* Оставили компактную высоту */
+  box-shadow: var(--shadow); /* Добавили тень для выделения */
 }
-.review p { color: var(--navy-soft); font-size: 14px; line-height: 1.5; }
-.review p:first-child { flex-grow: 1; margin-bottom: 12px;}
-.review__author { margin-top: auto; font-weight: 600; color: var(--purple); font-size: 13px; }
+.review p { color: var(--navy-soft); font-size: 15px; line-height: 1.6; }
+.review p:first-child { flex-grow: 1; margin-bottom: 16px;}
+.review__author { margin-top: auto; font-weight: 600; color: var(--purple); font-size: 14px; }
+
 /* =========================================
    11. КОНТАКТЫ + ФОРМА
    ========================================= */

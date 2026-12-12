@@ -1,5 +1,5 @@
 /* =========================================
-   1. БАЗОВЫЕ ПЕРЕМЕННЫЕ (ПАЛИТРА И СЕТКА)
+   1. БАЗОВЫЕ ПЕРЕМЕННЫЕ
    ========================================= */
 :root {
   --lavender-bg: #F5F2FC;
@@ -17,7 +17,7 @@
 }
 
 /* =========================================
-   2. СБРОС СТИЛЕЙ И БАЗОВЫЕ НАСТРОЙКИ
+   2. СБРОС И БАЗА
    ========================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -51,7 +51,7 @@ h3 { font-size: 20px; }
 .section__subtitle { color: var(--muted); margin-bottom: 40px; }
 
 /* =========================================
-   3. ШАПКА (HEADER)
+   3. ШАПКА
    ========================================= */
 .header {
   position: sticky;
@@ -99,6 +99,7 @@ h3 { font-size: 20px; }
   transition: all .2s;
   cursor: pointer;
   font-size: 16px;
+  text-align: center;
 }
 .btn--primary {
   background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
@@ -112,10 +113,10 @@ h3 { font-size: 20px; }
   background: transparent;
 }
 .btn--outline:hover { background: var(--purple); color: var(--white); }
-.btn--full { width: 100%; text-align: center; }
+.btn--full { width: 100%; }
 
 /* =========================================
-   5. ПЕРВЫЙ ЭКРАН (HERO)
+   5. HERO
    ========================================= */
 .hero {
   background: radial-gradient(600px 300px at 85% 15%, rgba(139, 92, 246, .18), transparent), var(--lavender-bg);
@@ -169,7 +170,7 @@ h3 { font-size: 20px; }
 .hero__role { color: var(--purple); font-weight: 500; }
 
 /* =========================================
-   6. ОБО МНЕ (СТАТИСТИКА 2x2)
+   6. ОБО МНЕ
    ========================================= */
 .about {
   display: grid;
@@ -179,11 +180,10 @@ h3 { font-size: 20px; }
   margin-top: 24px;
 }
 .about__text { font-size: 17px; line-height: 1.6; }
-
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-auto-rows: 1fr; /* Все ряды строго одной высоты */
+  grid-auto-rows: 1fr;
   gap: 16px;
   width: 100%;
 }
@@ -201,68 +201,67 @@ h3 { font-size: 20px; }
 .stat b { display: block; font-size: 36px; color: var(--purple); line-height: 1.1; margin-bottom: 8px; }
 .stat span { font-size: 15px; color: var(--muted); line-height: 1.3; }
 
-/* =========================================
-   7. НАПРАВЛЕНИЯ — ИДЕАЛЬНО РОВНЫЙ НИЗ
-   ========================================= */
+/* ==========================================================================
+   7. НАПРАВЛЕНИЯ — КАК НА FINDIR (FLEXBOX, ЖЕСТКИЙ НИЗ)
+   ========================================================================== */
 .cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  display: flex;           /* Используем Flexbox как на findir */
+  flex-wrap: wrap;         /* Разрешаем перенос карточек на новую строку */
+  gap: 24px;               /* Расстояние между карточками */
   width: 100%;
-  align-items: stretch; /* ЗАСТАВЛЯЕТ все ячейки в ряду быть одной высоты */
 }
 
 .card {
+  /* Высчитываем ширину: 25% минус отступы (для 4 колонок) */
+  width: calc(25% - 18px); 
   background: var(--white);
   border-radius: var(--radius);
   padding: 28px;
   box-shadow: var(--shadow);
   transition: transform .2s;
   
-  display: flex;          /* Включаем Flexbox для внутреннего выравнивания */
-  flex-direction: column; /* Элементы друг под другом */
-  height: 100%;           /* Карточка занимает 100% высоты ячейки сетки */
+  display: flex;
+  flex-direction: column; /* Делаем карточку колонкой */
 }
 .card:hover { transform: translateY(-4px); }
 .card h3 { color: var(--navy); margin-bottom: 10px; }
 
-/* Текст занимает всё свободное место */
+/* Текст занимает всё свободное место (выталкивает ссылку вниз) */
 .card p { 
   color: var(--muted); 
   font-size: 15px; 
-  flex-grow: 1; /* РАСТЯГИВАЕТ параграф, заполняя пустоту */
+  flex-grow: 1; 
   margin-bottom: 0;
 }
 
-/* Ссылка "Обсудить" */
+/* Ссылка прижата к низу карточки */
 .card__link {
   display: inline-block;
-  margin-top: auto; /* ПРИЖИМАЕТ ссылку к самому низу карточки */
+  margin-top: auto; /* ЖЕСТКО прижимаем к низу */
   padding-top: 24px;
   color: var(--purple);
   font-weight: 600;
   text-decoration: none;
 }
 
-/* =========================================
-   8. ФОРМАТЫ — ИДЕАЛЬНО РОВНЫЙ НИЗ
-   ========================================= */
+/* ==========================================================================
+   8. ФОРМАТЫ — КАК НА FINDIR (FLEXBOX, ЖЕСТКИЙ НИЗ)
+   ========================================================================== */
 .pricing {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 24px;
   margin-top: 32px;
   width: 100%;
-  align-items: stretch;
 }
 
 .price-card {
+  width: calc(33.333% - 16px); /* 3 колонки */
   border: 1px solid rgba(124, 58, 237, .18);
   border-radius: var(--radius);
   padding: 32px 24px;
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 
 .price-card--featured {
@@ -278,33 +277,32 @@ h3 { font-size: 20px; }
 .price-card__desc { 
   color: var(--muted); 
   font-size: 15px; 
-  flex-grow: 1; /* Описание растягивается */
+  flex-grow: 1; /* Растягиваем описание */
   margin-bottom: 24px;
 }
 .price-card__value { font-size: 32px; font-weight: 800; color: var(--purple); margin-bottom: 16px;}
 .price-card--featured .price-card__value { color: var(--white); }
-.price-card .btn { margin-top: auto; } /* Кнопка прижата к низу */
+.price-card .btn { margin-top: auto; } /* Кнопка внизу */
 
-/* =========================================
-   9. КЕЙСЫ — ИДЕАЛЬНО РОВНЫЙ НИЗ
-   ========================================= */
+/* ==========================================================================
+   9. КЕЙСЫ — КАК НА FINDIR (FLEXBOX, ЖЕСТКИЙ НИЗ)
+   ========================================================================== */
 .cases {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 24px;
   margin-top: 32px;
   width: 100%;
-  align-items: stretch;
 }
 
 .case {
+  width: calc(33.333% - 16px); /* 3 колонки */
   background: var(--white);
   border-radius: var(--radius);
   padding: 28px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 .case__meta { color: var(--purple); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px;}
 .case h3 { color: var(--navy); margin-bottom: 12px; }
@@ -317,25 +315,24 @@ h3 { font-size: 20px; }
 .case__metric b { font-size: 28px; color: var(--purple); display: block; margin-bottom: 4px;}
 .case__metric span { display: block; font-size: 14px; color: var(--muted); }
 
-/* =========================================
-   10. ОТЗЫВЫ — ИДЕАЛЬНО РОВНЫЙ НИЗ
-   ========================================= */
+/* ==========================================================================
+   10. ОТЗЫВЫ — КАК НА FINDIR (FLEXBOX, ЖЕСТКИЙ НИЗ)
+   ========================================================================== */
 .reviews {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 24px;
   margin-top: 32px;
   width: 100%;
-  align-items: stretch;
 }
 
 .review {
+  width: calc(33.333% - 16px); /* 3 колонки */
   background: var(--lavender-bg);
   border-radius: var(--radius);
   padding: 28px;
   display: flex;
   flex-direction: column;
-  height: 100%;
 }
 .review p { color: var(--navy-soft); font-size: 16px; }
 
@@ -348,7 +345,7 @@ h3 { font-size: 20px; }
 }
 
 /* =========================================
-   11. КОНТАКТЫ + ФОРМА
+   11. КОНТАКТЫ
    ========================================= */
 .contact {
   display: grid;
@@ -393,7 +390,7 @@ h3 { font-size: 20px; }
 .form__check { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; color: var(--muted); }
 
 /* =========================================
-   12. ПОДВАЛ (FOOTER)
+   12. ПОДВАЛ
    ========================================= */
 .footer {
   background: var(--navy);
@@ -417,8 +414,9 @@ h3 { font-size: 20px; }
    13. АДАПТИВНОСТЬ
    ========================================= */
 @media (max-width: 1024px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
-  .pricing, .cases, .reviews { grid-template-columns: repeat(2, 1fr); }
+  .card, .price-card, .case, .review {
+    width: calc(50% - 12px); /* 2 колонки на планшетах */
+  }
 }
 
 @media (max-width: 900px) {
@@ -426,6 +424,9 @@ h3 { font-size: 20px; }
   .burger { display: block; }
   .hero__inner, .about, .contact { grid-template-columns: 1fr; }
   .section { padding: 56px 0; }
-  .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; }
+  
+  .card, .price-card, .case, .review {
+    width: 100%; /* 1 колонка на телефонах */
+  }
   .stats { grid-template-columns: 1fr 1fr; }
 }

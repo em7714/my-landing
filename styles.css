@@ -79,7 +79,7 @@ body { /* Тело */
     font-weight: 700; /* Жирный */
 } /* Конец наведения */
 
-/* ГЛАВНЫЙ ЭКРАН (ПЕРЕДЕЛАН) */
+/* ГЛАВНЫЙ ЭКРАН */
 .hero { /* Экран */
     min-height: 100vh; /* Высота */
     padding-top: 130px; /* Отступ сверху */
@@ -93,19 +93,20 @@ body { /* Тело */
 
 .hero-grid { /* Сетка */
     display: grid; /* Грид */
-    grid-template-columns: 1.2fr 1fr; /* Две колонки */
-    grid-template-rows: auto auto auto; /* Три строки */
+    grid-template-columns: 1.2fr 1fr; /* Колонки */
+    grid-template-rows: auto 1fr auto; /* Строки */
     gap: 20px 40px; /* Расстояние */
     width: 100%; /* Ширина */
-    align-items: start; /* По верхнему краю */
+    align-items: stretch; /* Растягиваем по высоте */
 } /* Конец сетки */
 
-.hero-top-left { /* Левый верхний блок (Текст) */
-    grid-column: 1; /* Первая колонка */
-    grid-row: 1; /* Первая строка */
+.hero-top-left { /* Левый верхний блок */
+    grid-column: 1; /* Колонка */
+    grid-row: 1; /* Строка */
     display: flex; /* Флекс */
     flex-direction: column; /* Колонка */
     align-items: flex-start; /* По левому краю */
+    margin-bottom: 20px; /* Отступ снизу */
 } /* Конец блока */
 
 .hero-badge { /* Плашка */
@@ -114,7 +115,7 @@ body { /* Тело */
     align-items: flex-start; /* По левому краю */
     gap: 4px; /* Расстояние */
     margin-bottom: 24px; /* Отступ снизу */
-    background: transparent; /* Прозрачный фон */
+    background: transparent; /* Фон */
     border: none; /* Без обводки */
     box-shadow: none; /* Без тени */
     padding: 0; /* Без отступов */
@@ -162,12 +163,12 @@ body { /* Тело */
     color: var(--dark); /* Цвет */
 } /* Конец темного */
 
-/* ФОТО (Правый верхний блок) */
 .hero-image { /* Фото */
-    grid-column: 2; /* Вторая колонка */
-    grid-row: 1 / 3; /* Занимает первую и вторую строку */
+    grid-column: 2; /* Колонка */
+    grid-row: 1 / 4; /* Занимает все строки */
     width: 100%; /* Ширина */
-    height: 480px; /* Высота */
+    height: 100%; /* Высота */
+    min-height: 480px; /* Минимальная высота */
     border-radius: 36px; /* Скругление */
     overflow: hidden; /* Скрытие */
     box-shadow: 0 24px 50px rgba(31, 36, 71, 0.18); /* Тень */
@@ -179,45 +180,67 @@ body { /* Тело */
     object-fit: cover; /* Заполнение */
 } /* Конец картинки */
 
-/* БЕЛАЯ КАРТОЧКА (Слева, под именем) */
+/* БЕЛАЯ КАРТОЧКА (ФОРМАТ КАК В ПРИМЕРЕ) */
 .hero-white-card { /* Карточка */
-    grid-column: 1; /* Первая колонка */
-    grid-row: 2; /* Вторая строка */
+    grid-column: 1; /* Колонка */
+    grid-row: 2; /* Строка */
     background-color: #ffffff; /* Фон */
     padding: 30px; /* Отступы */
     border-radius: 24px; /* Скругление */
     box-shadow: var(--shadow-soft); /* Тень */
-    border: 1px solid var(--border-color); /* Обводка */
+    border: 2px dashed var(--border-color); /* Пунктирная обводка */
     width: 100%; /* Ширина */
     display: flex; /* Флекс */
     flex-direction: column; /* Колонка */
     justify-content: center; /* Центрирование */
 } /* Конец карточки */
 
-.hero-sub { /* Подзаголовок */
-    display: flex; /* Флекс */
-    flex-direction: column; /* Колонка */
-    gap: 4px; /* Расстояние */
-    margin-bottom: 16px; /* Отступ снизу */
+.card-header { /* Заголовок карточки */
+    font-size: 0.8rem; /* Размер */
+    font-weight: 800; /* Жирный */
+    text-transform: uppercase; /* Заглавные */
+    letter-spacing: 0.1em; /* Разрядка */
+    color: var(--accent); /* Цвет */
+    margin-bottom: 12px; /* Отступ снизу */
+} /* Конец заголовка карточки */
+
+.hero-white-card h3 { /* Подзаголовок */
+    font-size: 1.4rem; /* Размер */
+    font-weight: 800; /* Жирный */
+    color: var(--dark); /* Цвет */
+    margin-bottom: 20px; /* Отступ снизу */
+    line-height: 1.3; /* Интервал */
 } /* Конец подзаголовка */
 
-.hero-sub span { /* Текст */
-    color: var(--dark-2); /* Цвет */
-    font-size: 1.25rem; /* Размер */
-    font-weight: 700; /* Жирный */
-} /* Конец текста */
+.card-steps { /* Блок шагов */
+    display: flex; /* Флекс */
+    flex-direction: column; /* Колонка */
+    gap: 12px; /* Расстояние */
+} /* Конец блока шагов */
 
-.hero-desc { /* Описание */
-    font-size: 1.1rem; /* Размер */
+.step-row { /* Строка шага */
+    display: flex; /* Флекс */
+    align-items: flex-start; /* По верхнему краю */
+    gap: 10px; /* Расстояние */
+    font-size: 1rem; /* Размер */
     color: var(--text); /* Цвет */
-    line-height: 1.8; /* Интервал */
-    margin-bottom: 0; /* Без отступа */
-} /* Конец описания */
+} /* Конец строки шага */
 
-/* КНОПКИ (Слева, под карточкой) */
+.step-icon { /* Иконка шага (галочка) */
+    color: #27ae60; /* Зеленый цвет */
+    font-weight: 800; /* Жирный */
+    font-size: 1.1rem; /* Размер */
+    line-height: 1.4; /* Интервал */
+} /* Конец иконки */
+
+.step-icon-red { /* Иконка шага (крестик) */
+    color: #e74c3c; /* Красный цвет */
+} /* Конец красной иконки */
+
+/* КНОПКИ */
 .hero-buttons-wrapper { /* Обертка */
-    grid-column: 1; /* Первая колонка */
-    grid-row: 3; /* Третья строка */
+    grid-column: 1; /* Колонка */
+    grid-row: 3; /* Строка */
     display: flex; /* Флекс */
     align-items: flex-end; /* По нижнему краю */
     justify-content: flex-start; /* По левому краю */
@@ -251,21 +274,6 @@ body { /* Тело */
     transform: translateY(-2px); /* Поднятие */
     box-shadow: 0 14px 30px rgba(90, 77, 240, 0.45); /* Тень */
     filter: brightness(1.06); /* Яркость */
-} /* Конец наведения */
-
-.btn-white { /* Белая кнопка */
-    background: #ffffff; /* Фон */
-    color: var(--accent); /* Цвет */
-    border: 2px solid var(--border-color); /* Обводка */
-    box-shadow: none; /* Тень */
-} /* Конец белой кнопки */
-
-.btn-white:hover { /* Наведение */
-    border-color: var(--accent); /* Обводка */
-    background: #ffffff; /* Фон */
-    color: var(--accent); /* Цвет */
-    box-shadow: var(--shadow-hover); /* Тень */
-    filter: none; /* Яркость */
 } /* Конец наведения */
 
 .scroll-down { /* Вниз */
@@ -430,4 +438,6 @@ h2 { /* Заголовки */
 .edu-item::before { /* Точка */
     content: ""; /* Пустой */
     position: absolute; /* Абсолютное */
-   
+    left: -6px; /* Слева */
+    top: 6px; /* Сверху */
+    width:

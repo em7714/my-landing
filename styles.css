@@ -1,22 +1,23 @@
-/* ===== Базовые переменные: фиолетовая палитра ===== */
+/* ===== 1. Базовые переменные (фиолетовая палитра) ===== */
 :root {
-  --lavender-bg: #F5F2FC;      /* светлый лавандовый фон */.hero__card
-  --purple: #7C3AED;           /* основной фиолетовый */
-  --purple-dark: #5B21B6;
-  --violet-grad-1: #8B5CF6;
-  --violet-grad-2: #6D28D9;
-  --navy: #1E1B4B;             /* тёмно-синий для текста */
-  --navy-soft: #312E81;
-  --text: #2E1065;
-  --muted: #6B7280;
-  --white: #FFFFFF;
-  --radius: 18px;
-  --shadow: 0 10px 30px rgba(109, 40, 217, .12);
+  --lavender-bg: #F5F2FC;      /* светлый лавандовый — для фона секций и карточек */
+  --purple: #7C3AED;           /* основной фиолетовый — для акцентов и галочек */
+  --purple-dark: #5B21B6;      /* тёмный фиолетовый — для дополнительных акцентов */
+  --violet-grad-1: #8B5CF6;    /* первый цвет градиента */
+  --violet-grad-2: #6D28D9;    /* второй цвет градиента */
+  --navy: #1E1B4B;             /* тёмно-синий — для основного текста */
+  --navy-soft: #312E81;        /* мягкий тёмно-синий — для второстепенного текста */
+  --text: #2E1065;             /* глубокий фиолетово-серый — для обычного текста */
+  --muted: #6B7280;            /* приглушённый — для подписей и мелкого текста */
+  --white: #FFFFFF;            /* белый — для фонов карточек и кнопок */
+  --radius: 18px;              /* радиус скругления для карточек и кнопок */
+  --shadow: 0 10px 30px rgba(109, 40, 217, .12); /* тень для объёма */
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* ===== 2. Сброс и база ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; } /* универсальный сброс */
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; } /* плавная прокрутка для якорей */
 
 body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
@@ -29,14 +30,14 @@ body {
   max-width: 1140px;
   margin: 0 auto;
   padding: 0 20px;
-}
+} /* центрирование контента с отступами по краям */
 
 h1, h2, h3 { font-weight: 700; line-height: 1.2; }
 h1 { font-size: clamp(32px, 5vw, 52px); }
 h2 { font-size: clamp(26px, 3.5vw, 38px); margin-bottom: 12px; }
 h3 { font-size: 20px; }
 
-.section { padding: 80px 0; }
+.section { padding: 80px 0; } /* вертикальный отступ для секций */
 .section--lavender { background: var(--lavender-bg); }
 .section--gradient {
   background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
@@ -46,7 +47,8 @@ h3 { font-size: 20px; }
 
 .section__subtitle { color: var(--muted); margin-bottom: 40px; }
 
-/* ===== Шапка ===== */
+
+/* ===== 3. Шапка ===== */
 .header {
   position: sticky;
   top: 0;
@@ -66,10 +68,10 @@ h3 { font-size: 20px; }
   font-weight: 800;
   font-size: 22px;
   letter-spacing: .5px;
-  color: #000000;            /* FIN — чёрный */
+  color: #000000;              /* FIN — чёрный */
   text-decoration: none;
 }
-.logo span { color: #7c3aed; }  /* DATA — фиолетовый */
+.logo span { color: var(--purple); }  /* DATA — фиолетовый (из палитры) */
 
 .nav { display: flex; gap: 26px; }
 .nav a {
@@ -81,7 +83,8 @@ h3 { font-size: 20px; }
 .nav a:hover { color: var(--purple); }
 .burger { display: none; background: none; border: none; font-size: 26px; color: var(--navy); cursor: pointer; }
 
-/* ===== Кнопки ===== */
+
+/* ===== 4. Кнопки ===== */
 .btn {
   display: inline-block;
   padding: 13px 28px;
@@ -107,7 +110,8 @@ h3 { font-size: 20px; }
 .btn--outline:hover { background: var(--purple); color: var(--white); }
 .btn--full { width: 100%; text-align: center; }
 
-/* ===== Первый экран ===== */
+
+/* ===== 5. Первый экран (hero) ===== */
 .hero {
   background:
     radial-gradient(600px 300px at 85% 15%, rgba(139, 92, 246, .18), transparent),
@@ -137,6 +141,22 @@ h3 { font-size: 20px; }
 .hero__subtitle { font-size: 18px; color: var(--muted); margin-bottom: 32px; }
 .hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; }
 
+/* ===== Список с галочками ===== */
+.small-list {
+  list-style: none;   /* убираем стандартные маркеры списка */
+  padding: 0;         /* убираем левый отступ */
+  margin-top: 16px;   /* отступ от вводного абзаца */
+}
+.small-list li {
+  margin-bottom: 10px;  /* расстояние между пунктами */
+  font-size: 1.1rem;    /* чуть крупнее основного текста */
+}
+.small-list li::before {
+  content: "✓ ";          /* символ галочки */
+  color: var(--purple);   /* фиолетовый — в тон остальным акцентам */
+  font-weight: 700;       /* жирный, чтобы выделялся */
+}
+
 .hero__card {
   background: var(--white);
   border-radius: var(--radius);
@@ -154,7 +174,8 @@ h3 { font-size: 20px; }
 .hero__name { font-weight: 700; font-size: 20px; color: var(--navy); }
 .hero__role { color: var(--purple); font-weight: 500; }
 
-/* ===== Обо мне ===== */
+
+/* ===== 6. Обо мне ===== */
 .about {
   display: grid;
   grid-template-columns: 1.2fr .8fr;
@@ -177,7 +198,8 @@ h3 { font-size: 20px; }
 .stat b { display: block; font-size: 30px; color: var(--purple); }
 .stat span { font-size: 14px; color: var(--muted); }
 
-/* ===== Карточки услуг-направления ===== */
+
+/* ===== 7. Карточки «Направления» ===== */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -190,7 +212,7 @@ h3 { font-size: 20px; }
   box-shadow: var(--shadow);
   transition: transform .2s;
 }
-.card:hover { transform: translateY(-4px); }
+.card:hover { transform: translateY(-4px); } /* лёгкий подъём при наведении */
 .card h3 { color: var(--navy); margin-bottom: 10px; }
 .card p { color: var(--muted); font-size: 15px; }
 .card__link {
@@ -201,7 +223,8 @@ h3 { font-size: 20px; }
   text-decoration: none;
 }
 
-/* ===== Стоимость-Форматы ===== */
+
+/* ===== 8. Блок «Форматы / Стоимость» ===== */
 .pricing {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -220,7 +243,7 @@ h3 { font-size: 20px; }
   background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2));
   color: var(--white);
   border: none;
-  transform: scale(1.03);
+  transform: scale(1.03); /* выделенная карточка чуть больше */
 }
 .price-card--featured .price-card__desc,
 .price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
@@ -229,7 +252,8 @@ h3 { font-size: 20px; }
 .price-card__value { font-size: 30px; font-weight: 800; color: var(--purple); }
 .price-card--featured .price-card__value { color: var(--white); }
 
-/* ===== Кейсы ===== */
+
+/* ===== 9. Кейсы ===== */
 .cases {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -249,7 +273,8 @@ h3 { font-size: 20px; }
 .case__metric b { font-size: 24px; color: var(--purple); }
 .case__metric span { display: block; font-size: 14px; color: var(--muted); }
 
-/* ===== Отзывы ===== */
+
+/* ===== 10. Отзывы ===== */
 .reviews {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -264,7 +289,8 @@ h3 { font-size: 20px; }
 .review p { color: var(--navy-soft); }
 .review__author { margin-top: 14px; font-weight: 600; color: var(--purple); font-size: 14px; }
 
-/* ===== Контакты и форма ===== */
+
+/* ===== 11. Контакты + форма ===== */
 .contact {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -305,7 +331,8 @@ h3 { font-size: 20px; }
 .form input:focus, .form textarea:focus { border-color: var(--purple); }
 .form__check { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; color: var(--muted); }
 
-/* ===== Футер ===== */
+
+/* ===== 12. Футер ===== */
 .footer {
   background: var(--navy);
   color: rgba(255, 255, 255, .8);
@@ -324,10 +351,11 @@ h3 { font-size: 20px; }
 .footer__social a:hover { color: #C4B5FD; }
 .footer__copy { font-size: 14px; }
 
-/* ===== Адаптивность ===== */
+
+/* ===== 13. Адаптивность ===== */
 @media (max-width: 900px) {
   .nav { display: none; }
   .burger { display: block; }
-  .hero__inner, .about, .contact { grid-template-columns: 1fr; }
+  .hero__inner, .about, .contact { grid-template-columns: 1fr; } /* колонки складываются в одну */
   .section { padding: 56px 0; }
 }

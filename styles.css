@@ -100,42 +100,50 @@ body { /* Тело */
 .hero-text { /* Текст */
     flex: 1; /* Место */
     max-width: 640px; /* Ширина */
-}  /* Конец текста */
+} /* Конец текста */
 
-.hero-badge { /* Контейнер бейджа */
-    display: inline-flex; /* Строчный флекс */
-    flex-direction: column; /* Выстраиваем элементы в колонку (друг под другом) */
-    align-items: flex-start; /* Прижимаем элементы к левому краю */
-    gap: 8px; /* Расстояние между строками */
+/* БЕЛОЕ ВЫДЕЛЕНИЕ ДЛЯ БЛОКА */
+.hero-highlight-block {
     background-color: #ffffff; /* Белый фон */
-    padding: 12px 20px; /* Внутренние отступы, чтобы текст не прилипал */
-    border-radius: 30px; /* Скругление всего блока */
+    padding: 40px; /* Внутренние отступы */
+    border-radius: 36px; /* Скругление */
     box-shadow: var(--shadow-soft); /* Тень */
     border: 1px solid var(--border-color); /* Обводка */
-    margin-bottom: 28px; /* Отступ снизу */
+    margin-bottom: 24px; /* Отступ снизу до кнопок */
 }
 
-.hero-badge-accent { /* Плашка "Бизнес-аналитик" */
+.hero-badge { /* Плашка */
+    display: flex; /* Флекс */
+    flex-direction: column; /* Колонка */
+    align-items: flex-start; /* По левому краю */
+    gap: 4px; /* Расстояние */
+    margin-bottom: 24px; /* Отступ снизу */
+    background: transparent; /* Прозрачный фон */
+    border: none; /* Без обводки */
+    box-shadow: none; /* Без тени */
+    padding: 0; /* Без отступов */
+} /* Конец плашки */
+
+.hero-badge-accent { /* Акцент */
     background: var(--grad); /* Градиент */
-    color: #ffffff; /* Белый текст */
-    font-size: 0.95rem; /* Размер шрифта */
+    color: #ffffff; /* Цвет */
+    font-size: 1.1rem; /* Размер */
     font-weight: 800; /* Жирный */
     text-transform: uppercase; /* Заглавные */
     letter-spacing: 0.08em; /* Разрядка */
-    padding: 8px 20px; /* Отступы внутри плашки */
-    border-radius: 30px; /* Скругление плашки */
-    white-space: nowrap; /* Запрет переноса */
-}
+    padding: 8px 16px; /* Отступы */
+    border-radius: 30px; /* Скругление */
+    display: inline-block; /* Строчно-блочный */
+} /* Конец акцента */
 
-.hero-badge-label { /* Текст "Аналитик данных..." */
-    color: var(--dark); /* Темный цвет */
-    font-size: 0.95rem; /* Размер шрифта */
+.hero-badge-label { /* Текст */
+    color: var(--dark); /* Цвет */
+    font-size: 1rem; /* Размер */
     font-weight: 800; /* Жирный */
     text-transform: uppercase; /* Заглавные */
     letter-spacing: 0.12em; /* Разрядка */
-    padding-left: 4px; /* Небольшой отступ слева для выравнивания с плашкой */
-    white-space: nowrap; /* Запрет переноса */
-}
+    padding-left: 4px; /* Отступ слева */
+} /* Конец текста */
 
 .hero-text h1 { /* Заголовок */
     font-size: 3rem; /* Размер */
@@ -158,30 +166,31 @@ body { /* Тело */
     color: var(--dark); /* Цвет */
 } /* Конец темного */
 
-.hero-sub { /* Подзаголовок */
+/* ТЕЗИСЫ С НОВОЙ СТРОКИ */
+.hero-sub {
     display: flex; /* Флекс */
-    justify-content: space-between; /* По краям */
-    gap: 24px; /* Расстояние */
-    margin-bottom: 28px; /* Отступ снизу */
-} /* Конец подзаголовка */
+    flex-direction: column; /* Колонка */
+    gap: 4px; /* Расстояние */
+    margin-bottom: 24px; /* Отступ снизу */
+}
 
-.hero-sub span { /* Текст */
+.hero-sub span {
     color: var(--dark-2); /* Цвет */
-    font-size: clamp(1.1rem, 2vw, 1.5rem); /* Размер */
+    font-size: 1.25rem; /* Размер */
     font-weight: 700; /* Жирный */
-} /* Конец текста */
+}
 
-.hero-desc { /* Описание */
-    font-size: 1.15rem; /* Размер */
-    margin-bottom: 36px; /* Отступ снизу */
+/* ТЕКСТ ТРЕМЯ ПРЕДЛОЖЕНИЯМИ */
+.hero-desc {
+    font-size: 1.1rem; /* Размер */
     color: var(--text); /* Цвет */
-    max-width: 480px; /* Ширина */
-} /* Конец описания */
+    line-height: 1.8; /* Интервал */
+    margin-bottom: 0; /* Без отступа */
+}
 
 .hero-buttons { /* Кнопки */
     display: flex; /* Флекс */
     gap: 16px; /* Расстояние */
-    margin-bottom: 16px; /* Отступ снизу */
     flex-wrap: wrap; /* Перенос */
 } /* Конец кнопок */
 
@@ -437,4 +446,310 @@ h2 { /* Заголовки */
 
 .process-num-dark { /* Номер */
     font-size: 2rem; /* Размер */
-    font-weight: 800; /* Жир
+    font-weight: 800; /* Жирный */
+    color: rgba(255, 255, 255, 0.1); /* Прозрачный */
+    margin-bottom: 12px; /* Отступ снизу */
+    line-height: 1; /* Интервал */
+} /* Конец номера */
+
+/* НАПРАВЛЕНИЯ */
+.solution-card { /* Карточка */
+    background: var(--card-bg); /* Фон */
+    border-radius: 24px; /* Скругление */
+    overflow: hidden; /* Скрытие */
+    box-shadow: var(--shadow-soft); /* Тень */
+    border: 1px solid var(--border-color); /* Обводка */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Плавность */
+    display: flex; /* Флекс */
+    flex-direction: column; /* Колонка */
+} /* Конец карточки */
+
+.solution-card:hover { /* Наведение */
+    transform: translateY(-4px); /* Поднятие */
+    box-shadow: var(--shadow-hover); /* Тень */
+} /* Конец наведения */
+
+.solution-img { /* Фото */
+    width: 100%; /* Ширина */
+    height: 200px; /* Высота */
+    overflow: hidden; /* Скрытие */
+    background: #eee; /* Фон */
+} /* Конец фото */
+
+.solution-img img { /* Картинка */
+    width: 100%; /* Ширина */
+    height: 100%; /* Высота */
+    object-fit: cover; /* Заполнение */
+} /* Конец картинки */
+
+.solution-content { /* Контент */
+    padding: 24px; /* Отступы */
+    display: flex; /* Флекс */
+    flex-direction: column; /* Колонка */
+    flex: 1; /* Место */
+} /* Конец контента */
+
+.solution-content h3 { /* Заголовок */
+    font-size: 1.2rem; /* Размер */
+    color: var(--dark); /* Цвет */
+    margin-bottom: 12px; /* Отступ снизу */
+} /* Конец заголовка */
+
+.solution-content p { /* Текст */
+    font-size: 0.95rem; /* Размер */
+    color: var(--text); /* Цвет */
+    margin-bottom: 0; /* Без отступа */
+} /* Конец текста */
+
+/* КНОПКИ */
+.btn { /* Кнопка */
+    display: inline-block; /* Строчно-блочный */
+    background: var(--grad); /* Градиент */
+    color: #ffffff; /* Цвет */
+    padding: 16px 34px; /* Отступы */
+    border-radius: 40px; /* Скругление */
+    text-decoration: none; /* Без подчеркивания */
+    font-weight: 700; /* Жирный */
+    font-size: 1rem; /* Размер */
+    transition: all 0.3s ease; /* Плавность */
+    box-shadow: 0 10px 24px rgba(90, 77, 240, 0.35); /* Тень */
+    border: 2px solid transparent; /* Обводка */
+    cursor: pointer; /* Курсор */
+    text-align: center; /* Центрирование */
+} /* Конец кнопки */
+
+.btn:hover { /* Наведение */
+    transform: translateY(-2px); /* Поднятие */
+    box-shadow: 0 14px 30px rgba(90, 77, 240, 0.45); /* Тень */
+    filter: brightness(1.06); /* Яркость */
+} /* Конец наведения */
+
+.btn-outline { /* Обводка */
+    background-color: #ffffff; /* Фон */
+    color: var(--accent); /* Цвет */
+    border: 2px solid rgba(90, 77, 240, 0.25); /* Обводка */
+    box-shadow: none; /* Тень */
+} /* Конец обводки */
+
+.btn-outline:hover { /* Наведение */
+    border-color: var(--accent); /* Обводка */
+    background-color: rgba(90, 77, 240, 0.05); /* Фон */
+    color: var(--accent); /* Цвет */
+    box-shadow: none; /* Тень */
+    filter: none; /* Яркость */
+} /* Конец наведения */
+
+/* КОНТАКТЫ */
+.contact-final-section { /* Секция */
+    padding: 120px 0; /* Отступы */
+    text-align: center; /* Центрирование */
+    position: relative; /* Относительное */
+    overflow: hidden; /* Скрытие */
+    background-color: var(--bg); /* Фон */
+} /* Конец секции */
+
+.contact-bg-elements { /* Элементы */
+    position: absolute; /* Абсолютное */
+    top: 0; /* Сверху */
+    left: 0; /* Слева */
+    width: 100%; /* Ширина */
+    height: 100%; /* Высота */
+    pointer-events: none; /* Без событий */
+    z-index: 0; /* Слой */
+    overflow: hidden; /* Скрытие */
+} /* Конец элементов */
+
+.bg-shape { /* Фигура */
+    position: absolute; /* Абсолютное */
+    background: linear-gradient(135deg, rgba(122, 92, 246, 0.15) 0%, rgba(67, 83, 255, 0.05) 100%); /* Градиент */
+    border-radius: 40px; /* Скругление */
+    border: 1px solid rgba(255, 255, 255, 0.4); /* Обводка */
+    box-shadow: 0 10px 40px rgba(31, 36, 71, 0.05); /* Тень */
+    backdrop-filter: blur(8px); /* Размытие */
+} /* Конец фигуры */
+
+.bg-shape-1 { /* Фигура 1 */
+    width: 500px; /* Ширина */
+    height: 400px; /* Высота */
+    top: 10%; /* Сверху */
+    left: 5%; /* Слева */
+    transform: rotate(-10deg); /* Поворот */
+} /* Конец фигуры 1 */
+
+.bg-shape-2 { /* Фигура 2 */
+    width: 400px; /* Ширина */
+    height: 500px; /* Высота */
+    top: 20%; /* Сверху */
+    right: 5%; /* Справа */
+    transform: rotate(15deg); /* Поворот */
+    background: linear-gradient(135deg, rgba(90, 77, 240, 0.1) 0%, rgba(165, 91, 240, 0.05) 100%); /* Градиент */
+} /* Конец фигуры 2 */
+
+.bg-shape-3 { /* Фигура 3 */
+    width: 300px; /* Ширина */
+    height: 300px; /* Высота */
+    bottom: -10%; /* Снизу */
+    left: 30%; /* Слева */
+    border-radius: 50%; /* Круг */
+    background: radial-gradient(circle, rgba(122, 92, 246, 0.15) 0%, transparent 70%); /* Градиент */
+    border: none; /* Без обводки */
+    box-shadow: none; /* Без тени */
+} /* Конец фигуры 3 */
+
+.contact-final-content { /* Контент */
+    position: relative; /* Относительное */
+    z-index: 1; /* Слой */
+    max-width: 900px; /* Ширина */
+    margin: 0 auto; /* Центрирование */
+    display: flex; /* Флекс */
+    flex-direction: column; /* Колонка */
+    align-items: center; /* Центрирование */
+} /* Конец контента */
+
+.contact-eyebrow { /* Надзаголовок */
+    color: var(--accent); /* Цвет */
+    font-size: 0.85rem; /* Размер */
+    font-weight: 800; /* Жирный */
+    text-transform: uppercase; /* Заглавные */
+    letter-spacing: 0.15em; /* Разрядка */
+    margin-bottom: 24px; /* Отступ снизу */
+} /* Конец надзаголовка */
+
+.contact-title { /* Заголовок */
+    font-size: clamp(2rem, 4vw, 3.5rem); /* Размер */
+    font-weight: 800; /* Жирный */
+    color: var(--dark); /* Цвет */
+    line-height: 1.2; /* Интервал */
+    margin-bottom: 24px; /* Отступ снизу */
+} /* Конец заголовка */
+
+.grad-text { /* Градиент */
+    background: var(--grad); /* Градиент */
+    -webkit-background-clip: text; /* Обрезка */
+    background-clip: text; /* Обрезка */
+    -webkit-text-fill-color: transparent; /* Прозрачный */
+    color: transparent; /* Прозрачный */
+} /* Конец градиента */
+
+.contact-subtitle { /* Подзаголовок */
+    font-size: 1.15rem; /* Размер */
+    color: var(--text); /* Цвет */
+    max-width: 600px; /* Ширина */
+    margin-bottom: 48px; /* Отступ снизу */
+} /* Конец подзаголовка */
+
+.contact-actions { /* Кнопки */
+    display: flex; /* Флекс */
+    gap: 16px; /* Расстояние */
+    flex-wrap: wrap; /* Перенос */
+    justify-content: center; /* Центрирование */
+    margin-bottom: 40px; /* Отступ снизу */
+} /* Конец кнопок */
+
+.btn-gradient { /* Кнопка */
+    display: inline-flex; /* Флекс */
+    align-items: center; /* Центрирование */
+    gap: 10px; /* Расстояние */
+    background: var(--grad); /* Градиент */
+    color: white; /* Цвет */
+    padding: 16px 32px; /* Отступы */
+    border-radius: 40px; /* Скругление */
+    text-decoration: none; /* Без подчеркивания */
+    font-weight: 700; /* Жирный */
+    box-shadow: 0 10px 24px rgba(90, 77, 240, 0.35); /* Тень */
+    transition: all 0.3s ease; /* Плавность */
+} /* Конец кнопки */
+
+.btn-gradient:hover { /* Наведение */
+    transform: translateY(-2px); /* Поднятие */
+    box-shadow: 0 14px 30px rgba(90, 77, 240, 0.45); /* Тень */
+} /* Конец наведения */
+
+.btn-gradient i { /* Иконка */
+    background: rgba(255,255,255,0.2); /* Фон */
+    border-radius: 50%; /* Круг */
+    width: 24px; /* Ширина */
+    height: 24px; /* Высота */
+    display: flex; /* Флекс */
+    align-items: center; /* Центрирование */
+    justify-content: center; /* Центрирование */
+    font-size: 0.8rem; /* Размер */
+} /* Конец иконки */
+
+.btn-contact-light { /* Светлая кнопка */
+    display: inline-flex; /* Флекс */
+    align-items: center; /* Центрирование */
+    gap: 10px; /* Расстояние */
+    background: #ffffff; /* Фон */
+    color: var(--dark); /* Цвет */
+    padding: 16px 32px; /* Отступы */
+    border-radius: 40px; /* Скругление */
+    text-decoration: none; /* Без подчеркивания */
+    font-weight: 700; /* Жирный */
+    box-shadow: var(--shadow-soft); /* Тень */
+    border: 1px solid var(--border-color); /* Обводка */
+    transition: all 0.3s ease; /* Плавность */
+} /* Конец светлой кнопки */
+
+.btn-contact-light:hover { /* Наведение */
+    transform: translateY(-2px); /* Поднятие */
+    box-shadow: var(--shadow-hover); /* Тень */
+    border-color: var(--accent); /* Обводка */
+} /* Конец наведения */
+
+.btn-contact-light i { /* Иконка */
+    color: var(--accent); /* Цвет */
+    font-size: 1.1rem; /* Размер */
+} /* Конец иконки */
+
+.max-icon { /* Иконка MAX */
+    background: var(--accent); /* Фон */
+    color: white; /* Цвет */
+    width: 24px; /* Ширина */
+    height: 24px; /* Высота */
+    border-radius: 50%; /* Круг */
+    display: flex; /* Флекс */
+    align-items: center; /* Центрирование */
+    justify-content: center; /* Центрирование */
+    font-size: 0.8rem; /* Размер */
+    font-weight: 800; /* Жирный */
+} /* Конец иконки MAX */
+
+.contact-phone { /* Телефон */
+    color: var(--text); /* Цвет */
+    font-size: 1rem; /* Размер */
+} /* Конец телефона */
+
+.contact-phone i { /* Иконка */
+    color: var(--accent); /* Цвет */
+    margin-right: 8px; /* Отступ справа */
+} /* Конец иконки */
+
+.contact-phone a { /* Ссылка */
+    color: var(--dark); /* Цвет */
+    font-weight: 700; /* Жирный */
+    text-decoration: none; /* Без подчеркивания */
+    border-bottom: 2px solid var(--border-color); /* Линия */
+    transition: border-color 0.3s ease; /* Плавность */
+} /* Конец ссылки */
+
+.contact-phone a:hover { /* Наведение */
+    border-color: var(--accent); /* Линия */
+} /* Конец наведения */
+
+/* КНОПКА "НАВЕРХ" */
+.scroll-to-top { /* Кнопка */
+    position: fixed; /* Фиксированная */
+    bottom: 40px; /* Снизу */
+    right: 40px; /* Справа */
+    width: 50px; /* Ширина */
+    height: 50px; /* Высота */
+    background: var(--grad); /* Градиент */
+    border: none; /* Без обводки */
+    border-radius: 16px; /* Скругление */
+    color: #ffffff; /* Цвет */
+    display: flex; /* Флекс */
+    align-items: center; /* Центрирование */
+    justify-content: center; /* Центрирование */
+    text-decoration: none; /* Без подчеркивания */
+    box-shadow: 0 10px 24px rgba(90, 77

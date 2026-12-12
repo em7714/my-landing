@@ -1,223 +1,213 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Елена Мордвинова | Бизнес-аналитик</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Финансовый аналитик — обучение и консультации</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- НАВИГАЦИЯ -->
-    <header class="header">
-        <div class="nav-container">
-            <nav class="nav">
-                <a href="#home" class="nav-link active">Главная</a>
-                <a href="#about" class="nav-link">Обо мне</a>
-                <a href="#solutions" class="nav-link">Направления</a>
-                <a href="#expertise" class="nav-link">Экспертиза</a>
-                <a href="#contact" class="nav-link">Контакты</a>
-            </nav>
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo">FIN<span>ACADEMY</span></a>
+      <nav class="nav">
+        <a href="#about">Обо мне</a>
+        <a href="#services">Услуги</a>
+        <a href="#pricing">Стоимость</a>
+        <a href="#results">Кейсы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="#contacts" class="btn btn--outline">Обсудить задачу</a>
+      <button class="burger" aria-label="Меню">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Первый экран -->
+  <section class="hero" id="home">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="hero__tag">Финансовый аналитик · SQL · BI · Power BI</p>
+        <h1>Превращаю цифры<br>в решения для бизнеса</h1>
+        <p class="hero__subtitle">Помогаю командам видеть деньги в данных: отчётность,
+          моделирование, обучение аналитике с нуля до уверенных SQL-запросов.</p>
+        <div class="hero__buttons">
+          <a href="#services" class="btn btn--primary">Смотреть услуги</a>
+          <a href="#contacts" class="btn btn--outline">Обсудить задачу</a>
         </div>
-    </header>
-
-    <!-- ИКОНКИ -->
-    <div class="social-links">
-        <a href="#" target="_blank" title="MAX"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 13.5h-2v-4l-1.5 3-1.5-3v4h-2v-7h2l1.5 3 1.5-3h2v7z"/></svg></a>
-        <a href="https://t.me/ваш_ник" target="_blank" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
-        <a href="mailto:your@email.com" title="Написать на почту"><i class="fas fa-envelope"></i></a>
+      </div>
+      <div class="hero__card">
+        <!-- Замените на своё фото -->
+        <div class="hero__photo">Ваше фото</div>
+        <div class="hero__name">Имя Фамилия</div>
+        <div class="hero__role">Финансовый аналитик</div>
+      </div>
     </div>
+  </section>
 
-    <!-- КНОПКА НАВЕРХ -->
-    <a href="#home" class="scroll-to-top" id="scrollTop" title="Наверх"><i class="fas fa-arrow-up"></i></a>
-
+  <!-- Обо мне -->
+  <section class="section" id="about">
     <div class="container">
-
-        <!-- ГЛАВНЫЙ ЭКРАН (ПЕРЕДЕЛАН) -->
-        <section class="hero" id="home">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <div class="hero-badge">
-                        <span class="hero-badge-label">Бизнес-аналитик</span>
-                        <span class="hero-badge-sub">Аналитик данных · Руководитель проектов</span>
-                    </div>
-                    
-                    <h1>
-                        <span class="name-serif">Елена</span><br>
-                        <span class="name-serif-dark">Мордвинова</span>
-                    </h1>
-                    
-                    <p class="hero-desc">
-                        Помогаю принимать решения<br>
-                        на основе данных.<br><br>
-                        Специализируюсь на BI-аналитике<br>
-                        и финансовом моделировании.
-                    </p>
-
-                    <div class="hero-buttons">
-                        <a href="#solutions" class="btn btn-primary">Посмотреть направления</a>
-                        <a href="#contact" class="btn btn-outline">Обсудить задачу</a>
-                    </div>
-                    
-                    <a href="#about" class="scroll-down">Больше обо мне <i class="fas fa-arrow-down"></i></a>
-                </div>
-                <div class="hero-image">
-                    <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
-                </div>
-            </div>
-        </section>
-
-        <!-- ОБО МНЕ (ТЕМНЫЙ БЛОК) -->
-        <section id="about" class="section dark-about-section">
-            <div class="dark-about-content">
-                <div class="about-grid">
-                    <div class="about-left">
-                        <h2 class="text-white">Обо мне</h2>
-                        <ul class="about-list text-light">
-                            <li>Более 20 лет опыта в телекоммуникациях на позициях аналитика и руководителя проектов.</li>
-                            <li>Специализируюсь на BI-аналитике, финансовом моделировании и управленческой отчетности.</li>
-                            <li>Умею говорить на одном языке с технарями и финансистами, переводя сложные данные в понятные бизнес-показатели.</li>
-                            <li>Помогаю находить узкие места в процессах и принимать решения, опираясь на цифры, а не на интуицию.</li>
-                        </ul>
-                    </div>
-
-                    <div class="about-right light-box">
-                        <h2 class="h2-small">Образование и квалификации</h2>
-                        
-                        <div class="edu-block">
-                            <h3>Высшее образование</h3>
-                            <div class="edu-item">
-                                <div class="edu-year">20XX</div>
-                                <div class="edu-title">Магистратура · ВУЗ</div>
-                                <div class="edu-desc">Специальность</div>
-                            </div>
-                        </div>
-
-                        <div class="edu-block mt-30">
-                            <h3>Курсы и сертификации</h3>
-                            <div class="edu-item">
-                                <div class="edu-year">20XX</div>
-                                <div class="edu-title">Название курса</div>
-                                <div class="edu-desc">Организация</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- НАПРАВЛЕНИЯ -->
-        <section id="solutions" class="section light-section">
-            <h2>Направления и решения</h2>
-            <div class="grid">
-                <div class="solution-card">
-                    <div class="solution-img"><img src="assets/images/solution-1.webp" alt="Pivot и КУБ"></div>
-                    <div class="solution-content">
-                        <h3>Pivot и КУБ</h3>
-                        <p>Построение сводных таблиц и кубов для глубокого анализа данных. Помогаю увидеть скрытые закономерности.</p>
-                    </div>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-img"><img src="assets/images/solution-2.webp" alt="Дашборды Power BI и SuperSet"></div>
-                    <div class="solution-content">
-                        <h3>Дашборды Power BI и SuperSet</h3>
-                        <p>Создание интерактивных дашбордов для руководства. Визуализация ключевых метрик в реальном времени.</p>
-                    </div>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-img"><img src="assets/images/solution-3.webp" alt="Управленческая отчетность"></div>
-                    <div class="solution-content">
-                        <h3>Управленческая отчетность и продуктовая аналитика</h3>
-                        <p>Настройка управленческого учета и продуктовой аналитики. Отчеты, которые помогают принимать решения.</p>
-                    </div>
-                </div>
-                <div class="solution-card">
-                    <div class="solution-img"><img src="assets/images/solution-4.webp" alt="Создание сайтов"></div>
-                    <div class="solution-content">
-                        <h3>Создание сайтов</h3>
-                        <p>Разработка лендингов и корпоративных сайтов. Создание удобных интерфейсов для бизнеса.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ЭКСПЕРТИЗА -->
-        <section id="expertise" class="section dark-section">
-            <div class="dark-content">
-                <h2>Экспертиза и компетенции</h2>
-                <div class="grid">
-                    <div class="card-dark"><h3>BI и визуализация данных</h3><p>Построение дашбордов и отчетности для руководства. Помогаю увидеть картину целиком, а не разрозненные цифры.</p></div>
-                    <div class="card-dark"><h3>Финансовое моделирование</h3><p>Разработка и аудит финансовых моделей (P&L, Cash Flow, Unit-экономика). Оценка инвестиционных проектов.</p></div>
-                    <div class="card-dark"><h3>Бизнес-анализ и требования</h3><p>Сбор и приоритизация требований. Перевод бизнес-задач в четкие технические задания для разработки.</p></div>
-                    <div class="card-dark"><h3>Управленческая отчетность</h3><p>Настройка управленческого учета. Создание отчетов, которые помогают принимать решения.</p></div>
-                </div>
-                <h2 class="mt-60">Как проходит работа</h2>
-                <div class="grid">
-                    <div class="card-dark"><div class="process-num-dark">01</div><h3>Знакомство и запрос</h3><p>Уточняем задачу и договариваемся о формате встречи.</p></div>
-                    <div class="card-dark"><div class="process-num-dark">02</div><h3>Разбор и ресурсы</h3><p>Смотрим на данные, находим узкие места и определяем ресурсы.</p></div>
-                    <div class="card-dark"><div class="process-num-dark">03</div><h3>Первые шаги</h3><p>Намечаем первые действия, которые вы сможете внедрить.</p></div>
-                    <div class="card-dark"><div class="process-num-dark">04</div><h3>После встреч</h3><p>Подводим итог и закрепляем результат.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- КОНТАКТЫ -->
-        <section id="contact" class="section contact-final-section">
-            <div class="contact-bg-elements">
-                <div class="bg-shape bg-shape-1"></div>
-                <div class="bg-shape bg-shape-2"></div>
-                <div class="bg-shape bg-shape-3"></div>
-            </div>
-            <div class="contact-final-content">
-                <span class="contact-eyebrow">ВСЁ ЕЩЁ ДУМАЕТЕ?</span>
-                <h2 class="contact-title">
-                    Сотни строк данных станут<br>вашей <span class="grad-text">уверенной опорой</span> в<br>решениях
-                </h2>
-                <p class="contact-subtitle">Напишите мне на почту или в Telegram либо позвоните. Буду рада помочь с решением вашей задачи!</p>
-                
-                <div class="contact-actions">
-                    <a href="mailto:your@email.com" class="btn btn-gradient">Обсудить задачу <i class="fas fa-arrow-right"></i></a>
-                    <a href="https://t.me/ваш_ник" target="_blank" class="btn-contact-light"><i class="fab fa-telegram-plane"></i> Написать в Telegram</a>
-                    <a href="#" target="_blank" class="btn-contact-light"><span class="max-icon">M</span> Написать в MAX</a>
-                </div>
-                <div class="contact-phone"><i class="fas fa-phone"></i> Или позвоните: <a href="tel:+70000000000">+7 (000) 000-00-00</a></div>
-            </div>
-        </section>
-
+      <h2>Обо мне</h2>
+      <div class="about">
+        <p class="about__text">Более N лет в финансовой аналитике: строю отчётность,
+          автоматизирую процессы и обучаю команды работать с данными. Свободно владею
+          SQL, Excel и инструментами визуализации. Верю, что аналитика — это не про
+          таблицы, а про решения, которые принимают люди.</p>
+        <div class="stats">
+          <div class="stat"><b>5+</b><span>лет в аналитике</span></div>
+          <div class="stat"><b>100+</b><span>подготовленных отчётов</span></div>
+          <div class="stat"><b>3</b><span>года в обучении</span></div>
+          <div class="stat"><b>50+</b><span>учеников прошли курс</span></div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <script>
-        const sections = document.querySelectorAll("section");
-        const navLinks = document.querySelectorAll(".nav-link");
-        const scrollTopBtn = document.getElementById("scrollTop");
+  <!-- Услуги -->
+  <section class="section section--lavender" id="services">
+    <div class="container">
+      <h2>Услуги</h2>
+      <p class="section__subtitle">Индивидуальная работа и обучение для команд</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Финансовая аналитика</h3>
+          <p>Построение управленческой отчётности, план-факт, юнит-экономика и моделирование.</p>
+          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>SQL для аналитиков</h3>
+          <p>Обучение с нуля до уверенных запросов: JOIN, оконные функции, оптимизация.</p>
+          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Дашборды и BI</h3>
+          <p>Дашборды в Power BI и Google Sheets: от источника данных до наглядного отчёта.</p>
+          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Менторство</h3>
+          <p>Индивидуальные сессии: разбор вашей задачи, план развития и переход в аналитику.</p>
+          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        window.addEventListener("scroll", () => {
-            let current = "";
-            sections.forEach((section) => {
-                const sectionTop = section.offsetTop;
-                if (scrollY >= sectionTop - 150) {
-                    current = section.getAttribute("id");
-                }
-            });
+  <!-- Стоимость -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <h2>Стоимость</h2>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Консультация</h3>
+          <p class="price-card__time">1 час</p>
+          <p class="price-card__desc">Разбор конкретной задачи: отчёт, модель, SQL-запрос.</p>
+          <p class="price-card__value">3 000 ₽</p>
+          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
+        </div>
+        <div class="price-card price-card--featured">
+          <h3>Менторство</h3>
+          <p class="price-card__time">4 встречи</p>
+          <p class="price-card__desc">Сопровождение: план развития, домашние задания и обратная связь.</p>
+          <p class="price-card__value">10 000 ₽</p>
+          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
+        </div>
+        <div class="price-card">
+          <h3>Корпоративное обучение</h3>
+          <p class="price-card__time">Тренинговый день</p>
+          <p class="price-card__desc">Практикум для команды с разбором кейсов вашей компании.</p>
+          <p class="price-card__value">от 30 000 ₽</p>
+          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            navLinks.forEach((link) => {
-                link.classList.remove("active");
-                if (link.getAttribute("href") === `#${current}`) {
-                    link.classList.add("active");
-                }
-            });
+  <!-- Кейсы -->
+  <section class="section section--lavender" id="results">
+    <div class="container">
+      <h2>Кейсы</h2>
+      <div class="cases">
+        <div class="case">
+          <p class="case__meta">Retail · 2024</p>
+          <h3>Автоматизация отчётности</h3>
+          <p>Перевели ежемесячный отчёт из Excel в автоматический дашборд на SQL и Power BI.</p>
+          <p class="case__metric"><b>10 часов</b><span>экономии в неделю</span></p>
+        </div>
+        <div class="case">
+          <p class="case__meta">E-commerce · 2025</p>
+          <h3>Юнит-экономика продукта</h3>
+          <p>Построили модель юнит-экономики, которая помогла пересмотреть маркетинговый план.</p>
+          <p class="case__metric"><b>+25%</b><span>рост маржи за квартал</span></p>
+        </div>
+        <div class="case">
+          <p class="case__meta">Обучение · 2025</p>
+          <h3>Курс SQL для финансистов</h3>
+          <p>Провели внутренний курс для команды: от простых выборок до оконных функций.</p>
+          <p class="case__metric"><b>20+</b><span>сотрудников самостоятельно пишут запросы</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            if (window.scrollY > 300) {
-                scrollTopBtn.classList.add("visible");
-            } else {
-                scrollTopBtn.classList.remove("visible");
-            }
-        });
-    </script>
+  <!-- Отзывы -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <h2>Отзывы</h2>
+      <div class="reviews">
+        <div class="review">
+          <p>«Впервые понял SQL не как набор символов, а как инструмент. Занятия структурированы, без воды.»</p>
+          <p class="review__author">Анна, финансовый аналитик</p>
+        </div>
+        <div class="review">
+          <p>«Дашборд построили за неделю. Руководство наконец видит то, что мы видели в таблицах.»</p>
+          <p class="review__author">Дмитрий, руководитель отдела</p>
+        </div>
+        <div class="review">
+          <p>«Очень чуткое менторство: помогли собрать план перехода в аналитику и не потерять мотивацию.»</p>
+          <p class="review__author">Мария, студентка курса</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форма заявки -->
+  <section class="section section--gradient" id="contacts">
+    <div class="container contact">
+      <div class="contact__info">
+        <h2>Оставить заявку</h2>
+        <p>Коротко опишите задачу — отвечу в течение рабочего дня.</p>
+        <ul class="contact__list">
+          <li>Telegram: <a href="https://t.me/username">@username</a></li>
+          <li>Почта: <a href="mailto:you@example.com">you@example.com</a></li>
+          <li>Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+        </ul>
+      </div>
+      <form class="form" action="#" method="post">
+        <label>Имя<input type="text" name="name" placeholder="Как вас зовут?" required></label>
+        <label>Как с вами связаться<input type="text" name="contact" placeholder="Telegram, почта или телефон" required></label>
+        <label>Коротко о запросе<textarea name="message" rows="4" placeholder="Например: нужен дашборд по продажам"></textarea></label>
+        <label class="form__check"><input type="checkbox" required> Даю согласие на обработку данных для ответа на заявку</label>
+        <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#home" class="logo">FIN<span>ACADEMY</span></a>
+      <div class="footer__social">
+        <a href="#">Telegram</a>
+        <a href="#">VK</a>
+        <a href="#">GitHub</a>
+      </div>
+      <p class="footer__copy">&copy; 2026 Имя Фамилия</p>
+    </div>
+  </footer>
+
 </body>
 </html>

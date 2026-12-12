@@ -139,9 +139,11 @@ h3 { font-size: 20px; }
   margin-bottom: 20px;
 }
 .hero-subtitle {
-  font-size: 18px;          /* меньше, чем у h1 */
-  color: var(--muted);      /* приглушённый, не такой яркий */
-  line-height: 1.4;
+  font-size: clamp(30px, 4.5vw, 36px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--navy);
 }
 
 .hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; }

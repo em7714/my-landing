@@ -69,7 +69,7 @@ h3 { font-size: 20px; }
   color: #000000;            /* FIN — чёрный */
   text-decoration: none;
 }
-.logo span { color: var(--purple); }  /* DATA — фиолетовый */
+.logo span { color: #7c3aed; }  /* DATA — фиолетовый */
 
 .nav { display: flex; gap: 26px; }
 .nav a {

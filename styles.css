@@ -199,7 +199,7 @@ h3 { font-size: 20px; }
 .price-card .btn { margin-top: auto; }
 
 /* =========================================
-   9. КЕЙСЫ (РОВНЫЙ НИЗ)
+   9. КЕЙСЫ (ВЫСОКИЕ)
    ========================================= */
 .cases { 
   display: grid; 
@@ -218,42 +218,45 @@ h3 { font-size: 20px; }
   display: flex; 
   flex-direction: column; 
   height: 100%;
-  min-height: 250px;
+  min-height: 320px; /* Кейсы высокие */
 }
 .case__meta { color: var(--purple); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px;}
 .case h3 { color: var(--navy); margin-bottom: 12px; }
 .case p { color: var(--muted); font-size: 15px; margin-bottom: 24px;}
-.case__metric { margin-top: auto; padding-top: 16px; } /* Прижата к низу */
+.case__metric { margin-top: auto; padding-top: 16px; }
 .case__metric b { font-size: 28px; color: var(--purple); display: block; margin-bottom: 4px;}
 .case__metric span { display: block; font-size: 14px; color: var(--muted); }
 
 /* =========================================
-   10. ОТЗЫВЫ (РОВНЫЙ НИЗ)
+   10. ОТЗЫВЫ (КОМПАКТНЫЕ, НО РОВНЫЕ)
    ========================================= */
-.reviews-title { margin-top: 80px; }
+/* Уменьшили отступ, чтобы отзывы были ближе к кейсам (единый блок) */
+.reviews-title { 
+  margin-top: 48px; 
+  margin-bottom: 24px;
+}
 
 .reviews { 
   display: grid; 
   grid-template-columns: repeat(3, 1fr); 
   gap: 24px; 
-  margin-top: 32px; 
+  margin-top: 0; 
   width: 100%; 
-  align-items: stretch; 
+  align-items: stretch; /* Ровный низ */
 }
 
 .review {
-  background: var(--white); 
+  background: var(--lavender-bg); /* Поменяли фон на лавандовый, чтобы отличать от кейсов */
   border-radius: var(--radius); 
-  padding: 32px;
+  padding: 28px;
   display: flex; 
   flex-direction: column; 
-  box-shadow: var(--shadow); 
   height: 100%;
-  min-height: 100px;
+  min-height: 180px; /* КОМПАКТНАЯ ВЫСОТА (было 320px) */
 }
-.review p { color: var(--navy-soft); font-size: 16px; }
-.review p:first-child { flex-grow: 1; margin-bottom: 24px;} /* Растягиваем текст */
-.review__author { margin-top: auto; font-weight: 600; color: var(--purple); font-size: 15px; } /* Прижат к низу */
+.review p { color: var(--navy-soft); font-size: 15px; line-height: 1.6; }
+.review p:first-child { flex-grow: 1; margin-bottom: 16px;} /* Растягиваем текст */
+.review__author { margin-top: auto; font-weight: 600; color: var(--purple); font-size: 14px; } 
 
 /* =========================================
    11. КОНТАКТЫ + ФОРМА

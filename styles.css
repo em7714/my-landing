@@ -1,6 +1,6 @@
 /* ===== Базовые переменные: фиолетовая палитра ===== */
 :root {
-  --lavender-bg: #F5F2FC;      /* светлый лавандовый фон */
+  --lavender-bg: #F5F2FC;      /* светлый лавандовый фон */.hero__card
   --purple: #7C3AED;           /* основной фиолетовый */
   --purple-dark: #5B21B6;
   --violet-grad-1: #8B5CF6;
@@ -139,7 +139,7 @@ h3 { font-size: 20px; }
 .hero__card {
   background: var(--white);
   border-radius: var(--radius);
-  padding: 32px 24px;
+  padding: 24px 16px;
   text-align: center;
   box-shadow: var(--shadow);
 }

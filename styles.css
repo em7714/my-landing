@@ -1,19 +1,19 @@
 /* =========================================
-   14. ОБРАЗОВАНИЕ И КВАЛИФИКАЦИИ (НОВОЕ)
+   КНОПКА В БЛОКЕ "ОБО МНЕ"
    ========================================= */
-
-/* Кнопка в блоке "Обо мне" */
 .about__content {
   display: flex;
   flex-direction: column;
-  justify-content: center; /* Выравниваем по центру */
+  justify-content: center;
 }
 .about__btn {
   margin-top: 24px;
-  align-self: flex-start; /* Кнопка по размеру текста */
+  align-self: flex-start;
 }
 
-/* Сетка для двух колонок (Высшее и Курсы) */
+/* =========================================
+   ОБРАЗОВАНИЕ И КВАЛИФИКАЦИИ (НОВЫЙ БЛОК)
+   ========================================= */
 .education-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -31,7 +31,7 @@
 /* Таймлайн (список с годами) */
 .timeline {
   position: relative;
-  border-left: 2px solid rgba(124, 58, 237, 0.15); /* Линия слева */
+  border-left: 2px solid rgba(124, 58, 237, 0.15);
   padding-left: 24px;
 }
 
@@ -43,17 +43,17 @@
   margin-bottom: 0;
 }
 
-/* Красная точка на линии (как в примере) */
+/* Точка на линии */
 .timeline__item::before {
   content: '';
   position: absolute;
-  left: -31px; /* Выравниваем по линии */
+  left: -31px;
   top: 4px;
   width: 14px;
   height: 14px;
   background-color: #b91c1c; /* Красный цвет как на скрине */
   border-radius: 50%;
-  border: 3px solid var(--white); /* Белая обводка, чтобы сливалось с фоном */
+  border: 3px solid var(--white);
 }
 
 .timeline__year {
@@ -83,27 +83,27 @@
 
 .diplomas-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* 5 дипломов в ряд */
+  grid-template-columns: repeat(5, 1fr);
   gap: 20px;
 }
 
 .diploma-card {
   background: var(--white);
-  border: 1px solid rgba(0,0,0,0.05); /* Легкая рамка */
+  border: 1px solid rgba(0,0,0,0.05);
   border-radius: 12px;
-  overflow: hidden; /* Чтобы картинка не вылезала */
-  box-shadow: 0 4px 15px rgba(0,0,0,0.03); /* Легкая тень */
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
   display: flex;
   flex-direction: column;
 }
 
 .diploma-card__img {
   width: 100%;
-  height: 220px; /* Высота картинки диплома */
-  object-fit: contain; /* Диплом видно целиком */
+  height: 220px;
+  object-fit: contain;
   padding: 12px;
   background: #fdfdfd;
-  border-bottom: 1px solid rgba(0,0,0,0.05); /* Линия между фото и текстом */
+  border-bottom: 1px solid rgba(0,0,0,0.05);
 }
 
 .diploma-card__text {

@@ -1,198 +1,405 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Финансовый аналитик — обучение и консультации</title>
-  <link rel="stylesheet" href="styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body>
+/* =========================================
+   1. БАЗОВЫЕ ПЕРЕМЕННЫЕ (ПАЛИТРА И СЕТКА)
+   ========================================= */
+:root {
+  --lavender-bg: #F5F2FC;
+  --purple: #7C3AED;
+  --purple-dark: #5B21B6;
+  --violet-grad-1: #8B5CF6;
+  --violet-grad-2: #6D28D9;
+  --navy: #1E1B4B;
+  --navy-soft: #312E81;
+  --text: #2E1065;
+  --muted: #6B7280;
+  --white: #FFFFFF;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(109, 40, 217, .12);
+}
 
-  <!-- Шапка -->
-  <header class="header">
-    <div class="container header__inner">
-      <a href="#home" class="logo">FIN<span>DATA</span></a>
+/* =========================================
+   2. СБРОС СТИЛЕЙ И БАЗОВЫЕ НАСТРОЙКИ
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
-      <nav class="nav">
-        <a href="#about">Обо мне</a>
-        <a href="#services">Направления</a>
-        <a href="#pricing">Форматы</a>
-        <a href="#results">Кейсы</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
-      <a href="#contacts" class="btn btn--outline">Обсудить задачу</a>
-      <button class="burger" aria-label="Меню">&#9776;</button>
-    </div>
-  </header>
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
 
-  <!-- Первый экран -->
-  <section class="hero" id="home">
-    <div class="container hero__inner">
-      <div class="hero__text">
-        <p class="hero__tag">Бизнес-аналитик · Аналитик данных · Руководитель проекта</p>
-        <h1 class="hero-subtitle">Превращаю данные<br>в управленческие решения</h1>
-        <p class="hero__desc">Аналитика и сайты, которые превращают цифры в прибыль:</p>
-        
-        <ul class="small-list">
-          <li><strong>Прозрачность.</strong> Отчётность и дашборды, которым доверяет бизнес</li>
-          <li><strong>Прогноз.</strong> Финансовые модели и сценарии «что, если»</li>
-          <li><strong>Разработка.</strong> Сайты и лендинги под задачи бизнеса — от идеи до запуска</li>
-          <li><strong>Инструменты.</strong> Pivot · OLAP-кубы · SQL · Power Query · Power BI · Superset</li>
-        </ul>
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
 
-        <div class="hero__buttons">
-          <a href="#services" class="btn btn--primary">Смотреть услуги</a>
-          <a href="#contacts" class="btn btn--outline">Обсудить задачу</a>
-        </div>
-      </div>
-    
-      <div class="hero__card">
-        <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
-        <div class="hero__name">Елена Мордвинова</div>
-        <div class="hero__role">Бизнес-аналитик</div>
-      </div>
-    </div>
-  </section>
+h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+h1 { font-size: clamp(32px, 5vw, 52px); }
+h2 { font-size: clamp(26px, 3.5vw, 38px); margin-bottom: 12px; }
+h3 { font-size: 20px; }
 
-  <!-- Обо мне -->
-  <section class="section" id="about">
-    <div class="container">
-      <h2>Обо мне</h2>
-      <div class="about">
-        <p class="about__text">Более 5 лет в финансовой аналитике: строю отчётность, автоматизирую процессы и обучаю команды работать с данными. Свободно владею SQL, Excel и инструментами визуализации. Верю, что аналитика — это не про таблицы, а про решения, которые принимают люди.</p>
-        <div class="stats">
-          <div class="stat"><b>5+</b><span>лет в аналитике</span></div>
-          <div class="stat"><b>100+</b><span>подготовленных отчётов</span></div>
-          <div class="stat"><b>3</b><span>года в обучении</span></div>
-          <div class="stat"><b>50+</b><span>учеников прошли курс</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+.section { padding: 80px 0; }
+.section--lavender { background: var(--lavender-bg); }
+.section--gradient {
+  background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
+  color: var(--white);
+}
+.section--gradient h2 { color: var(--white); }
+.section__subtitle { color: var(--muted); margin-bottom: 40px; }
 
-  <!-- Направления -->
-  <section class="section section--lavender" id="services">
-    <div class="container">
-      <h2>Направления</h2>
-      <p class="section__subtitle">Индивидуальная работа и обучение для команд</p>
-      <div class="cards">
-        <div class="card">
-          <h3>Финансовая аналитика</h3>
-          <p>Построение управленческой отчётности, план-факт, юнит-экономика и моделирование.</p>
-          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
-        </div>
-        <div class="card">
-          <h3>SQL для аналитиков</h3>
-          <p>Обучение с нуля до уверенных запросов: JOIN, оконные функции, оптимизация.</p>
-          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
-        </div>
-        <div class="card">
-          <h3>Дашборды и BI</h3>
-          <p>Дашборды в Power BI и Google Sheets: от источника данных до наглядного отчёта.</p>
-          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
-        </div>
-        <div class="card">
-          <h3>Менторство</h3>
-          <p>Индивидуальные сессии: разбор вашей задачи, план развития и переход в аналитику.</p>
-          <a href="#contacts" class="card__link">Обсудить &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
+/* =========================================
+   3. ШАПКА (HEADER)
+   ========================================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(124, 58, 237, .12);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 72px;
+}
+.logo {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: .5px;
+  color: #000000;
+  text-decoration: none;
+}
+.logo span { color: var(--purple); }
+.nav { display: flex; gap: 26px; }
+.nav a {
+  color: var(--navy-soft);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .2s;
+}
+.nav a:hover { color: var(--purple); }
+.burger { display: none; background: none; border: none; font-size: 26px; color: var(--navy); cursor: pointer; }
 
-  <!-- Форматы -->
-  <section class="section" id="pricing">
-    <div class="container">
-      <h2>Форматы</h2>
-      <div class="pricing">
-        <div class="price-card">
-          <h3>Консультация</h3>
-          <p class="price-card__time">1 час</p>
-          <p class="price-card__desc">Разбор конкретной задачи: отчёт, модель, SQL-запрос.</p>
-          <p class="price-card__value">3 000 ₽</p>
-          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
-        </div>
-        <div class="price-card price-card--featured">
-          <h3>Менторство</h3>
-          <p class="price-card__time">4 встречи</p>
-          <p class="price-card__desc">Сопровождение: план развития, домашние задания и обратная связь.</p>
-          <p class="price-card__value">10 000 ₽</p>
-          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
-        </div>
-        <div class="price-card">
-          <h3>Корпоративное обучение</h3>
-          <p class="price-card__time">Тренинговый день</p>
-          <p class="price-card__desc">Практикум для команды с разбором кейсов вашей компании.</p>
-          <p class="price-card__value">от 30 000 ₽</p>
-          <a href="#contacts" class="btn btn--primary">Оставить заявку</a>
-        </div>
-      </div>
-    </div>
-  </section>
+/* =========================================
+   4. КНОПКИ
+   ========================================= */
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: all .2s;
+  cursor: pointer;
+  font-size: 16px;
+}
+.btn--primary {
+  background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
+  color: var(--white);
+  box-shadow: var(--shadow);
+}
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(109, 40, 217, .25); }
+.btn--outline {
+  border-color: var(--purple);
+  color: var(--purple);
+  background: transparent;
+}
+.btn--outline:hover { background: var(--purple); color: var(--white); }
+.btn--full { width: 100%; text-align: center; }
 
-  <!-- Кейсы -->
-  <section class="section section--lavender" id="results">
-    <div class="container">
-      <h2>Кейсы</h2>
-      <div class="cases">
-        <div class="case">
-          <p class="case__meta">Retail · 2024</p>
-          <h3>Автоматизация отчётности</h3>
-          <p>Перевели ежемесячный отчёт из Excel в автоматический дашборд на SQL и Power BI.</p>
-          <p class="case__metric"><b>10 часов</b><span>экономии в неделю</span></p>
-        </div>
-        <div class="case">
-          <p class="case__meta">E-commerce · 2025</p>
-          <h3>Юнит-экономика продукта</h3>
-          <p>Построили модель юнит-экономики, которая помогла пересмотреть маркетинговый план.</p>
-          <p class="case__metric"><b>+25%</b><span>рост маржи за квартал</span></p>
-        </div>
-        <div class="case">
-          <p class="case__meta">Обучение · 2025</p>
-          <h3>Курс SQL для финансистов</h3>
-          <p>Провели внутренний курс для команды: от простых выборок до оконных функций.</p>
-          <p class="case__metric"><b>20+</b><span>сотрудников пишут запросы</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
+/* =========================================
+   5. ПЕРВЫЙ ЭКРАН (HERO)
+   ========================================= */
+.hero {
+  background: radial-gradient(600px 300px at 85% 15%, rgba(139, 92, 246, .18), transparent), var(--lavender-bg);
+  padding: 90px 0;
+}
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero__tag {
+  display: inline-block;
+  background: rgba(124, 58, 237, .1);
+  color: var(--purple-dark);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.hero h1 { color: var(--navy); margin-bottom: 20px; }
+.hero-subtitle {
+  font-size: clamp(30px, 4.5vw, 36px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--navy);
+}
+.hero__desc { margin-bottom: 8px; }
+.hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+.small-list { list-style: none; padding: 0; margin-top: 16px; margin-bottom: 24px; }
+.small-list li { margin-bottom: 10px; font-size: 1.05rem; }
+.small-list li::before { content: "✓ "; color: var(--purple); font-weight: 700; }
+.hero__card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.hero__card img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 24px;
+  display: block;
+  margin-bottom: 18px;
+}
+.hero__name { font-weight: 700; font-size: 20px; color: var(--navy); }
+.hero__role { color: var(--purple); font-weight: 500; }
 
-  <!-- Форма заявки -->
-  <section class="section section--gradient" id="contacts">
-    <div class="container contact">
-      <div class="contact__info">
-        <h2>Оставить заявку</h2>
-        <p>Коротко опишите задачу — отвечу в течение рабочего дня.</p>
-        <ul class="contact__list">
-          <li>Telegram: <a href="https://t.me/username">@username</a></li>
-          <li>Почта: <a href="mailto:you@example.com">you@example.com</a></li>
-          <li>Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
-        </ul>
-      </div>
-      <form class="form" action="#" method="post">
-        <label>Имя<input type="text" name="name" placeholder="Как вас зовут?" required></label>
-        <label>Как с вами связаться<input type="text" name="contact" placeholder="Telegram, почта или телефон" required></label>
-        <label>Коротко о запросе<textarea name="message" rows="4" placeholder="Например: нужен дашборд по продажам"></textarea></label>
-        <label class="form__check"><input type="checkbox" required> Даю согласие на обработку данных для ответа на заявку</label>
-        <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
-      </form>
-    </div>
-  </section>
+/* =========================================
+   6. ОБО МНЕ (СТАТИСТИКА 2x2)
+   ========================================= */
+.about {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 24px;
+}
+.about__text { font-size: 17px; line-height: 1.6; }
 
-  <!-- Футер -->
-  <footer class="footer">
-    <div class="container footer__inner">
-     <a href="#home" class="logo">FIN<span>DATA</span></a>
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  width: 100%;
+}
+.stat {
+  background: var(--lavender-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+.stat b { display: block; font-size: 36px; color: var(--purple); line-height: 1.1; margin-bottom: 8px; }
+.stat span { font-size: 15px; color: var(--muted); line-height: 1.3; }
 
-      <div class="footer__social">
-        <a href="#">Telegram</a>
-        <a href="#">VK</a>
-        <a href="#">GitHub</a>
-      </div>
-      <p class="footer__copy">&copy; 2026 Елена Мордвинова</p>
-    </div>
-  </footer>
+/* =========================================
+   7. НАПРАВЛЕНИЯ
+   ========================================= */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+}
 
-</body>
-</html>
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  transition: transform .2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.card:hover { transform: translateY(-4px); }
+.card h3 { color: var(--navy); margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 15px; flex-grow: 1; margin-bottom: 0; }
+.card__link {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 24px;
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* =========================================
+   8. ФОРМАТЫ
+   ========================================= */
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.price-card {
+  border: 1px solid rgba(124, 58, 237, .18);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.price-card--featured {
+  background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2));
+  color: var(--white);
+  border: none;
+  box-shadow: 0 16px 40px rgba(109, 40, 217, .35);
+}
+.price-card--featured .price-card__desc,
+.price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
+.price-card__time { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
+.price-card__desc { color: var(--muted); font-size: 15px; flex-grow: 1; margin-bottom: 24px; }
+.price-card__value { font-size: 32px; font-weight: 800; color: var(--purple); margin-bottom: 16px;}
+.price-card--featured .price-card__value { color: var(--white); }
+.price-card .btn { margin-top: auto; }
+
+/* =========================================
+   9. КЕЙСЫ
+   ========================================= */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.case {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.case__meta { color: var(--purple); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px;}
+.case h3 { color: var(--navy); margin-bottom: 12px; }
+.case p { color: var(--muted); font-size: 15px; margin-bottom: 24px;}
+.case__metric { margin-top: auto; padding-top: 16px; }
+.case__metric b { font-size: 28px; color: var(--purple); display: block; margin-bottom: 4px;}
+.case__metric span { display: block; font-size: 14px; color: var(--muted); }
+
+/* =========================================
+   10. ОТЗЫВЫ
+   ========================================= */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.review {
+  background: var(--white); /* Сделал фон белым, чтобы отличать от секции */
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--shadow);
+}
+.review p { color: var(--navy-soft); font-size: 16px; }
+.review p:first-child { flex-grow: 1; margin-bottom: 24px;}
+.review__author { margin-top: auto; font-weight: 600; color: var(--purple); font-size: 15px; }
+
+/* =========================================
+   11. КОНТАКТЫ + ФОРМА
+   ========================================= */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  width: 100%;
+}
+.contact__info p { margin-bottom: 20px; color: rgba(255, 255, 255, .9); }
+.contact__list { list-style: none; }
+.contact__list li { margin-bottom: 10px; }
+.contact__list a { color: var(--white); font-weight: 600; }
+
+.form {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.form input, .form textarea {
+  border: 1px solid rgba(124, 58, 237, .25);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--text);
+  background: var(--lavender-bg);
+  outline: none;
+  transition: border .2s;
+}
+.form input:focus, .form textarea:focus { border-color: var(--purple); }
+.form__check { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; color: var(--muted); }
+
+/* =========================================
+   12. ПОДВАЛ (FOOTER)
+   ========================================= */
+.footer {
+  background: var(--navy);
+  color: rgba(255, 255, 255, .8);
+  padding: 36px 0;
+}
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer .logo { color: var(--white); }
+.footer__social { display: flex; gap: 20px; }
+.footer__social a { color: rgba(255, 255, 255, .85); text-decoration: none; }
+.footer__social a:hover { color: #C4B5FD; }
+.footer__copy { font-size: 14px; }
+
+/* =========================================
+   13. АДАПТИВНОСТЬ
+   ========================================= */
+@media (max-width: 1024px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .pricing, .cases, .reviews { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .nav { display: none; }
+  .burger { display: block; }
+  .hero__inner, .about, .contact { grid-template-columns: 1fr; }
+  .section { padding: 56px 0; }
+  .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+}

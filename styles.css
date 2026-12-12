@@ -1,23 +1,23 @@
 /* ===== 1. БАЗОВЫЕ ПЕРЕМЕННЫЕ ===== */
 :root {
-  --lavender-bg: #F5F2FC;        /* светлый лавандовый — фон секций */
-  --purple: #7C3AED;             /* основной фиолетовый — акценты */
-  --purple-dark: #5B21B6;        /* тёмный фиолетовый */
-  --violet-grad-1: #8B5CF6;      /* градиент, светлый край */
-  --violet-grad-2: #6D28D9;      /* градиент, тёмный край */
-  --navy: #1E1B4B;               /* тёмно-синий — заголовки */
-  --navy-soft: #312E81;          /* мягкий тёмно-синий */
-  --text: #2E1065;               /* основной текст */
-  --muted: #6B7280;              /* приглушённый текст */
-  --white: #FFFFFF;              /* белый */
-  --radius: 18px;                /* скругление карточек */
-  --shadow: 0 10px 30px rgba(109, 40, 217, .12); /* тень */
-  --section-min-h: 640px;        /* ЕДИНАЯ МИНИМАЛЬНАЯ ВЫСОТА СЕКЦИЙ — меняется в одном месте */
+  --lavender-bg: #F5F2FC;
+  --purple: #7C3AED;
+  --purple-dark: #5B21B6;
+  --violet-grad-1: #8B5CF6;
+  --violet-grad-2: #6D28D9;
+  --navy: #1E1B4B;
+  --navy-soft: #312E81;
+  --text: #2E1065;
+  --muted: #6B7280;
+  --white: #FFFFFF;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(109, 40, 217, .12);
+  --section-min-h: 640px; /* высота секций — меняйте здесь */
 }
 
 /* ===== 2. СБРОС И БАЗА ===== */
-* { margin: 0; padding: 0; box-sizing: border-box; } /* универсальный сброс */
-html { scroll-behavior: smooth; } /* плавный скролл по якорям */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
@@ -26,7 +26,27 @@ body {
   line-height: 1.6;
 }
 
-/* Контейнер — расширяем до 1360px, как на fin-academy */
 .container {
-  max-width: 1360px;   /* было 1140px — теперь контент шире */
-  margin: 0 auto;      /* центрирование
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+h1 { font-size: clamp(32px, 5vw, 52px); }
+h2 { font-size: clamp(26px, 3.5vw, 38px); margin-bottom: 12px; }
+h3 { font-size: 20px; }
+
+/* ===== СЕКЦИИ: одинаковая минимальная высота ===== */
+.section {
+  padding: 80px 0;
+  min-height: var(--section-min-h);
+}
+
+.section--lavender { background: var(--lavender-bg); }
+.section--gradient {
+  background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
+  color: var(--white);
+}
+.section--gradient h2 { color: var(--white);

@@ -100,10 +100,11 @@ body { /* Тело */
 .hero-text { /* Текст */
     flex: 1; /* Место */
     max-width: 640px; /* Ширина */
-} /* Конец текста */
+}  /* Конец текста */
 
-.hero-badge { /* Бейдж */
-    display: inline-flex; /* Флекс */
+/* ИЗМЕНЕНО: Бейдж в одну строку */
+.hero-badge {
+    display: inline-flex; /* Строчный флекс */
     align-items: center; /* Центрирование */
     gap: 6px; /* Расстояние */
     background-color: #ffffff; /* Фон */

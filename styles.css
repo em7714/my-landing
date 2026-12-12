@@ -12,6 +12,7 @@
     --dark-bg: #16192e; /* Темный фон */
     --dark-card: #232745; /* Карточки */
     --dark-text: #a8aec7; /* Текст на темном */
+    --hero-bg: linear-gradient(135deg, #14122b 0%, #2d1b4e 50%, #4a1a3e 100%); /* Градиент для главного экрана */
 } /* Конец переменных */
 
 * { /* Сброс */
@@ -79,7 +80,7 @@ body { /* Тело */
     font-weight: 700; /* Жирный */
 } /* Конец наведения */
 
-/* ГЛАВНЫЙ ЭКРАН (ВЫРАВНИВАНИЕ) */
+/* ГЛАВНЫЙ ЭКРАН (ПЕРЕДЕЛАН) */
 .hero { /* Экран */
     min-height: 100vh; /* Высота */
     padding-top: 130px; /* Отступ сверху */
@@ -89,25 +90,25 @@ body { /* Тело */
     align-items: center; /* Центрирование */
     justify-content: center; /* Центрирование */
     position: relative; /* Относительное */
+    background: var(--hero-bg); /* Градиентный фон */
+    color: #ffffff; /* Белый текст */
 } /* Конец экрана */
 
-.hero-grid { /* Сетка */
-    display: grid; /* Грид */
-    grid-template-columns: 1.2fr 1fr; /* Колонки */
-    grid-template-rows: auto 1fr auto; /* Строки */
-    gap: 20px 40px; /* Расстояние */
+.hero-content { /* Контент */
+    display: flex; /* Флекс */
+    align-items: center; /* Центрирование */
+    justify-content: space-between; /* По краям */
+    gap: 40px; /* Расстояние */
     width: 100%; /* Ширина */
-    align-items: stretch; /* Растягиваем по высоте */
-} /* Конец сетки */
+} /* Конец контента */
 
-.hero-top-left { /* Левый верхний блок */
-    grid-column: 1; /* Колонка */
-    grid-row: 1; /* Строка */
+.hero-text { /* Текст */
+    flex: 1; /* Место */
+    max-width: 640px; /* Ширина */
     display: flex; /* Флекс */
     flex-direction: column; /* Колонка */
     align-items: flex-start; /* По левому краю */
-    margin-bottom: 20px; /* Отступ снизу */
-} /* Конец блока */
+} /* Конец текста */
 
 .hero-badge { /* Плашка */
     display: flex; /* Флекс */
@@ -115,145 +116,53 @@ body { /* Тело */
     align-items: flex-start; /* По левому краю */
     gap: 4px; /* Расстояние */
     margin-bottom: 24px; /* Отступ снизу */
-    background: transparent; /* Фон */
-    border: none; /* Без обводки */
-    box-shadow: none; /* Без тени */
-    padding: 0; /* Без отступов */
 } /* Конец плашки */
 
-.hero-badge-accent { /* Акцент */
-    background: var(--grad); /* Градиент */
-    color: #ffffff; /* Цвет */
+.hero-badge-label { /* Текст */
+    color: #a55bf0; /* Акцентный цвет */
     font-size: 1.1rem; /* Размер */
     font-weight: 800; /* Жирный */
     text-transform: uppercase; /* Заглавные */
     letter-spacing: 0.08em; /* Разрядка */
     padding: 8px 16px; /* Отступы */
     border-radius: 30px; /* Скругление */
+    border: 1px solid rgba(165, 91, 240, 0.3); /* Обводка */
     display: inline-block; /* Строчно-блочный */
-} /* Конец акцента */
-
-.hero-badge-label { /* Текст */
-    color: var(--dark); /* Цвет */
-    font-size: 1rem; /* Размер */
-    font-weight: 800; /* Жирный */
-    text-transform: uppercase; /* Заглавные */
-    letter-spacing: 0.12em; /* Разрядка */
-    padding-left: 4px; /* Отступ слева */
 } /* Конец текста */
 
-.hero-text h1 { /* Заголовок */
-    font-size: 3rem; /* Размер */
-    font-weight: 800; /* Жирный */
-    line-height: 1.2; /* Интервал */
-    margin-bottom: 0; /* Без отступа */
-    letter-spacing: -0.02em; /* Сжатие */
-    text-transform: uppercase; /* Заглавные */
-} /* Конец заголовка */
-
-.name-grad { /* Градиент */
-    background: var(--grad); /* Градиент */
-    -webkit-background-clip: text; /* Обрезка */
-    background-clip: text; /* Обрезка */
-    -webkit-text-fill-color: transparent; /* Прозрачный */
-    color: transparent; /* Прозрачный */
-} /* Конец градиента */
-
-.name-dark { /* Темный */
-    color: var(--dark); /* Цвет */
-} /* Конец темного */
-
-/* ФОТО (ИСПРАВЛЕНО ОБРЕЗАНИЕ) */
-.hero-image { /* Фото */
-    grid-column: 2; /* Колонка */
-    grid-row: 1 / 4; /* Занимает все строки */
-    width: 100%; /* Ширина */
-    height: 100%; /* Высота */
-    border-radius: 36px; /* Скругление */
-    overflow: hidden; /* Скрытие */
-    box-shadow: 0 24px 50px rgba(31, 36, 71, 0.18); /* Тень */
-    display: flex; /* Флекс */
-    align-items: flex-start; /* Выравнивание по верху */
-    justify-content: center; /* Центрирование */
-} /* Конец фото */
-
-.hero-image img { /* Картинка */
-    width: 100%; /* Ширина */
-    height: 100%; /* Высота */
-    object-fit: cover; /* Заполнение */
-    object-position: top; /* Фокус на верхней части фото */
-} /* Конец картинки */
-
-/* БЕЛАЯ КАРТОЧКА (ВЫРОВНЕНА ПО НИЗУ) */
-.hero-white-card { /* Карточка */
-    grid-column: 1; /* Колонка */
-    grid-row: 2; /* Строка */
-    background-color: #ffffff; /* Фон */
-    padding: 30px; /* Отступы */
-    border-radius: 24px; /* Скругление */
-    box-shadow: var(--shadow-soft); /* Тень */
-    border: 2px dashed var(--border-color); /* Пунктирная обводка */
-    width: 100%; /* Ширина */
-    display: flex; /* Флекс */
-    flex-direction: column; /* Колонка */
-    justify-content: center; /* Центрирование */
-} /* Конец карточки */
-
-.card-header { /* Заголовок карточки */
-    font-size: 0.8rem; /* Размер */
-    font-weight: 800; /* Жирный */
+.hero-badge-sub { /* Подзаголовок */
+    color: rgba(255,255,255,0.7); /* Белый полупрозрачный */
+    font-size: 0.9rem; /* Размер */
+    font-weight: 500; /* Жирность */
     text-transform: uppercase; /* Заглавные */
     letter-spacing: 0.1em; /* Разрядка */
-    color: var(--accent); /* Цвет */
-    margin-bottom: 12px; /* Отступ снизу */
-} /* Конец заголовка карточки */
-
-.hero-white-card h3 { /* Подзаголовок */
-    font-size: 1.4rem; /* Размер */
-    font-weight: 800; /* Жирный */
-    color: var(--dark); /* Цвет */
-    margin-bottom: 20px; /* Отступ снизу */
-    line-height: 1.3; /* Интервал */
+    padding-left: 4px; /* Отступ слева */
 } /* Конец подзаголовка */
 
-.card-steps { /* Блок шагов */
-    display: flex; /* Флекс */
-    flex-direction: column; /* Колонка */
-    gap: 12px; /* Расстояние */
-} /* Конец блока шагов */
+/* ШРИФТ С ЗАСЕЧКАМИ (PLAYFAIR) */
+.hero-text h1 { /* Заголовок */
+    font-family: 'Playfair Display', serif; /* Шрифт с засечками */
+    font-size: 4.5rem; /* Размер */
+    font-weight: 600; /* Жирность */
+    line-height: 1.1; /* Интервал */
+    margin-bottom: 24px; /* Отступ снизу */
+    font-style: italic; /* Курсив (как на примере) */
+} /* Конец заголовка */
 
-.step-row { /* Строка шага */
-    display: flex; /* Флекс */
-    align-items: flex-start; /* По верхнему краю */
-    gap: 10px; /* Расстояние */
-    font-size: 1rem; /* Размер */
-    color: var(--text); /* Цвет */
-} /* Конец строки шага */
+.name-serif { /* Имя */
+    color: #ffffff; /* Белый */
+} /* Конец имени */
 
-/* ИКОНКА ГАЛОЧКИ (ЗЕЛЕНАЯ) */
-.step-icon { /* Иконка шага */
-    color: #27ae60; /* Зеленый цвет */
-    font-weight: 800; /* Жирный */
-    font-size: 1.1rem; /* Размер */
-    line-height: 1.4; /* Интервал */
-    display: inline-block; /* Строчно-блочный */
-} /* Конец иконки */
+.name-serif-dark { /* Фамилия */
+    color: #ffd7c9; /* Светло-персиковый (в тон градиента) */
+} /* Конец фамилии */
 
-/* ИКОНКА КРЕСТИКА (КРАСНАЯ) */
-.step-icon-red { /* Иконка шага */
-    color: #e74c3c; /* Красный цвет */
-} /* Конец красной иконки */
-
-/* КНОПКИ */
-.hero-buttons-wrapper { /* Обертка */
-    grid-column: 1; /* Колонка */
-    grid-row: 3; /* Строка */
-    display: flex; /* Флекс */
-    align-items: flex-end; /* По нижнему краю */
-    justify-content: flex-start; /* По левому краю */
-    width: 100%; /* Ширина */
-    margin-top: 10px; /* Отступ сверху */
-} /* Конец обертки */
+.hero-desc { /* Описание */
+    font-size: 1.15rem; /* Размер */
+    color: rgba(255,255,255,0.8); /* Белый */
+    line-height: 1.8; /* Интервал */
+    margin-bottom: 40px; /* Отступ снизу */
+} /* Конец описания */
 
 .hero-buttons { /* Кнопки */
     display: flex; /* Флекс */
@@ -263,48 +172,74 @@ body { /* Тело */
 
 .btn { /* Кнопка */
     display: inline-block; /* Строчно-блочный */
-    background: var(--grad); /* Градиент */
-    color: #ffffff; /* Цвет */
     padding: 16px 34px; /* Отступы */
     border-radius: 40px; /* Скругление */
     text-decoration: none; /* Без подчеркивания */
     font-weight: 700; /* Жирный */
     font-size: 1rem; /* Размер */
     transition: all 0.3s ease; /* Плавность */
-    box-shadow: 0 10px 24px rgba(90, 77, 240, 0.35); /* Тень */
-    border: 2px solid transparent; /* Обводка */
-    cursor: pointer; /* Курсор */
     text-align: center; /* Центрирование */
+    cursor: pointer; /* Курсор */
 } /* Конец кнопки */
 
-.btn:hover { /* Наведение */
+.btn-primary { /* Главная кнопка */
+    background-color: #ffd7c9; /* Персиковый */
+    color: #16192e; /* Темный текст */
+    border: 2px solid #ffd7c9; /* Обводка */
+} /* Конец главной кнопки */
+
+.btn-primary:hover { /* Наведение */
+    background-color: #ffffff; /* Белый */
+    border-color: #ffffff; /* Белая обводка */
     transform: translateY(-2px); /* Поднятие */
-    box-shadow: 0 14px 30px rgba(90, 77, 240, 0.45); /* Тень */
-    filter: brightness(1.06); /* Яркость */
 } /* Конец наведения */
 
-.scroll-down { /* Вниз */
+.btn-outline { /* Кнопка с обводкой */
+    background-color: transparent; /* Прозрачный */
+    color: #ffffff; /* Белый текст */
+    border: 2px solid rgba(255,255,255,0.3); /* Полупрозрачная обводка */
+} /* Конец кнопки с обводкой */
+
+.btn-outline:hover { /* Наведение */
+    border-color: #ffffff; /* Белая обводка */
+    background-color: rgba(255,255,255,0.05); /* Легкий фон */
+} /* Конец наведения */
+
+.scroll-down { /* Кнопка вниз */
     display: inline-flex; /* Флекс */
     align-items: center; /* Центрирование */
     gap: 10px; /* Расстояние */
-    background-color: var(--dark); /* Фон */
-    color: #ffffff; /* Цвет */
-    padding: 12px 26px; /* Отступы */
-    border-radius: 30px; /* Скругление */
+    color: #ffd7c9; /* Персиковый */
     text-decoration: none; /* Без подчеркивания */
     font-weight: 700; /* Жирный */
-    font-size: 0.8rem; /* Размер */
-    letter-spacing: 0.2em; /* Разрядка */
-    text-transform: uppercase; /* Заглавные */
-    margin-top: 32px; /* Отступ сверху */
+    font-size: 0.9rem; /* Размер */
+    margin-top: 40px; /* Отступ сверху */
     transition: all 0.3s ease; /* Плавность */
-    align-self: flex-start; /* Выравнивание */
+    border-bottom: 1px solid transparent; /* Прозрачная линия */
+    padding-bottom: 4px; /* Отступ */
 } /* Конец вниз */
 
 .scroll-down:hover { /* Наведение */
-    background: var(--grad); /* Градиент */
-    transform: translateY(-2px); /* Поднятие */
+    border-color: #ffd7c9; /* Линия */
 } /* Конец наведения */
+
+/* ФОТО (ВОЗВРАЩЕНО В ИСХОДНОЕ СОСТОЯНИЕ) */
+.hero-image { /* Фото */
+    flex: 0 0 420px; /* Ширина */
+    width: 420px; /* Ширина */
+    height: 480px; /* Высота */
+    border-radius: 36px; /* Скругление */
+    overflow: hidden; /* Скрытие */
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4); /* Тень */
+    position: relative; /* Относительное */
+} /* Конец фото */
+
+.hero-image img { /* Картинка */
+    width: 100%; /* Ширина */
+    height: 100%; /* Высота */
+    object-fit: cover; /* Заполнение */
+    object-position: center; /* Центрирование */
+} /* Конец картинки */
 
 /* ИКОНКИ */
 .social-links { /* Блок */
@@ -324,22 +259,19 @@ body { /* Тело */
     justify-content: center; /* Центрирование */
     width: 52px; /* Ширина */
     height: 52px; /* Высота */
-    background-color: #ffffff; /* Фон */
-    border: 1px solid var(--border-color); /* Обводка */
+    background-color: transparent; /* Прозрачный фон */
+    border: 1px solid rgba(255,255,255,0.2); /* Обводка */
     border-radius: 16px; /* Скругление */
-    color: var(--accent); /* Цвет */
+    color: #ffffff; /* Цвет */
     font-size: 1.3rem; /* Размер */
     text-decoration: none; /* Без подчеркивания */
-    box-shadow: var(--shadow-soft); /* Тень */
     transition: all 0.3s ease; /* Плавность */
 } /* Конец ссылки */
 
 .social-links a:hover { /* Наведение */
     transform: translateY(-3px); /* Поднятие */
-    box-shadow: var(--shadow-hover); /* Тень */
-    background: var(--grad); /* Градиент */
-    color: #ffffff; /* Цвет */
-    border-color: transparent; /* Обводка */
+    background: rgba(255,255,255,0.1); /* Фон */
+    border-color: #ffffff; /* Обводка */
 } /* Конец наведения */
 
 /* СЕКЦИИ */
@@ -421,4 +353,106 @@ h2 { /* Заголовки */
     padding: 40px; /* Отступы */
     border-radius: 24px; /* Скругление */
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Тень */
-} /*
+} /* Конец окна */
+
+.light-box h2 { /* Заголовок */
+    color: var(--dark); /* Цвет */
+    font-size: 1.5rem; /* Размер */
+    margin-bottom: 24px; /* Отступ снизу */
+} /* Конец заголовка */
+
+.edu-block h3 { /* Заголовок */
+    font-size: 1.2rem; /* Размер */
+    color: var(--dark); /* Цвет */
+    margin-bottom: 16px; /* Отступ снизу */
+} /* Конец заголовка */
+
+.edu-item { /* Элемент */
+    position: relative; /* Относительное */
+    padding-left: 20px; /* Отступ слева */
+    border-left: 2px solid var(--border-color); /* Линия */
+    margin-bottom: 24px; /* Отступ снизу */
+} /* Конец элемента */
+
+.edu-item::before { /* Точка */
+    content: ""; /* Пустой */
+    position: absolute; /* Абсолютное */
+    left: -6px; /* Слева */
+    top: 6px; /* Сверху */
+    width: 10px; /* Ширина */
+    height: 10px; /* Высота */
+    background: var(--accent); /* Фон */
+    border-radius: 50%; /* Круг */
+} /* Конец точки */
+
+.edu-year { /* Год */
+    font-size: 0.85rem; /* Размер */
+    font-weight: 800; /* Жирный */
+    color: var(--accent); /* Цвет */
+    margin-bottom: 4px; /* Отступ снизу */
+} /* Конец года */
+
+.edu-title { /* Название */
+    font-size: 1.1rem; /* Размер */
+    font-weight: 700; /* Жирный */
+    color: var(--dark); /* Цвет */
+    margin-bottom: 4px; /* Отступ снизу */
+} /* Конец названия */
+
+.edu-desc { /* Описание */
+    font-size: 0.9rem; /* Размер */
+    color: var(--text); /* Цвет */
+} /* Конец описания */
+
+/* ТЕМНЫЙ БЛОК */
+.dark-section { /* Секция */
+    background-color: var(--dark-bg); /* Фон */
+    color: #ffffff; /* Цвет */
+    padding: 100px 0; /* Отступы */
+} /* Конец секции */
+
+.dark-section h2 { /* Заголовок */
+    color: #ffffff; /* Цвет */
+} /* Конец заголовка */
+
+.dark-content { /* Контент */
+    max-width: 1160px; /* Ширина */
+    margin: 0 auto; /* Центрирование */
+    padding: 0 20px; /* Отступы */
+} /* Конец контента */
+
+.grid { /* Сетка */
+    display: grid; /* Грид */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Колонки */
+    gap: 24px; /* Расстояние */
+} /* Конец сетки */
+
+.card-dark { /* Карточка */
+    background: var(--dark-card); /* Фон */
+    padding: 32px; /* Отступы */
+    border-radius: 20px; /* Скругление */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Обводка */
+    transition: border-color 0.3s ease; /* Плавность */
+} /* Конец карточки */
+
+.card-dark:hover { /* Наведение */
+    border-color: rgba(255, 255, 255, 0.2); /* Обводка */
+} /* Конец наведения */
+
+.card-dark h3 { /* Заголовок */
+    font-size: 1.2rem; /* Размер */
+    color: #ffffff; /* Цвет */
+    margin-bottom: 12px; /* Отступ снизу */
+} /* Конец заголовка */
+
+.card-dark p { /* Текст */
+    color: var(--dark-text); /* Цвет */
+    font-size: 0.95rem; /* Размер */
+} /* Конец текста */
+
+.process-num-dark { /* Номер */
+    font-size: 2rem; /* Размер */
+    font-weight: 800; /* Жирный */
+    color: rgba(255, 255, 255, 0.1); /* Прозрачный */
+    margin-bottom: 12px; /* Отступ снизу */
+    line

@@ -239,226 +239,235 @@ h3 { font-size: 20px; }
 .stat span { font-size: 14px; color: var(--muted); }
 
 /* ==========================================================================
-   7. НАПРАВЛЕНИЯ — РАСТЯГИВАЕМ ПО ШИРИНЕ И ВЫРАВНИВАЕМ ПО ВЫСОТЕ
+   7. НАПРАВЛЕНИЯ — ЖЕСТКО РАСТЯГИВАЕМ ПО ШИРИНЕ И ВЫРАВНИВАЕМ ПО ВЫСОТЕ
    ========================================================================== */
 .cards {
-  display: grid;                          /* Включаем Grid */
-  grid-template-columns: repeat(4, 1fr);  /* 4 абсолютно равные колонки */
+  display: grid;                          /* Включаем Grid-сетку */
+  grid-template-columns: repeat(4, 1fr);  /* 4 абсолютно равные колонки на всю ширину */
   gap: 24px;                              /* Расстояние между карточками */
   width: 100%;                            /* Сетка занимает 100% ширины контейнера */
-  align-items: stretch;                   /* Главное: растягиваем ячейки по высоте */
+  align-items: stretch;                   /* ВСЕ карточки в ряду получают одинаковую высоту */
 }
 
 .card {
-  background: var(--white);               /* Белый фон */
-  border-radius: var(--radius);           /* Скругление */
+  background: var(--white);               /* Белый фон карточки */
+  border-radius: var(--radius);           /* Скругление углов */
   padding: 28px;                          /* Внутренние отступы */
   box-shadow: var(--shadow);              /* Тень */
-  transition: transform .2s;              /* Плавный подъем */
-  display: flex;                          /* Флекс для внутренней верстки */
-  flex-direction: column;                 /* Вертикальный контент */
-  height: 100%;                           /* Карточка заполняет всю высоту ячейки */
+  transition: transform .2s;              /* Плавная анимация подъема */
+  display: flex;                          /* Включаем Flexbox внутри карточки */
+  flex-direction: column;                 /* Контент располагается вертикально */
+  height: 100%;                           /* Карточка заполняет всю высоту своей ячейки */
 }
-.card:hover { transform: translateY(-4px); }
-.card h3 { color: var(--navy); margin-bottom: 10px; }
+.card:hover { transform: translateY(-4px); } /* Подъем карточки при наведении */
+.card h3 { color: var(--navy); margin-bottom: 10px; } /* Заголовок карточки */
 
-/* flex-grow: 1 заставляет текст занимать все свободное место, 
+/* flex-grow: 1 заставляет текст занимать всё свободное место, 
    прижимая ссылку "Обсудить" к самому низу карточки */
 .card p { 
-  color: var(--muted); 
-  font-size: 15px; 
-  flex-grow: 1; 
+  color: var(--muted);                    /* Цвет текста */
+  font-size: 15px;                        /* Размер текста */
+  flex-grow: 1;                           /* Текст растягивается, заполняя пустоту */
 }
+
 .card__link {
-  display: inline-block;
-  margin-top: auto;                       /* Прижимает ссылку к низу */
-  padding-top: 16px;
-  color: var(--purple);
-  font-weight: 600;
-  text-decoration: none;
+  display: inline-block;                  /* Строчно-блочный элемент */
+  margin-top: auto;                       /* АВТО-ОТСТУП: прижимает ссылку к нижнему краю */
+  padding-top: 16px;                      /* Отступ сверху для визуального разделения */
+  color: var(--purple);                   /* Фиолетовый цвет */
+  font-weight: 600;                       /* Полужирный */
+  text-decoration: none;                  /* Убираем подчеркивание */
 }
 
 /* ==========================================================================
    8. ФОРМАТЫ / ЦЕНЫ — ВЫРАВНИВАНИЕ ПО ВЫСОТЕ
    ========================================================================== */
 .pricing {
-  display: grid;
+  display: grid;                          /* Grid-сетка */
   grid-template-columns: repeat(3, 1fr);  /* 3 равные колонки */
-  gap: 24px;
-  margin-top: 32px;
-  width: 100%;
-  align-items: stretch;                   /* Ячейки одной высоты */
+  gap: 24px;                              /* Расстояние */
+  margin-top: 32px;                       /* Отступ сверху */
+  width: 100%;                            /* На всю ширину */
+  align-items: stretch;                   /* Карточки одинаковой высоты в ряду */
 }
 
 .price-card {
-  border: 1px solid rgba(124, 58, 237, .18);
-  border-radius: var(--radius);
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  height: 100%;                           /* На всю высоту ячейки */
+  border: 1px solid rgba(124, 58, 237, .18); /* Тонкая фиолетовая рамка */
+  border-radius: var(--radius);              /* Скругление */
+  padding: 30px;                             /* Внутренние отступы */
+  display: flex;                             /* Flexbox */
+  flex-direction: column;                    /* Вертикальное расположение */
+  gap: 12px;                                 /* Расстояние между элементами */
+  height: 100%;                              /* На всю высоту ячейки */
 }
 
+/* Выделенная карточка (без scale, чтобы не ломать высоту ряда) */
 .price-card--featured {
-  background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2));
-  color: var(--white);
-  border: none;
-  box-shadow: 0 16px 40px rgba(109, 40, 217, .35);
+  background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2)); /* Градиент */
+  color: var(--white);                        /* Белый текст */
+  border: none;                               /* Без рамки */
+  box-shadow: 0 16px 40px rgba(109, 40, 217, .35); /* Усиленная тень */
 }
 .price-card--featured .price-card__desc,
-.price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
-.price-card__time { color: var(--muted); font-size: 14px; }
+.price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); } /* Белый полупрозрачный текст */
+.price-card__time { color: var(--muted); font-size: 14px; } /* Время/формат */
 
 /* flex-grow: 1 растягивает описание, прижимая цену и кнопку к низу */
 .price-card__desc { 
   color: var(--muted); 
   font-size: 15px; 
-  flex-grow: 1; 
+  flex-grow: 1;                             /* Растягивает описание */
 }
-.price-card__value { font-size: 30px; font-weight: 800; color: var(--purple); }
-.price-card--featured .price-card__value { color: var(--white); }
-.price-card .btn { margin-top: auto; }    /* Кнопка прижата к низу */
+.price-card__value { font-size: 30px; font-weight: 800; color: var(--purple); } /* Цена */
+.price-card--featured .price-card__value { color: var(--white); } /* Белая цена на градиенте */
+.price-card .btn { margin-top: auto; }      /* Кнопка всегда прижата к низу */
 
 /* ==========================================================================
    9. КЕЙСЫ — ВЫРАВНИВАНИЕ ПО ВЫСОТЕ
    ========================================================================== */
 .cases {
-  display: grid;
+  display: grid;                          /* Grid */
   grid-template-columns: repeat(3, 1fr);  /* 3 равные колонки */
-  gap: 24px;
-  margin-top: 32px;
-  width: 100%;
-  align-items: stretch;
+  gap: 24px;                              /* Расстояние */
+  margin-top: 32px;                       /* Отступ сверху */
+  width: 100%;                            /* На всю ширину */
+  align-items: stretch;                   /* Одинаковая высота */
 }
 
 .case {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 28px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
+  background: var(--white);               /* Белый фон */
+  border-radius: var(--radius);           /* Скругление */
+  padding: 28px;                          /* Отступы */
+  box-shadow: var(--shadow);              /* Тень */
+  display: flex;                          /* Flexbox */
+  flex-direction: column;                 /* Вертикально */
   height: 100%;                           /* На всю высоту ячейки */
 }
-.case__meta { color: var(--purple); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
-.case h3 { color: var(--navy); margin: 8px 0; }
-.case p { color: var(--muted); font-size: 15px; }
-.case__metric { margin-top: auto; padding-top: 16px; } /* Метрика внизу */
-.case__metric b { font-size: 24px; color: var(--purple); }
-.case__metric span { display: block; font-size: 14px; color: var(--muted); }
+.case__meta { color: var(--purple); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; } /* Мета-информация */
+.case h3 { color: var(--navy); margin: 8px 0; } /* Заголовок */
+.case p { color: var(--muted); font-size: 15px; } /* Описание */
+
+/* Метрика прижимается к низу карточки */
+.case__metric { 
+  margin-top: auto;                       /* Авто-отступ прижимает к низу */
+  padding-top: 16px;                      /* Отступ сверху */
+}
+.case__metric b { font-size: 24px; color: var(--purple); } /* Цифра */
+.case__metric span { display: block; font-size: 14px; color: var(--muted); } /* Подпись */
 
 /* ==========================================================================
    10. ОТЗЫВЫ — ВЫРАВНИВАНИЕ ПО ВЫСОТЕ
    ========================================================================== */
 .reviews {
-  display: grid;
+  display: grid;                          /* Grid */
   grid-template-columns: repeat(3, 1fr);  /* 3 равные колонки */
-  gap: 24px;
-  margin-top: 32px;
-  width: 100%;
-  align-items: stretch;
+  gap: 24px;                              /* Расстояние */
+  margin-top: 32px;                       /* Отступ сверху */
+  width: 100%;                            /* На всю ширину */
+  align-items: stretch;                   /* Одинаковая высота */
 }
 
 .review {
-  background: var(--lavender-bg);
-  border-radius: var(--radius);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
+  background: var(--lavender-bg);         /* Лавандовый фон */
+  border-radius: var(--radius);           /* Скругление */
+  padding: 28px;                          /* Отступы */
+  display: flex;                          /* Flexbox */
+  flex-direction: column;                 /* Вертикально */
   height: 100%;                           /* На всю высоту ячейки */
 }
-.review p { color: var(--navy-soft); }
-.review p:first-child { flex-grow: 1; }   /* Текст растягивается */
-.review__author {
-  margin-top: auto;                       /* Автор прижат к низу */
-  padding-top: 14px;
-  font-weight: 600;
-  color: var(--purple);
-  font-size: 14px;
+.review p { color: var(--navy-soft); }    /* Цвет текста */
+
+/* Текст отзыва растягивается, автор прижимается вниз */
+.review p:first-child { flex-grow: 1; }   /* Растягиваем первый параграф */
+.review__author { 
+  margin-top: auto;                       /* Авто-отступ прижимает к низу */
+  padding-top: 14px;                      /* Отступ сверху */
+  font-weight: 600;                       /* Полужирный */
+  color: var(--purple);                   /* Фиолетовый */
+  font-size: 14px;                        /* Размер */
 }
 
 /* =========================================
    11. КОНТАКТЫ + ФОРМА
    ========================================= */
 .contact {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: start;
-  width: 100%;
+  display: grid;                          /* Grid */
+  grid-template-columns: 1fr 1fr;         /* Две равные колонки */
+  gap: 60px;                              /* Расстояние */
+  align-items: start;                     /* Выравнивание по верху */
+  width: 100%;                            /* На всю ширину */
 }
 
-.contact__info p { margin-bottom: 20px; color: rgba(255, 255, 255, .9); }
-.contact__list { list-style: none; }
-.contact__list li { margin-bottom: 10px; }
-.contact__list a { color: var(--white); font-weight: 600; }
+.contact__info p { margin-bottom: 20px; color: rgba(255, 255, 255, .9); } /* Текст на градиенте */
+.contact__list { list-style: none; }      /* Без маркеров */
+.contact__list li { margin-bottom: 10px; } /* Отступы */
+.contact__list a { color: var(--white); font-weight: 600; } /* Белые ссылки */
 
 .form {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
+  background: var(--white);               /* Белый фон */
+  border-radius: var(--radius);           /* Скругление */
+  padding: 32px;                          /* Отступы */
+  display: flex;                          /* Flexbox */
+  flex-direction: column;                 /* Вертикально */
+  gap: 16px;                              /* Расстояние */
+  width: 100%;                            /* На всю ширину */
 }
 .form label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--navy);
+  display: flex;                          /* Flexbox */
+  flex-direction: column;                 /* Вертикально */
+  gap: 6px;                               /* Расстояние */
+  font-size: 14px;                        /* Размер */
+  font-weight: 600;                       /* Полужирный */
+  color: var(--navy);                     /* Тёмно-синий */
 }
 .form input, .form textarea {
-  border: 1px solid rgba(124, 58, 237, .25);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font: inherit;
-  color: var(--text);
-  background: var(--lavender-bg);
-  outline: none;
-  transition: border .2s;
+  border: 1px solid rgba(124, 58, 237, .25); /* Рамка */
+  border-radius: 10px;                       /* Скругление */
+  padding: 12px 14px;                        /* Отступы */
+  font: inherit;                             /* Наследуем шрифт */
+  color: var(--text);                        /* Цвет текста */
+  background: var(--lavender-bg);            /* Лавандовый фон */
+  outline: none;                             /* Убираем обводку */
+  transition: border .2s;                    /* Плавная смена рамки */
 }
-.form input:focus, .form textarea:focus { border-color: var(--purple); }
-.form__check { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; color: var(--muted); }
+.form input:focus, .form textarea:focus { border-color: var(--purple); } /* Фиолетовая рамка при фокусе */
+.form__check { flex-direction: row; align-items: center; gap: 10px; font-weight: 400; color: var(--muted); } /* Чекбокс */
 
 /* =========================================
    12. ПОДВАЛ (FOOTER)
    ========================================= */
 .footer {
-  background: var(--navy);
-  color: rgba(255, 255, 255, .8);
-  padding: 36px 0;
+  background: var(--navy);                /* Тёмно-синий фон */
+  color: rgba(255, 255, 255, .8);         /* Полупрозрачный белый текст */
+  padding: 36px 0;                        /* Отступы */
 }
 .footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+  display: flex;                          /* Flexbox */
+  align-items: center;                    /* Центрирование */
+  justify-content: space-between;         /* Разносим элементы */
+  gap: 20px;                              /* Расстояние */
+  flex-wrap: wrap;                        /* Перенос на мобильных */
 }
-.footer .logo { color: var(--white); }
-.footer__social { display: flex; gap: 20px; }
-.footer__social a { color: rgba(255, 255, 255, .85); text-decoration: none; }
-.footer__social a:hover { color: #C4B5FD; }
-.footer__copy { font-size: 14px; }
+.footer .logo { color: var(--white); }    /* Белый логотип */
+.footer__social { display: flex; gap: 20px; } /* Соцсети в ряд */
+.footer__social a { color: rgba(255, 255, 255, .85); text-decoration: none; } /* Ссылки */
+.footer__social a:hover { color: #C4B5FD; } /* Светло-фиолетовый при наведении */
+.footer__copy { font-size: 14px; }        /* Копирайт */
 
 /* =========================================
    13. АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА)
    ========================================= */
 /* Планшеты: 2 колонки вместо 4 или 3 */
 @media (max-width: 1024px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
-  .pricing, .cases, .reviews { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); } /* Направления: 2 колонки */
+  .pricing, .cases, .reviews { grid-template-columns: repeat(2, 1fr); } /* Остальные: 2 колонки */
 }
 
 /* Смартфоны: 1 колонка */
 @media (max-width: 900px) {
-  .nav { display: none; }
-  .burger { display: block; }
-  .hero__inner, .about, .contact { grid-template-columns: 1fr; }
-  .section { padding: 56px 0; }
-  .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; }
+  .nav { display: none; }                 /* Скрываем десктопное меню */
+  .burger { display: block; }             /* Показываем бургер */
+  .hero__inner, .about, .contact { grid-template-columns: 1fr; } /* Одноколоночная верстка */
+  .section { padding: 56px 0; }           /* Уменьшаем отступы */
+  .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; } /* Все карточки в одну колонку */
 }

@@ -60,7 +60,11 @@
     <div class="container">
       <h2>Обо мне</h2>
       <div class="about">
-        <p class="about__text">Более 5 лет в финансовой аналитике: строю отчётность, автоматизирую процессы и обучаю команды работать с данными. Свободно владею SQL, Excel и инструментами визуализации. Верю, что аналитика — это не про таблицы, а про решения, которые принимают люди.</p>
+        <div class="about__content">
+            <p class="about__text">Более 5 лет в финансовой аналитике: строю отчётность, автоматизирую процессы и обучаю команды работать с данными. Свободно владею SQL, Excel и инструментами визуализации. Верю, что аналитика — это не про таблицы, а про решения, которые принимают люди.</p>
+            <!-- ДОБАВЛЕНА КНОПКА -->
+            <a href="#education" class="btn btn--outline about__btn">Образование и квалификации &darr;</a>
+        </div>
         <div class="stats">
           <div class="stat"><b>5+</b><span>лет в аналитике</span></div>
           <div class="stat"><b>100+</b><span>подготовленных отчётов</span></div>
@@ -139,7 +143,6 @@
       <h2>Кейсы</h2>
       <div class="cases">
         <div class="case">
-          <!-- МЕСТО ДЛЯ ФОТО (добавлено) -->
           <img class="case__img" src="assets/images/case-retail.jpg" alt="Retail кейс">
           <p class="case__meta">Retail · 2024</p>
           <h3>Автоматизация отчётности</h3>
@@ -147,7 +150,6 @@
           <p class="case__metric"><b>10 часов</b><span>экономии в неделю</span></p>
         </div>
         <div class="case">
-          <!-- МЕСТО ДЛЯ ФОТО (добавлено) -->
           <img class="case__img" src="assets/images/case-ecommerce.jpg" alt="E-commerce кейс">
           <p class="case__meta">E-commerce · 2025</p>
           <h3>Юнит-экономика продукта</h3>
@@ -155,7 +157,6 @@
           <p class="case__metric"><b>+25%</b><span>рост маржи за квартал</span></p>
         </div>
         <div class="case">
-          <!-- МЕСТО ДЛЯ ФОТО (добавлено) -->
           <img class="case__img" src="assets/images/case-sql.jpg" alt="SQL кейс">
           <p class="case__meta">Обучение · 2025</p>
           <h3>Курс SQL для финансистов</h3>
@@ -181,6 +182,101 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- ДОБАВЛЕНА СЕКЦИЯ: ОБРАЗОВАНИЕ И КВАЛИФИКАЦИИ -->
+  <section class="section" id="education">
+    <div class="container">
+      <h2>Образование и квалификации</h2>
+      
+      <div class="education-grid">
+        <!-- Высшее образование -->
+        <div class="education-col">
+          <h3>Высшее образование</h3>
+          <div class="timeline">
+            <div class="timeline__item">
+              <div class="timeline__year">2028</div>
+              <div class="timeline__content">
+                <h4>Магистратура - ВШЭ</h4>
+                <p>Искусственный интеллект в маркетинге и управлении продуктом</p>
+              </div>
+            </div>
+            <div class="timeline__item">
+              <div class="timeline__year">2017</div>
+              <div class="timeline__content">
+                <h4>MBA - РАНХиГС</h4>
+                <p>Маркетинг и управление продажами, ИБДА</p>
+              </div>
+            </div>
+            <div class="timeline__item">
+              <div class="timeline__year">2011</div>
+              <div class="timeline__content">
+                <h4>Специалист - МТУСИ</h4>
+                <p>Экономика и управление на предприятии связи</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Курсы и сертификации -->
+        <div class="education-col">
+          <h3>Курсы и сертификации</h3>
+          <div class="timeline">
+            <div class="timeline__item">
+              <div class="timeline__year">2027</div>
+              <div class="timeline__content">
+                <h4>Психологическое консультирование</h4>
+                <p>Московский Институт Психоанализа</p>
+              </div>
+            </div>
+            <div class="timeline__item">
+              <div class="timeline__year">2024</div>
+              <div class="timeline__content">
+                <h4>Chief Product Officer</h4>
+                <p>Управление продуктовой стратегией - СКОЛКОВО</p>
+              </div>
+            </div>
+            <div class="timeline__item">
+              <div class="timeline__year">2023</div>
+              <div class="timeline__content">
+                <h4>Директор по маркетингу</h4>
+                <p>Moscow Business School</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Дипломы -->
+      <h3 class="diplomas-title">Дипломы и сертификаты</h3>
+      <div class="diplomas-grid">
+        <!-- Диплом 1 -->
+        <div class="diploma-card">
+          <img src="assets/images/diploma-york.jpg" alt="York University" class="diploma-card__img">
+          <p class="diploma-card__text">York University · Project Management</p>
+        </div>
+        <!-- Диплом 2 -->
+        <div class="diploma-card">
+          <img src="assets/images/diploma-mbs.jpg" alt="Московская бизнес-школа" class="diploma-card__img">
+          <p class="diploma-card__text">Московская бизнес-школа · Директор по маркетингу</p>
+        </div>
+        <!-- Диплом 3 -->
+        <div class="diploma-card">
+          <img src="assets/images/diploma-ranepa.jpg" alt="РАНХиГС" class="diploma-card__img">
+          <p class="diploma-card__text">РАНХиГС · МВА</p>
+        </div>
+        <!-- Диплом 4 -->
+        <div class="diploma-card">
+          <img src="assets/images/diploma-mtusi-1.jpg" alt="МТУСИ Магистратура" class="diploma-card__img">
+          <p class="diploma-card__text">МТУСИ · Магистратура с отличием</p>
+        </div>
+        <!-- Диплом 5 -->
+        <div class="diploma-card">
+          <img src="assets/images/diploma-mtusi-2.jpg" alt="МТУСИ Диплом" class="diploma-card__img">
+          <p class="diploma-card__text">МТУСИ · Диплом экономиста-менеджера</p>
+        </div>
+      </div>
     </div>
   </section>
 

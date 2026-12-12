@@ -169,25 +169,21 @@ h3 { font-size: 20px; }
 .hero__role { color: var(--purple); font-weight: 500; }
 
 /* =========================================
-   6. ОБО МНЕ (ИСПРАВЛЕНО: РОВНАЯ СЕТКА 2x2)
+   6. ОБО МНЕ (СТАТИСТИКА 2x2)
    ========================================= */
 .about {
   display: grid;
   grid-template-columns: 1.2fr .8fr;
   gap: 48px;
-  align-items: center; /* Центрируем текст и статы по вертикали */
+  align-items: center;
   margin-top: 24px;
 }
-.about__text { 
-  font-size: 17px; 
-  line-height: 1.6;
-}
+.about__text { font-size: 17px; line-height: 1.6; }
 
-/* Сетка статистики */
 .stats {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* Две равные колонки */
-  grid-auto-rows: 1fr;            /* Все ряды строго одинаковой высоты */
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr; /* Все ряды строго одной высоты */
   gap: 16px;
   width: 100%;
 }
@@ -200,20 +196,20 @@ h3 { font-size: 20px; }
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 100%; /* Занимает всю высоту ячейки */
+  height: 100%;
 }
 .stat b { display: block; font-size: 36px; color: var(--purple); line-height: 1.1; margin-bottom: 8px; }
 .stat span { font-size: 15px; color: var(--muted); line-height: 1.3; }
 
 /* =========================================
-   7. НАПРАВЛЕНИЯ (ИСПРАВЛЕНО: ЖЕСТКИЙ НИЗ)
+   7. НАПРАВЛЕНИЯ — ИДЕАЛЬНО РОВНЫЙ НИЗ
    ========================================= */
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* Жестко 4 колонки */
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   width: 100%;
-  align-items: stretch; /* Растягиваем все ячейки по высоте */
+  align-items: stretch; /* ЗАСТАВЛЯЕТ все ячейки в ряду быть одной высоты */
 }
 
 .card {
@@ -223,26 +219,25 @@ h3 { font-size: 20px; }
   box-shadow: var(--shadow);
   transition: transform .2s;
   
-  /* Флекс для управления контентом */
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: flex;          /* Включаем Flexbox для внутреннего выравнивания */
+  flex-direction: column; /* Элементы друг под другом */
+  height: 100%;           /* Карточка занимает 100% высоты ячейки сетки */
 }
 .card:hover { transform: translateY(-4px); }
 .card h3 { color: var(--navy); margin-bottom: 10px; }
 
-/* Текст занимает свободное место */
+/* Текст занимает всё свободное место */
 .card p { 
   color: var(--muted); 
   font-size: 15px; 
-  flex-grow: 1; 
+  flex-grow: 1; /* РАСТЯГИВАЕТ параграф, заполняя пустоту */
   margin-bottom: 0;
 }
 
-/* Ссылка прижата к низу */
+/* Ссылка "Обсудить" */
 .card__link {
   display: inline-block;
-  margin-top: auto; /* Прижимаем к низу */
+  margin-top: auto; /* ПРИЖИМАЕТ ссылку к самому низу карточки */
   padding-top: 24px;
   color: var(--purple);
   font-weight: 600;
@@ -250,7 +245,7 @@ h3 { font-size: 20px; }
 }
 
 /* =========================================
-   8. ФОРМАТЫ (ИСПРАВЛЕНО: ЖЕСТКИЙ НИЗ)
+   8. ФОРМАТЫ — ИДЕАЛЬНО РОВНЫЙ НИЗ
    ========================================= */
 .pricing {
   display: grid;
@@ -283,15 +278,15 @@ h3 { font-size: 20px; }
 .price-card__desc { 
   color: var(--muted); 
   font-size: 15px; 
-  flex-grow: 1; 
+  flex-grow: 1; /* Описание растягивается */
   margin-bottom: 24px;
 }
 .price-card__value { font-size: 32px; font-weight: 800; color: var(--purple); margin-bottom: 16px;}
 .price-card--featured .price-card__value { color: var(--white); }
-.price-card .btn { margin-top: auto; } /* Кнопка внизу */
+.price-card .btn { margin-top: auto; } /* Кнопка прижата к низу */
 
 /* =========================================
-   9. КЕЙСЫ (ИСПРАВЛЕНО: ЖЕСТКИЙ НИЗ)
+   9. КЕЙСЫ — ИДЕАЛЬНО РОВНЫЙ НИЗ
    ========================================= */
 .cases {
   display: grid;
@@ -316,14 +311,14 @@ h3 { font-size: 20px; }
 .case p { color: var(--muted); font-size: 15px; margin-bottom: 24px;}
 
 .case__metric { 
-  margin-top: auto; /* Прижимаем метрику к низу */
+  margin-top: auto; /* Метрика прижата к низу */
   padding-top: 16px; 
 }
 .case__metric b { font-size: 28px; color: var(--purple); display: block; margin-bottom: 4px;}
 .case__metric span { display: block; font-size: 14px; color: var(--muted); }
 
 /* =========================================
-   10. ОТЗЫВЫ (ИСПРАВЛЕНО: ЖЕСТКИЙ НИЗ)
+   10. ОТЗЫВЫ — ИДЕАЛЬНО РОВНЫЙ НИЗ
    ========================================= */
 .reviews {
   display: grid;
@@ -344,9 +339,9 @@ h3 { font-size: 20px; }
 }
 .review p { color: var(--navy-soft); font-size: 16px; }
 
-.review p:first-child { flex-grow: 1; margin-bottom: 24px;}
+.review p:first-child { flex-grow: 1; margin-bottom: 24px;} /* Текст растягивается */
 .review__author { 
-  margin-top: auto; /* Автор внизу */
+  margin-top: auto; /* Автор прижат к низу */
   font-weight: 600; 
   color: var(--purple); 
   font-size: 15px; 
@@ -432,5 +427,5 @@ h3 { font-size: 20px; }
   .hero__inner, .about, .contact { grid-template-columns: 1fr; }
   .section { padding: 56px 0; }
   .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; } /* На мобильных статы остаются 2x2 */
+  .stats { grid-template-columns: 1fr 1fr; }
 }

@@ -197,7 +197,7 @@ h3 { font-size: 20px; }
   justify-content: center;
   align-items: center;
   height: 100%;
-  min-height: 160px; /* Фиксированная высота статов */
+  min-height: 350px; /* Фиксированная высота статов */
 }
 .stat b { display: block; font-size: 36px; color: var(--purple); line-height: 1.1; margin-bottom: 8px; }
 .stat span { font-size: 15px; color: var(--muted); line-height: 1.3; }
@@ -222,7 +222,7 @@ h3 { font-size: 20px; }
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 320px; /* ВЫСОТА ВОЗВРАЩЕНА */
+  min-height: 350px; /* ВЫСОТА ВОЗВРАЩЕНА */
 }
 .card:hover { transform: translateY(-4px); }
 .card h3 { color: var(--navy); margin-bottom: 12px; }
@@ -255,7 +255,7 @@ h3 { font-size: 20px; }
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 320px; /* ВЫСОТА ВОЗВРАЩЕНА */
+  min-height: 350px; /* ВЫСОТА ВОЗВРАЩЕНА */
 }
 .price-card--featured {
   background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2));
@@ -291,7 +291,7 @@ h3 { font-size: 20px; }
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 320px; /* ВЫСОТА ВОЗВРАЩЕНА */
+  min-height: 350px; /* ВЫСОТА ВОЗВРАЩЕНА */
 }
 .case__meta { color: var(--purple); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px;}
 .case h3 { color: var(--navy); margin-bottom: 12px; }
@@ -324,7 +324,7 @@ h3 { font-size: 20px; }
   flex-direction: column;
   height: 100%;
   box-shadow: var(--shadow);
-  min-height: 320px; /* ВЫСОТА ВОЗВРАЩЕНА */
+  min-height: 350px; /* ВЫСОТА ВОЗВРАЩЕНА */
 }
 .review p { color: var(--navy-soft); font-size: 16px; }
 .review p:first-child { flex-grow: 1; margin-bottom: 24px;}

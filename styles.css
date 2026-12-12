@@ -15,9 +15,9 @@
 }
 
 /* ===== 2. Сброс и база ===== */
-* { margin: 0; padding: 0; box-sizing: border-box; } /* универсальный сброс */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; } /* плавная прокрутка для якорей */
+html { scroll-behavior: smooth; }
 
 body {
   font-family: "Inter", "Segoe UI", Arial, sans-serif;
@@ -30,14 +30,14 @@ body {
   max-width: 1140px;
   margin: 0 auto;
   padding: 0 20px;
-} /* центрирование контента с отступами по краям */
+}
 
 h1, h2, h3 { font-weight: 700; line-height: 1.2; }
 h1 { font-size: clamp(32px, 5vw, 52px); }
 h2 { font-size: clamp(26px, 3.5vw, 38px); margin-bottom: 12px; }
 h3 { font-size: 20px; }
 
-.section { padding: 80px 0; } /* вертикальный отступ для секций */
+.section { padding: 80px 0; }
 .section--lavender { background: var(--lavender-bg); }
 .section--gradient {
   background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
@@ -68,10 +68,10 @@ h3 { font-size: 20px; }
   font-weight: 800;
   font-size: 22px;
   letter-spacing: .5px;
-  color: #000000;              /* FIN — чёрный */
+  color: #000000;
   text-decoration: none;
 }
-.logo span { color: var(--purple); }  /* DATA — фиолетовый (из палитры) */
+.logo span { color: var(--purple); }
 
 .nav { display: flex; gap: 26px; }
 .nav a {
@@ -122,7 +122,7 @@ h3 { font-size: 20px; }
   display: grid;
   grid-template-columns: 1.2fr .8fr;
   gap: 60px;
-  align-items: center;
+  align-items: stretch; /* обе колонки растянуты на одну высоту */
 }
 .hero__tag {
   display: inline-block;
@@ -139,42 +139,48 @@ h3 { font-size: 20px; }
   margin-bottom: 20px;
 }
 .hero-subtitle {
-  font-size: clamp(30px, 4.5vw, 36px); /* крупный и адаптивный: от 30px на мобильных до 36px на десктопе */
-  font-weight: 800;                    /* очень жирный шрифт */
-  line-height: 1.15;                   /* компактные межстрочные отступы */
-  margin-bottom: 16px;                 /* отступ до следующего блока */
-  color: var(--navy);                  /* тёмно-синий цвет текста из палитры */
+  font-size: clamp(30px, 4.5vw, 36px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--navy);
 }
 
-.hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
 
 /* ===== Список с галочками ===== */
 .small-list {
-  list-style: none;   /* убираем стандартные маркеры списка */
-  padding: 0;         /* убираем левый отступ */
-  margin-top: 16px;   /* отступ от вводного абзаца */
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
 }
 .small-list li {
-  margin-bottom: 10px;  /* расстояние между пунктами */
-  font-size: 1.1rem;    /* чуть крупнее основного текста */
+  margin-bottom: 10px;
+  font-size: 1.1rem;
 }
 .small-list li::before {
-  content: "✓ ";          /* символ галочки */
-  color: var(--purple);   /* фиолетовый — в тон остальным акцентам */
-  font-weight: 700;       /* жирный, чтобы выделялся */
+  content: "✓ ";
+  color: var(--purple);
+  font-weight: 700;
 }
 
+/* Карточка с фото — той же высоты, что и текстовый блок */
 .hero__card {
   background: var(--white);
   border-radius: var(--radius);
   padding: 24px 16px;
   text-align: center;
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* фото и подпись по центру */
+  height: 100%;
 }
 .hero__card img {
   width: 100%;
-  border-radius: 24px;
+  max-height: 420px;      /* ограничиваем высоту фото */
   object-fit: cover;
+  border-radius: 24px;
   display: block;
   margin-bottom: 18px;
 }
@@ -187,7 +193,7 @@ h3 { font-size: 20px; }
   display: grid;
   grid-template-columns: 1.2fr .8fr;
   gap: 48px;
-  align-items: start;
+  align-items: stretch; /* колонки одной высоты */
   margin-top: 24px;
 }
 .about__text { font-size: 17px; }
@@ -195,12 +201,17 @@ h3 { font-size: 20px; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+  align-items: stretch;
 }
 .stat {
   background: var(--lavender-bg);
   border-radius: var(--radius);
   padding: 22px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
 }
 .stat b { display: block; font-size: 30px; color: var(--purple); }
 .stat span { font-size: 14px; color: var(--muted); }
@@ -211,6 +222,7 @@ h3 { font-size: 20px; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 24px;
+  align-items: stretch; /* все карточки одной высоты */
 }
 .card {
   background: var(--white);
@@ -218,13 +230,17 @@ h3 { font-size: 20px; }
   padding: 28px;
   box-shadow: var(--shadow);
   transition: transform .2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
-.card:hover { transform: translateY(-4px); } /* лёгкий подъём при наведении */
+.card:hover { transform: translateY(-4px); }
 .card h3 { color: var(--navy); margin-bottom: 10px; }
-.card p { color: var(--muted); font-size: 15px; }
+.card p { color: var(--muted); font-size: 15px; flex-grow: 1; }
 .card__link {
   display: inline-block;
-  margin-top: 16px;
+  margin-top: auto; /* ссылка всегда внизу карточки */
+  padding-top: 16px;
   color: var(--purple);
   font-weight: 600;
   text-decoration: none;
@@ -237,6 +253,7 @@ h3 { font-size: 20px; }
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
   margin-top: 32px;
+  align-items: stretch;
 }
 .price-card {
   border: 1px solid rgba(124, 58, 237, .18);
@@ -245,12 +262,13 @@ h3 { font-size: 20px; }
   display: flex;
   flex-direction: column;
   gap: 12px;
+  height: 100%;
 }
 .price-card--featured {
   background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2));
   color: var(--white);
   border: none;
-  transform: scale(1.03); /* выделенная карточка чуть больше */
+  box-shadow: 0 16px 40px rgba(109, 40, 217, .35); /* выделение вместо scale */
 }
 .price-card--featured .price-card__desc,
 .price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
@@ -258,6 +276,7 @@ h3 { font-size: 20px; }
 .price-card__desc { color: var(--muted); font-size: 15px; flex-grow: 1; }
 .price-card__value { font-size: 30px; font-weight: 800; color: var(--purple); }
 .price-card--featured .price-card__value { color: var(--white); }
+.price-card .btn { margin-top: auto; } /* кнопка всегда внизу */
 
 
 /* ===== 9. Кейсы ===== */
@@ -266,17 +285,24 @@ h3 { font-size: 20px; }
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
   margin-top: 32px;
+  align-items: stretch;
 }
 .case {
   background: var(--white);
   border-radius: var(--radius);
   padding: 28px;
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 .case__meta { color: var(--purple); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
 .case h3 { color: var(--navy); margin: 8px 0; }
 .case p { color: var(--muted); font-size: 15px; }
-.case__metric { margin-top: 16px; }
+.case__metric {
+  margin-top: auto;    /* метрика прижата вниз */
+  padding-top: 16px;
+}
 .case__metric b { font-size: 24px; color: var(--purple); }
 .case__metric span { display: block; font-size: 14px; color: var(--muted); }
 
@@ -287,14 +313,25 @@ h3 { font-size: 20px; }
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
   margin-top: 32px;
+  align-items: stretch;
 }
 .review {
   background: var(--lavender-bg);
   border-radius: var(--radius);
   padding: 28px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 .review p { color: var(--navy-soft); }
-.review__author { margin-top: 14px; font-weight: 600; color: var(--purple); font-size: 14px; }
+.review p:first-child { flex-grow: 1; } /* текст тянется */
+.review__author {
+  margin-top: auto;   /* автор прижат вниз */
+  padding-top: 14px;
+  font-weight: 600;
+  color: var(--purple);
+  font-size: 14px;
+}
 
 
 /* ===== 11. Контакты + форма ===== */
@@ -302,7 +339,7 @@ h3 { font-size: 20px; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 60px;
-  align-items: start;
+  align-items: stretch;
 }
 .contact__info p { margin-bottom: 20px; color: rgba(255, 255, 255, .9); }
 .contact__list { list-style: none; }
@@ -316,6 +353,7 @@ h3 { font-size: 20px; }
   display: flex;
   flex-direction: column;
   gap: 16px;
+  height: 100%;
 }
 .form label {
   display: flex;
@@ -363,6 +401,6 @@ h3 { font-size: 20px; }
 @media (max-width: 900px) {
   .nav { display: none; }
   .burger { display: block; }
-  .hero__inner, .about, .contact { grid-template-columns: 1fr; } /* колонки складываются в одну */
+  .hero__inner, .about, .contact { grid-template-columns: 1fr; }
   .section { padding: 56px 0; }
 }

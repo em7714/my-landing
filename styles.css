@@ -199,13 +199,13 @@ h3 { font-size: 20px; }
 .price-card .btn { margin-top: auto; }
 
 /* =========================================
-   9. КЕЙСЫ (ВЫСОКИЕ)
+   9. КЕЙСЫ (КОМПАКТНЫЕ)
    ========================================= */
 .cases { 
   display: grid; 
   grid-template-columns: repeat(3, 1fr); 
   gap: 24px; 
-  margin-top: 32px; 
+  margin-top: 24px; 
   width: 100%; 
   align-items: stretch; 
 }
@@ -213,27 +213,27 @@ h3 { font-size: 20px; }
 .case {
   background: var(--white); 
   border-radius: var(--radius); 
-  padding: 32px;
+  padding: 24px; /* Уменьшили отступы */
   box-shadow: var(--shadow); 
   display: flex; 
   flex-direction: column; 
   height: 100%;
-  min-height: 320px; /* Кейсы высокие */
+  min-height: 220px; /* УМЕНЬШИЛИ ВЫСОТУ КЕЙСОВ (было 320px) */
 }
-.case__meta { color: var(--purple); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px;}
-.case h3 { color: var(--navy); margin-bottom: 12px; }
-.case p { color: var(--muted); font-size: 15px; margin-bottom: 24px;}
-.case__metric { margin-top: auto; padding-top: 16px; }
-.case__metric b { font-size: 28px; color: var(--purple); display: block; margin-bottom: 4px;}
-.case__metric span { display: block; font-size: 14px; color: var(--muted); }
+.case__meta { color: var(--purple); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px;}
+.case h3 { color: var(--navy); margin-bottom: 8px; font-size: 18px; }
+.case p { color: var(--muted); font-size: 14px; margin-bottom: 16px; flex-grow: 1; }
+.case__metric { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.05); }
+.case__metric b { font-size: 24px; color: var(--purple); display: block; margin-bottom: 4px;}
+.case__metric span { display: block; font-size: 13px; color: var(--muted); }
 
 /* =========================================
-   10. ОТЗЫВЫ (КОМПАКТНЫЕ, НО РОВНЫЕ)
+   10. ОТЗЫВЫ (МАЛЕНЬКИЕ И КОМПАКТНЫЕ)
    ========================================= */
-/* Уменьшили отступ, чтобы отзывы были ближе к кейсам (единый блок) */
 .reviews-title { 
-  margin-top: 48px; 
-  margin-bottom: 24px;
+  margin-top: 32px; /* Убрали огромный отступ (было 80px) */
+  margin-bottom: 16px;
+  font-size: 28px; 
 }
 
 .reviews { 
@@ -242,22 +242,21 @@ h3 { font-size: 20px; }
   gap: 24px; 
   margin-top: 0; 
   width: 100%; 
-  align-items: stretch; /* Ровный низ */
+  align-items: stretch; 
 }
 
 .review {
-  background: var(--lavender-bg); /* Поменяли фон на лавандовый, чтобы отличать от кейсов */
+  background: var(--lavender-bg); /* Оставил лавандовый фон, чтобы отличать от кейсов */
   border-radius: var(--radius); 
-  padding: 28px;
+  padding: 20px; /* Уменьшили отступы внутри */
   display: flex; 
   flex-direction: column; 
   height: 100%;
-  min-height: 180px; /* КОМПАКТНАЯ ВЫСОТА (было 320px) */
+  min-height: 140px; /* УМЕНЬШИЛИ ВЫСОТУ ОТЗЫВОВ (было 180-320px) */
 }
-.review p { color: var(--navy-soft); font-size: 15px; line-height: 1.6; }
-.review p:first-child { flex-grow: 1; margin-bottom: 16px;} /* Растягиваем текст */
-.review__author { margin-top: auto; font-weight: 600; color: var(--purple); font-size: 14px; } 
-
+.review p { color: var(--navy-soft); font-size: 14px; line-height: 1.5; }
+.review p:first-child { flex-grow: 1; margin-bottom: 12px;}
+.review__author { margin-top: auto; font-weight: 600; color: var(--purple); font-size: 13px; }
 /* =========================================
    11. КОНТАКТЫ + ФОРМА
    ========================================= */

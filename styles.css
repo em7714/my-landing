@@ -139,11 +139,11 @@ h3 { font-size: 20px; }
   margin-bottom: 20px;
 }
 .hero-subtitle {
-  font-size: clamp(30px, 4.5vw, 36px);
-  font-weight: 800;
-  line-height: 1.15;
-  margin-bottom: 16px;
-  color: var(--navy);
+  font-size: clamp(30px, 4.5vw, 36px); /* крупный и адаптивный: от 30px на мобильных до 36px на десктопе */
+  font-weight: 800;                    /* очень жирный шрифт */
+  line-height: 1.15;                   /* компактные межстрочные отступы */
+  margin-bottom: 16px;                 /* отступ до следующего блока */
+  color: var(--navy);                  /* тёмно-синий цвет текста из палитры */
 }
 
 .hero__buttons { display: flex; gap: 16px; flex-wrap: wrap; }

@@ -4,11 +4,12 @@
 .about__content {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: center; /* Выравниваем контент по центру, как сетку статов */
 }
+
 .about__btn {
   margin-top: 24px;
-  align-self: flex-start;
+  align-self: flex-start; /* Кнопка по размеру текста */
 }
 
 /* =========================================
@@ -43,7 +44,7 @@
   margin-bottom: 0;
 }
 
-/* Точка на линии */
+/* Красная точка на линии (как в примере) */
 .timeline__item::before {
   content: '';
   position: absolute;
@@ -51,7 +52,7 @@
   top: 4px;
   width: 14px;
   height: 14px;
-  background-color: #b91c1c; /* Красный цвет как на скрине */
+  background-color: #b91c1c; /* Красный цвет */
   border-radius: 50%;
   border: 3px solid var(--white);
 }

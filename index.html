@@ -13,6 +13,7 @@
   <header class="header">
     <div class="container header__inner">
       <a href="#home" class="logo">FIN<span>DATA</span></a>
+
       <nav class="nav">
         <a href="#about">Обо мне</a>
         <a href="#services">Направления</a>
@@ -32,17 +33,20 @@
         <p class="hero__tag">Бизнес-аналитик · Аналитик данных · Руководитель проекта</p>
         <h1 class="hero-subtitle">Превращаю данные<br>в управленческие решения</h1>
         <p class="hero__desc">Аналитика и сайты, которые превращают цифры в прибыль:</p>
+        
         <ul class="small-list">
           <li><strong>Прозрачность.</strong> Отчётность и дашборды, которым доверяет бизнес</li>
           <li><strong>Прогноз.</strong> Финансовые модели и сценарии «что, если»</li>
           <li><strong>Разработка.</strong> Сайты и лендинги под задачи бизнеса — от идеи до запуска</li>
           <li><strong>Инструменты.</strong> Pivot · OLAP-кубы · SQL · Power Query · Power BI · Superset</li>
         </ul>
+
         <div class="hero__buttons">
           <a href="#services" class="btn btn--primary">Смотреть услуги</a>
           <a href="#contacts" class="btn btn--outline">Обсудить задачу</a>
         </div>
       </div>
+    
       <div class="hero__card">
         <img src="assets/images/my-photo.webp" alt="Елена Мордвинова">
         <div class="hero__name">Елена Мордвинова</div>
@@ -133,6 +137,7 @@
   <!-- ОБЪЕДИНЕННАЯ СЕКЦИЯ: КЕЙСЫ + ОТЗЫВЫ -->
   <section class="section section--lavender" id="results">
     <div class="container">
+      
       <h2>Кейсы</h2>
       <div class="cases">
         <div class="case">
@@ -173,92 +178,115 @@
           <p class="review__author">Мария, студентка курса</p>
         </div>
       </div>
+
     </div>
   </section>
 
-  <!-- НОВЫЙ БЛОК: ОБРАЗОВАНИЕ И КВАЛИФИКАЦИИ -->
+  <!-- БЛОК: ОБРАЗОВАНИЕ И КВАЛИФИКАЦИИ -->
   <section class="section" id="education">
     <div class="container">
       <h2>Образование и квалификации</h2>
       
-      <div class="education-grid">
-        <div class="education-col">
-          <h3>Высшее образование</h3>
-          <div class="timeline">
-            <div class="timeline__item">
-              <div class="timeline__year">2028</div>
-              <div class="timeline__content">
-                <h4>Магистратура - ВШЭ</h4>
-                <p>Искусственный интеллект в маркетинге и управлении продуктом</p>
+      <div class="education-wrapper">
+        
+        <!-- Левая часть: Высшее образование и Курсы -->
+        <div class="education-left">
+          
+          <div class="education-block">
+            <h3>Высшее образование</h3>
+            <div class="timeline">
+              <div class="timeline__item">
+                <div class="timeline__year">2028</div>
+                <div class="timeline__content">
+                  <h4>Магистратура - ВШЭ</h4>
+                  <p>Искусственный интеллект в маркетинге и управлении продуктом</p>
+                </div>
               </div>
-            </div>
-            <div class="timeline__item">
-              <div class="timeline__year">2017</div>
-              <div class="timeline__content">
-                <h4>MBA - РАНХиГС</h4>
-                <p>Маркетинг и управление продажами, ИБДА</p>
+              <div class="timeline__item">
+                <div class="timeline__year">2017</div>
+                <div class="timeline__content">
+                  <h4>MBA - РАНХиГС</h4>
+                  <p>Маркетинг и управление продажами, ИБДА</p>
+                </div>
               </div>
-            </div>
-            <div class="timeline__item">
-              <div class="timeline__year">2011</div>
-              <div class="timeline__content">
-                <h4>Специалист - МТУСИ</h4>
-                <p>Экономика и управление на предприятии связи</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="education-col">
-          <h3>Курсы и сертификации</h3>
-          <div class="timeline">
-            <div class="timeline__item">
-              <div class="timeline__year">2027</div>
-              <div class="timeline__content">
-                <h4>Психологическое консультирование</h4>
-                <p>Московский Институт Психоанализа</p>
-              </div>
-            </div>
-            <div class="timeline__item">
-              <div class="timeline__year">2024</div>
-              <div class="timeline__content">
-                <h4>Chief Product Officer</h4>
-                <p>Управление продуктовой стратегией - СКОЛКОВО</p>
-              </div>
-            </div>
-            <div class="timeline__item">
-              <div class="timeline__year">2023</div>
-              <div class="timeline__content">
-                <h4>Директор по маркетингу</h4>
-                <p>Moscow Business School</p>
+              <div class="timeline__item">
+                <div class="timeline__year">2011</div>
+                <div class="timeline__content">
+                  <h4>Специалист - МТУСИ</h4>
+                  <p>Экономика и управление на предприятии связи</p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <h3 class="diplomas-title">Дипломы и сертификаты</h3>
-      <div class="diplomas-grid">
-        <div class="diploma-card">
-          <img src="assets/images/diploma-york.jpg" alt="York University" class="diploma-card__img">
-          <p class="diploma-card__text">York University · Project Management</p>
+          <div class="education-block" style="margin-top: 50px;">
+            <h3>Курсы и сертификации</h3>
+            <div class="timeline">
+              <div class="timeline__item">
+                <div class="timeline__year">2027</div>
+                <div class="timeline__content">
+                  <h4>Психологическое консультирование</h4>
+                  <p>Московский Институт Психоанализа</p>
+                </div>
+              </div>
+              <div class="timeline__item">
+                <div class="timeline__year">2024</div>
+                <div class="timeline__content">
+                  <h4>Chief Product Officer</h4>
+                  <p>Управление продуктовой стратегией - СКОЛКОВО</p>
+                </div>
+              </div>
+              <div class="timeline__item">
+                <div class="timeline__year">2023</div>
+                <div class="timeline__content">
+                  <h4>Директор по маркетингу</h4>
+                  <p>Moscow Business School</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
-        <div class="diploma-card">
-          <img src="assets/images/diploma-mbs.jpg" alt="Московская бизнес-школа" class="diploma-card__img">
-          <p class="diploma-card__text">Московская бизнес-школа · Директор по маркетингу</p>
+
+        <!-- Правая часть: Дипломы (6 штук) -->
+        <div class="education-right">
+          <h3 class="diplomas-title">Дипломы и сертификаты</h3>
+          <div class="diplomas-grid">
+            
+            <div class="diploma-card">
+              <img src="assets/images/diploma-york.jpg" alt="York University" class="diploma-card__img">
+              <p class="diploma-card__text">York University · Project Management</p>
+            </div>
+            
+            <div class="diploma-card">
+              <img src="assets/images/diploma-mbs.jpg" alt="Московская бизнес-школа" class="diploma-card__img">
+              <p class="diploma-card__text">Московская бизнес-школа · Директор по маркетингу</p>
+            </div>
+            
+            <div class="diploma-card">
+              <img src="assets/images/diploma-ranepa.jpg" alt="РАНХиГС" class="diploma-card__img">
+              <p class="diploma-card__text">РАНХиГС · МВА</p>
+            </div>
+            
+            <div class="diploma-card">
+              <img src="assets/images/diploma-mtusi-1.jpg" alt="МТУСИ Магистратура" class="diploma-card__img">
+              <p class="diploma-card__text">МТУСИ · Магистратура с отличием</p>
+            </div>
+            
+            <div class="diploma-card">
+              <img src="assets/images/diploma-mtusi-2.jpg" alt="МТУСИ Диплом" class="diploma-card__img">
+              <p class="diploma-card__text">МТУСИ · Диплом экономиста-менеджера</p>
+            </div>
+
+            <!-- 6-Й ДИПЛОМ -->
+            <div class="diploma-card">
+              <img src="assets/images/diploma-6.jpg" alt="Agile сертификация" class="diploma-card__img">
+              <p class="diploma-card__text">AgileIX · Certified LeSS Practitioner</p>
+            </div>
+
+          </div>
         </div>
-        <div class="diploma-card">
-          <img src="assets/images/diploma-ranepa.jpg" alt="РАНХиГС" class="diploma-card__img">
-          <p class="diploma-card__text">РАНХиГС · МВА</p>
-        </div>
-        <div class="diploma-card">
-          <img src="assets/images/diploma-mtusi-1.jpg" alt="МТУСИ Магистратура" class="diploma-card__img">
-          <p class="diploma-card__text">МТУСИ · Магистратура с отличием</p>
-        </div>
-        <div class="diploma-card">
-          <img src="assets/images/diploma-mtusi-2.jpg" alt="МТУСИ Диплом" class="diploma-card__img">
-          <p class="diploma-card__text">МТУСИ · Диплом экономиста-менеджера</p>
-        </div>
+
       </div>
     </div>
   </section>
@@ -289,12 +317,13 @@
   <footer class="footer">
     <div class="container footer__inner">
      <a href="#home" class="logo">FIN<span>DATA</span></a>
-     <div class="footer__social">
-       <a href="#">Telegram</a>
-       <a href="#">VK</a>
-       <a href="#">GitHub</a>
-     </div>
-     <p class="footer__copy">&copy; 2026 Елена Мордвинова</p>
+
+      <div class="footer__social">
+        <a href="#">Telegram</a>
+        <a href="#">VK</a>
+        <a href="#">GitHub</a>
+      </div>
+      <p class="footer__copy">&copy; 2026 Елена Мордвинова</p>
     </div>
   </footer>
 

@@ -117,6 +117,55 @@ h3 { font-size: 20px; }
 .stat span { font-size: 15px; color: var(--muted); line-height: 1.3; }
 
 /* =========================================
+  6.1. ОБО МНЕ: ТЕЗИСНЫЙ СПИСОК
+   ========================================= */
+
+/* Мини-заголовок над списком (ЭКСПЕРТ / НАСТАВНИК):
+   маленький, фиолетовый, в верхнем регистре */
+.about__tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;             /* жирный */
+  color: var(--purple);         /* фирменный фиолетовый */
+  text-transform: uppercase;    /* всегда заглавные буквы */
+  letter-spacing: 0.12em;       /* разрядка между буквами */
+  margin-bottom: 18px;
+}
+
+/* Список достижений: убираем стандартные маркеры браузера */
+.about__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Каждый пункт: отступ слева под свою точку */
+.about__list li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 14px;
+}
+
+/* Фиолетовая точка перед пунктом (вместо маркера) */
+.about__list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 16px;
+  color: var(--purple);
+}
+
+/* Ключевые цифры и фразы внутри пунктов — жирнее и темнее */
+.about__list li strong {
+  font-weight: 800;
+  color: var(--text);
+}
+
+
+/* =========================================
    7. НАПРАВЛЕНИЯ
    ========================================= */
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; width: 100%; align-items: stretch; }
@@ -325,3 +374,6 @@ h3 { font-size: 20px; }
     grid-template-columns: 1fr;
   }
 }
+
+
+

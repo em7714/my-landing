@@ -144,19 +144,20 @@ h3 { font-size: 20px; }
 /* Каждый пункт: отступ слева под свою точку */
 .about__list li {
   position: relative;
-  padding-left: 22px;
+  padding-left: 26px;
   margin-bottom: 14px;
 }
 
 /* Фиолетовая точка перед пунктом (вместо маркера) */
 .about__list li::before {
-  content: "•";
+  content: "✓";
   position: absolute;
   left: 0;
   top: 2px;
-  font-size: 16px;
+  font-size: 18px;
   color: var(--purple);
 }
+
 
 /* Ключевые цифры и фразы внутри пунктов — жирнее и темнее */
 .about__list li strong {

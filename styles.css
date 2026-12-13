@@ -140,22 +140,10 @@ h3 { font-size: 20px; }
   font-size: 15px;
   line-height: 1.65;
 }
-
 /* Каждый пункт: отступ слева под свою точку */
 .about__list li {
-  position: relative;
-  padding-left: 26px;
+  padding-left: 0;
   margin-bottom: 14px;
-}
-
-/* Фиолетовая точка перед пунктом (вместо маркера) */
-.about__list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 2px;
-  font-size: 18px;
-  color: var(--purple);
 }
 
 

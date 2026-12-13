@@ -140,18 +140,29 @@ h3 { font-size: 20px; }
   font-size: 15px;
   line-height: 1.65;
 }
-/* Каждый пункт: отступ слева под свою точку */
+
 .about__list li {
-  padding-left: 0;
+  position: relative;
+  padding-left: 24px;
   margin-bottom: 14px;
 }
 
-
-/* Ключевые цифры и фразы внутри пунктов — жирнее и темнее */
-.about__list li strong {
-  font-weight: 800;
-  color: var(--text);
+/* обычные пункты — точка */
+.about__list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 18px;
+  color: var(--purple);
 }
+
+/* последние два — галочка */
+.about__list li.li-check::before {
+  content: "✓";
+  font-size: 16px;
+}
+
 
 
 /* =========================================

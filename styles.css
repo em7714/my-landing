@@ -1,6 +1,8 @@
 /* =========================================
-   КНОПКА В БЛОКЕ "ОБО МНЕ"
+   ДОПОЛНЕНИЯ (КНОПКА И БЛОК ОБРАЗОВАНИЯ)
    ========================================= */
+
+/* Кнопка в блоке "Обо мне" */
 .about__content {
   display: flex;
   flex-direction: column;
@@ -11,9 +13,7 @@
   align-self: flex-start;
 }
 
-/* =========================================
-   ОБРАЗОВАНИЕ И КВАЛИФИКАЦИИ (НОВЫЙ БЛОК)
-   ========================================= */
+/* Сетка для блока образования */
 .education-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -21,20 +21,18 @@
   margin-top: 40px;
   margin-bottom: 60px;
 }
-
 .education-col h3 {
   font-size: 24px;
   color: var(--navy);
   margin-bottom: 24px;
 }
 
-/* Таймлайн с точками */
+/* Таймлайн с красными точками */
 .timeline {
   position: relative;
   border-left: 2px solid rgba(124, 58, 237, 0.15);
   padding-left: 24px;
 }
-
 .timeline__item {
   position: relative;
   margin-bottom: 32px;
@@ -42,7 +40,6 @@
 .timeline__item:last-child {
   margin-bottom: 0;
 }
-
 .timeline__item::before {
   content: '';
   position: absolute;
@@ -50,42 +47,37 @@
   top: 4px;
   width: 14px;
   height: 14px;
-  background-color: #b91c1c; /* Красная точка */
+  background-color: #b91c1c;
   border-radius: 50%;
   border: 3px solid var(--white);
 }
-
 .timeline__year {
   font-weight: 700;
-  color: #b91c1c; /* Красный год */
+  color: #b91c1c;
   font-size: 16px;
   margin-bottom: 4px;
 }
-
 .timeline__content h4 {
   font-size: 18px;
   color: var(--navy);
   margin-bottom: 4px;
 }
-
 .timeline__content p {
   color: var(--muted);
   font-size: 15px;
 }
 
-/* Блок с дипломами */
+/* Сетка дипломов */
 .diplomas-title {
   font-size: 24px;
   color: var(--navy);
   margin-bottom: 24px;
 }
-
 .diplomas-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 20px;
 }
-
 .diploma-card {
   background: var(--white);
   border: 1px solid rgba(0,0,0,0.08);
@@ -95,7 +87,6 @@
   display: flex;
   flex-direction: column;
 }
-
 .diploma-card__img {
   width: 100%;
   height: 220px;
@@ -104,7 +95,6 @@
   background: #fdfdfd;
   border-bottom: 1px solid rgba(0,0,0,0.05);
 }
-
 .diploma-card__text {
   padding: 16px;
   font-size: 14px;
@@ -114,7 +104,7 @@
   line-height: 1.4;
 }
 
-/* Адаптивность */
+/* Адаптивность новых блоков */
 @media (max-width: 1024px) {
   .diplomas-grid { grid-template-columns: repeat(3, 1fr); }
 }

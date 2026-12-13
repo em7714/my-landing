@@ -204,28 +204,10 @@ h3 { font-size: 20px; }
 .footer__social a:hover { color: #C4B5FD; }
 .footer__copy { font-size: 14px; }
 
-/* =========================================
-   13. АДАПТИВНОСТЬ
-   ========================================= */
-@media (max-width: 1024px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
-  .pricing, .cases, .reviews { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 900px) {
-  .nav { display: none; }
-  .burger { display: block; }
-  .hero__inner, .about, .contact { grid-template-columns: 1fr; }
-  .section { padding: 60px 0; }
-  .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
-  .card, .price-card, .case, .review { min-height: auto; }
-}
-
 /* ==========================================================================
-   НОВЫЕ СТИЛИ ДЛЯ БЛОКА ОБРАЗОВАНИЯ
+   БЛОК ОБРАЗОВАНИЯ (В 3 КОЛОНКИ, КАК В ПРИМЕРЕ)
    ========================================================================== */
 
-/* Кнопка в блоке "Обо мне" */
 .about__content {
   display: flex !important;
   flex-direction: column !important;
@@ -237,27 +219,56 @@ h3 { font-size: 20px; }
   width: max-content !important;
 }
 
-/* Общая сетка: слева образование и курсы, справа дипломы */
+/* 3 колонки: Высшее, Курсы, Дипломы */
 .education-wrapper {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  grid-template-columns: 1fr 1fr 1.2fr; /* Дипломам чуть больше места */
+  gap: 40px;
   margin-top: 40px;
 }
 
-/* Левая часть (Таймлайн) */
+.education-col h3 {
+  font-size: 20px;
+  color: var(--navy);
+  margin-bottom: 24px;
+}
+
+/* --- Таймлайн (линия и точки) --- */
 .timeline {
   position: relative;
-  border-left: 2px solid rgba(124, 58, 237, 0.15);
-  padding-left: 0;
+  border-left: 1px solid rgba(124, 58, 237, 0.3); /* Тонкая линия */
+  padding-left: 24px;
   margin-left: 8px;
 }
 .timeline__item {
   position: relative;
-  padding-left: 24px;
   margin-bottom: 32px;
 }
-.timeline__item:last-child { margin-bottom: 0; }
+.timeline__item:last-child {
+  margin-bottom: 0;
+}
 
-/* Точка ровно на линии */
-.t
+/* ЖИРНАЯ ТОЧКА НА ЛИНИИ */
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: -7px; /* Центрируем на линии */
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  background-color: #b91c1c; /* Темно-красный */
+  border-radius: 50%;
+}
+
+.timeline__year {
+  font-weight: 700;
+  color: #b91c1c;
+  font-size: 14px;
+  margin-bottom: 4px;
+  margin-left: 4px;
+}
+.timeline__content h4 {
+  font-size: 16px;
+  color: var(--navy);
+  margin-bottom: 4px;
+  margin-left: 4

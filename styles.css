@@ -4,16 +4,17 @@
 
 /* Кнопка в блоке "Обо мне" */
 .about__content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
 }
 .about__btn {
-  margin-top: 24px;
-  align-self: flex-start;
+  margin-top: 24px !important;
+  display: inline-block !important;
+  width: max-content !important;
 }
 
-/* Сетка для блока образования */
+/* Сетка для блока образования (2 колонки) */
 .education-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -27,7 +28,7 @@
   margin-bottom: 24px;
 }
 
-/* Таймлайн с красными точками */
+/* Таймлайн (красные точки) */
 .timeline {
   position: relative;
   border-left: 2px solid rgba(124, 58, 237, 0.15);

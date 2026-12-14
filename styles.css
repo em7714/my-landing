@@ -186,16 +186,21 @@ h3 { font-size: 20px; }       /* Размер H3 */
    ========================================= */
 .about { 
   display: grid; 
-  grid-template-columns: 1.2fr .8fr; /* Две колонки: текст и статистика */
+  grid-template-columns: 1.2fr .8fr; 
   gap: 48px; 
-  align-items: start; /* Выравнивание по верхнему краю */
+  align-items: start; 
   margin-top: 24px; 
 }
+
 .about__content { 
   display: flex; 
   flex-direction: column; 
 }
-.about__text { font-size: 16px; line-height: 1.6; }
+
+.about__text { 
+  font-size: 16px; 
+  line-height: 1.6; 
+}
 
 .about__tag { 
   display: inline-block; 
@@ -206,6 +211,7 @@ h3 { font-size: 20px; }       /* Размер H3 */
   letter-spacing: 0.12em; 
   margin-bottom: 18px; 
 }
+
 .about__list { 
   list-style: none; 
   padding: 0; 
@@ -232,9 +238,43 @@ h3 { font-size: 20px; }       /* Размер H3 */
 }
 
 .about__btn { 
-  align-self: flex-start; /* Прижимает кнопку к левому краю */
+  align-self: flex-start; 
   margin-top: 32px; 
   display: inline-block; 
+}
+
+/* --- ГЛАВНЫЙ ФИКС СЕТКИ СТАТИСТИКИ --- */
+.stats { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; /* Строго 2 колонки */
+  gap: 16px; 
+  align-content: start; /* Прижимаем к верху */
+}
+
+.stat {
+  background: var(--lavender-bg); 
+  border-radius: var(--radius); 
+  padding: 24px 16px;
+  text-align: center; 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center;
+  height: 180px; /* ЖЕСТКАЯ ВЫСОТА ДЛЯ ВСЕХ КАРТОЧЕК */
+}
+
+.stat b { 
+  display: block; 
+  font-size: 36px; 
+  color: var(--purple); 
+  line-height: 1.1; 
+  margin-bottom: 8px; 
+}
+
+.stat span { 
+  font-size: 14px; 
+  color: var(--muted); 
+  line-height: 1.4; 
 }
 
 /* --- СЕТКА СТАТИСТИКИ (ГЛАВНЫЙ ФИКС) --- */

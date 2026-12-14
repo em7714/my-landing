@@ -200,7 +200,7 @@ h3 { font-size: 20px; }
 /* =========================================
    АРХИТЕКТУРА
    ========================================= */
-#pricing.section { padding: 150px 0; }
+#pricing.section { padding: 120px 0; }
 
 .steps {
   display: grid;
@@ -212,8 +212,8 @@ h3 { font-size: 20px; }
 
 .step-card {
   border-top: 1px solid var(--navy);
-  padding-top: 30px;
-  padding-bottom: 25px;
+  padding-top: 50px;
+  padding-bottom: 60px;
 }
 
 .step-card__num {

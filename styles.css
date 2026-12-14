@@ -198,20 +198,52 @@ h3 { font-size: 20px; }
 .card__link { display: inline-block; margin-top: auto; padding-top: 24px; color: var(--purple); font-weight: 600; text-decoration: none; }
 
 /* =========================================
-   8. ФОРМАТЫ
+   8. АРХИТЕКТУРА (ШАГИ РАБОТЫ)
    ========================================= */
-.pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; width: 100%; align-items: stretch; }
-.price-card {
-  border: 1px solid rgba(124, 58, 237, .18); border-radius: var(--radius); padding: 36px 28px;
-  display: flex; flex-direction: column; height: 100%; min-height: 420px;
+.arch-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+  width: 100%;
+  align-items: stretch;
 }
-.price-card--featured { background: linear-gradient(160deg, var(--violet-grad-1), var(--violet-grad-2)); color: var(--white); border: none; box-shadow: 0 16px 40px rgba(109, 40, 217, .35); }
-.price-card--featured .price-card__desc, .price-card--featured .price-card__time { color: rgba(255, 255, 255, .85); }
-.price-card__time { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
-.price-card__desc { color: var(--muted); font-size: 15px; flex-grow: 1; margin-bottom: 24px; }
-.price-card__value { font-size: 32px; font-weight: 800; color: var(--purple); margin-bottom: 16px; }
-.price-card--featured .price-card__value { color: var(--white); }
-.price-card .btn { margin-top: auto; }
+
+.arch-step {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .2s;
+}
+
+.arch-step:hover { transform: translateY(-4px); }
+
+.arch-step__num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--purple);
+  letter-spacing: .1em;
+}
+
+.arch-step h3 {
+  font-size: 18px;
+  color: var(--navy);
+}
+
+.arch-step p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .arch-steps { grid-template-columns: 1fr; gap: 16px; }
+}
+
 
 /* =========================================
    9. КЕЙСЫ

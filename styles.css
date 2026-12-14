@@ -19,7 +19,7 @@
 /* =========================================
    2. СБРОС И БАЗА
    ========================================= */
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin: 0; : 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -200,7 +200,7 @@ h3 { font-size: 20px; }
 /* =========================================
    АРХИТЕКТУРА
    ========================================= */
-#pricing.section { padding: 120px 0; }
+#pricing.section { padding: 150px 0; }
 
 .steps {
   display: grid;
@@ -213,7 +213,7 @@ h3 { font-size: 20px; }
 .step-card {
   border-top: 1px solid var(--navy);
   padding-top: 30px;
-  padding-bottom: 20px;
+  padding-bottom: 25px;
 }
 
 .step-card__num {

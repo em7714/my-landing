@@ -20,93 +20,93 @@
    2. СБРОС И БАЗА
    ========================================= */
 * { 
-  margin: 0; 
-  padding: 0; 
-  box-sizing: border-box; /* Отступы не увеличивают ширину элементов */
+  margin: 0;                   /* Убираем отступы по умолчанию */
+  padding: 0;                  /* Убираем внутренние отступы */
+  box-sizing: border-box;      /* Отступы и границы не увеличивают ширину */
 }
 
 html { 
-  scroll-behavior: smooth; /* Плавная прокрутка при клике на ссылки-якоря */
+  scroll-behavior: smooth;     /* Плавная прокрутка при клике на ссылки-якоря */
 }
 
 body {
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
-  color: var(--text);
-  background: var(--white);
-  line-height: 1.6; /* Комфортный межстрочный интервал */
+  font-family: "Inter", "Segoe UI", Arial, sans-serif; /* Шрифт */
+  color: var(--text);          /* Цвет текста по умолчанию */
+  background: var(--white);    /* Белый фон страницы */
+  line-height: 1.6;            /* Комфортный межстрочный интервал */
 }
 
 .container {
-  max-width: 1140px; /* Максимальная ширина контента */
-  margin: 0 auto;    /* Центрирование контента по горизонтали */
-  padding: 0 20px;   /* Отступы по краям на мобильных */
-  width: 100%;
+  max-width: 1140px;           /* Максимальная ширина контента */
+  margin: 0 auto;              /* Центрирование контента по горизонтали */
+  padding: 0 20px;             /* Отступы по краям */
+  width: 100%;                 /* На всю доступную ширину */
 }
 
 h1, h2, h3 { 
-  font-weight: 700; 
-  line-height: 1.2; 
+  font-weight: 700;            /* Жирное начертание для заголовков */
+  line-height: 1.2;            /* Плотный интерлиньяж */
 }
 h1 { font-size: clamp(32px, 5vw, 52px); } /* Адаптивный размер H1 */
 h2 { font-size: clamp(26px, 3.5vw, 38px); margin-bottom: 12px; } /* Адаптивный H2 */
-h3 { font-size: 20px; }
+h3 { font-size: 20px; }       /* Размер H3 */
 
 .section { padding: 100px 0; } /* Вертикальные отступы для всех секций */
-.section--lavender { background: var(--lavender-bg); } /* Чередование фона */
+.section--lavender { background: var(--lavender-bg); } /* Чередование фона секций */
 .section--gradient {
-  background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2));
+  background: linear-gradient(135deg, var(--violet-grad-1), var(--violet-grad-2)); /* Градиентный фон */
   color: var(--white);
 }
-.section--gradient h2 { color: var(--white); }
-.section__subtitle { color: var(--muted); margin-bottom: 40px; }
+.section--gradient h2 { color: var(--white); } /* Белый цвет заголовков на градиенте */
+.section__subtitle { color: var(--muted); margin-bottom: 40px; } /* Подзаголовок */
 
 /* =========================================
    3. ШАПКА (HEADER)
    ========================================= */
 .header {
-  position: sticky; /* Прилипает к верху при скролле */
-  top: 0; 
-  z-index: 10;      /* Поверх остального контента */
-  background: rgba(255, 255, 255, .92);
-  backdrop-filter: blur(8px); /* Размытие фона под шапкой */
-  border-bottom: 1px solid rgba(124, 58, 237, .12);
+  position: sticky;            /* Прилипает к верху при скролле */
+  top: 0;                      /* Позиция прилипания */
+  z-index: 10;                 /* Поверх остального контента */
+  background: rgba(255, 255, 255, .92); /* Полупрозрачный белый фон */
+  backdrop-filter: blur(8px);  /* Размытие фона под шапкой */
+  border-bottom: 1px solid rgba(124, 58, 237, .12); /* Тонкая линия снизу */
 }
 .header__inner { 
-  display: flex; 
-  align-items: center; 
-  justify-content: space-between; 
-  gap: 24px; 
-  height: 72px; 
+  display: flex;               /* Выстраиваем в строку */
+  align-items: center;         /* Центрирование по вертикали */
+  justify-content: space-between; /* Распределение по краям */
+  gap: 24px;                   /* Расстояние между блоками */
+  height: 72px;                /* Фиксированная высота */
 }
 .logo { 
-  font-weight: 800; 
+  font-weight: 800;            /* Максимально жирный логотип */
   font-size: 22px; 
   letter-spacing: .5px; 
   color: #000; 
   text-decoration: none; 
 }
 .logo span { color: var(--purple); } /* Фиолетовая часть логотипа */
-.nav { display: flex; gap: 26px; }
+.nav { display: flex; gap: 26px; }   /* Горизонтальное меню */
 .nav a { 
   color: var(--navy-soft); 
   text-decoration: none; 
   font-weight: 500; 
   transition: color .2s; 
 }
-.nav a:hover { color: var(--purple); }
-.burger { display: none; background: none; border: none; font-size: 26px; color: var(--navy); cursor: pointer; }
+.nav a:hover { color: var(--purple); } /* Фиолетовый при наведении */
+.burger { display: none; background: none; border: none; font-size: 26px; color: var(--navy); cursor: pointer; } /* Скрыт на десктопе */
 
 /* =========================================
    4. КНОПКИ
    ========================================= */
 .btn {
-  display: inline-block; 
-  padding: 14px 30px; 
-  border-radius: 999px; /* Овальная форма кнопки */
-  font-weight: 600; 
-  text-decoration: none; 
+  display: inline-block;       /* Строчно-блочный элемент */
+  padding: 14px 30px;          /* Внутренние отступы */
+  border-radius: 999px;        /* Овальная форма */
+  font-weight: 600;            /* Полужирный текст */
+  text-decoration: none;       /* Без подчеркивания */
   border: 2px solid transparent;
-  transition: all .2s; 
+  transition: all .2s;         /* Плавные эффекты */
   cursor: pointer; 
   font-size: 16px;
 }
@@ -116,7 +116,7 @@ h3 { font-size: 20px; }
   box-shadow: var(--shadow); 
 }
 .btn--primary:hover { 
-  transform: translateY(-2px); /* Кнопка приподнимается при наведении */
+  transform: translateY(-2px); /* Легкий подъем при наведении */
   box-shadow: 0 14px 34px rgba(109, 40, 217, .25); 
 }
 .btn--outline { 
@@ -124,14 +124,14 @@ h3 { font-size: 20px; }
   color: var(--purple); 
   background: transparent; 
 }
-.btn--outline:hover { background: var(--purple); color: var(--white); }
-.btn--full { width: 100%; text-align: center; }
+.btn--outline:hover { background: var(--purple); color: var(--white); } /* Заливка при наведении */
+.btn--full { width: 100%; text-align: center; } /* Кнопка на всю ширину */
 
 /* =========================================
    5. ПЕРВЫЙ ЭКРАН (HERO)
    ========================================= */
 .hero {
-  background: radial-gradient(600px 300px at 85% 15%, rgba(139, 92, 246, .18), transparent), var(--lavender-bg);
+  background: radial-gradient(600px 300px at 85% 15%, rgba(139, 92, 246, .18), transparent), var(--lavender-bg); /* Свечение и фон */
   padding: 90px 0;
 }
 .hero__inner { 
@@ -197,7 +197,6 @@ h3 { font-size: 20px; }
 }
 .about__text { font-size: 16px; line-height: 1.6; }
 
-/* Список достижений */
 .about__tag { 
   display: inline-block; 
   font-size: 12px; 
@@ -228,23 +227,23 @@ h3 { font-size: 20px; }
   color: var(--purple); 
 }
 .about__list li.li-check::before { 
-  content: "✓"; /* Галочка для выделенных пунктов */
+  content: "✓"; 
   font-size: 16px; 
 }
 
-/* Кнопка в блоке "Обо мне" */
 .about__btn { 
   align-self: flex-start; /* Прижимает кнопку к левому краю */
   margin-top: 32px; 
   display: inline-block; 
 }
 
-/* Сетка статистики (ПРАВИЛЬНАЯ 2x2) */
+/* --- СЕТКА СТАТИСТИКИ (ГЛАВНЫЙ ФИКС) --- */
 .stats { 
   display: grid; 
   grid-template-columns: 1fr 1fr; /* Две равные колонки */
+  grid-auto-rows: 1fr; /* ВСЕ РЯДЫ СТРОГО ОДИНАКОВОЙ ВЫСОТЫ */
   gap: 16px; 
-  align-content: start; /* Карточки прижимаются к верху */
+  align-content: start; /* Прижимает карточки к верху, чтобы не было пустоты */
 }
 .stat {
   background: var(--lavender-bg); 
@@ -253,13 +252,14 @@ h3 { font-size: 20px; }
   text-align: center; 
   display: flex; 
   flex-direction: column; 
-  justify-content: center; 
-  align-items: center;
-  min-height: 150px; /* Карточки не сжимаются меньше 150px */
+  justify-content: center; /* Центрирование контента по вертикали */
+  align-items: center;     /* Центрирование по горизонтали */
+  min-height: 150px;       /* Минимальная высота карточки */
+  height: 100%;            /* Карточка заполняет всю высоту ячейки */
 }
 .stat b { 
   display: block; 
-  font-size: 34px; 
+  font-size: 36px; 
   color: var(--purple); 
   line-height: 1.1; 
   margin-bottom: 8px; 
@@ -267,7 +267,7 @@ h3 { font-size: 20px; }
 .stat span { 
   font-size: 14px; 
   color: var(--muted); 
-  line-height: 1.3; 
+  line-height: 1.4; 
 }
 
 /* =========================================

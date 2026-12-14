@@ -374,6 +374,138 @@ h3 { font-size: 20px; }
     grid-template-columns: 1fr;
   }
 }
+/* =========================================
+   14. МОБИЛЬНАЯ ВЕРСИЯ (АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ)
+   ========================================= */
+@media (max-width: 900px) {
+  /* --- Общие настройки --- */
+  .container {
+    padding: 0 16px;
+  }
 
+  .section {
+    padding: 50px 0; /* Уменьшаем отступы секций */
+  }
+
+  /* --- Первый экран (Hero) --- */
+  .hero__inner {
+    grid-template-columns: 1fr; /* Одна колонка */
+    gap: 30px;
+    text-align: center; /* Текст по центру */
+  }
+  
+  .hero__buttons {
+    justify-content: center; /* Кнопки по центру */
+  }
+  
+  .hero__tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    margin: 0 auto 16px; /* Центрируем тег */
+    display: inline-block;
+  }
+
+  .hero__card {
+    max-width: 320px; /* Ограничиваем размер фото */
+    margin: 0 auto;   /* Центрируем карточку */
+  }
+
+  /* --- Обо мне --- */
+  .about {
+    grid-template-columns: 1fr; /* Одна колонка */
+    gap: 30px;
+  }
+
+  .about__content {
+    text-align: left; /* Текст слева, так читать удобнее */
+  }
+
+  .about__btn {
+    width: 100%; /* Кнопка на всю ширину */
+    text-align: center;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr; /* 2 колонки для цифр */
+    gap: 12px;
+  }
+
+  .stat {
+    min-height: 120px; /* Уменьшаем высоту карточек */
+    padding: 16px;
+  }
+
+  .stat b {
+    font-size: 28px; /* Уменьшаем шрифт цифр */
+  }
+
+  /* --- Направления, Форматы, Кейсы, Отзывы --- */
+  .cards, .pricing, .cases, .reviews {
+    grid-template-columns: 1fr; /* Все карточки в одну колонку */
+    gap: 16px;
+  }
+
+  .card, .price-card, .case, .review {
+    min-height: auto; /* Убираем фиксированную высоту */
+    padding: 24px;    /* Уменьшаем отступы внутри */
+  }
+
+  .case {
+    padding: 0 0 24px 0; /* У кейсов сохраняем фото в край */
+  }
+
+  .case__img {
+    height: 200px; /* Фото в кейсах на мобильном */
+  }
+
+  /* --- Контакты и форма --- */
+  .contact {
+    grid-template-columns: 1fr; /* Одна колонка */
+    gap: 30px;
+  }
+
+  .form {
+    padding: 24px; /* Уменьшаем отступы формы */
+  }
+
+  /* --- Новый блок: Образование и квалификации --- */
+  .education-wrapper {
+    grid-template-columns: 1fr; /* Одна колонка */
+    gap: 40px;
+  }
+
+  .timeline {
+    padding-left: 20px; /* Уменьшаем отступ линии */
+    margin-left: 4px;
+  }
+
+  .timeline__item {
+    padding-left: 16px;
+    margin-bottom: 24px;
+  }
+
+  /* Точка на линии */
+  .timeline__item::before {
+    left: -6px; 
+    width: 10px;
+    height: 10px;
+    top: 6px;
+  }
+
+  .diplomas-grid {
+    grid-template-columns: 1fr 1fr; /* Дипломы по 2 в ряд */
+    gap: 12px;
+  }
+
+  .diploma-card__img {
+    height: 140px; /* Уменьшаем высоту картинок дипломов */
+    padding: 8px;
+  }
+
+  .diploma-card__text {
+    padding: 8px;
+    font-size: 12px;
+  }
+}
 
 

@@ -163,7 +163,55 @@ h3 { font-size: 20px; }
   font-size: 16px;
 }
 
+/* =========================================
+   6.2. ФИКС ДЛЯ БЛОКА "ОБО МНЕ" (Статистика и кнопка)
+   ========================================= */
 
+/* Делаем так, чтобы кнопка не растягивалась на всю ширину и стояла ровно */
+.about__btn {
+  align-self: flex-start; /* Прижимаем кнопку к левому краю */
+  display: inline-block;
+  width: auto;            /* Убираем растягивание */
+  margin-top: 32px;       /* Отступ от текста */
+}
+
+/* Выравниваем сетку статистики, чтобы она была ровной 2x2 */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Две равные колонки */
+  gap: 16px;
+  align-content: start;           /* Прижимаем карточки к верху */
+  height: auto;                   /* Убираем растягивание по высоте */
+}
+
+/* Делаем карточки одинаковыми и аккуратными */
+.stat {
+  background: var(--lavender-bg);
+  border-radius: var(--radius);
+  padding: 24px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 140px; /* Компактная высота */
+  height: auto;      /* Отменяем растягивание на 100% */
+}
+
+/* Настраиваем шрифт внутри карточек, чтобы текст не ломал сетку */
+.stat b {
+  display: block;
+  font-size: 32px;
+  color: var(--purple);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.stat span {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.3;
+}
 
 /* =========================================
    7. НАПРАВЛЕНИЯ

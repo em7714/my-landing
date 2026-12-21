@@ -105,81 +105,81 @@ h3 { font-size: 20px; }
 /* =========================================
    6. ОБО МНЕ
    ========================================= */
-.about { 
-  display: grid; 
-  grid-template-columns: 1.2fr .8fr; 
-  gap: 48px; 
-  align-items: start; 
-  margin-top: 24px; 
+.about {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 48px;
+  align-items: start;
+  margin-top: 24px;
 }
 
 .about__content { display: flex; flex-direction: column; }
 .about__text { font-size: 16px; line-height: 1.6; }
 
-.about__tag { 
-  display: inline-block; 
-  font-size: 12px; 
-  font-weight: 700; 
-  color: var(--purple); 
-  text-transform: uppercase; 
-  letter-spacing: 0.12em; 
-  margin-bottom: 18px; 
+.about__tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--purple);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
 }
 
-.about__list { 
-  list-style: none; 
-  padding: 0; 
-  margin: 0; 
-  font-size: 15px; 
-  line-height: 1.65; 
+.about__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
 }
 .about__list li { position: relative; padding-left: 24px; margin-bottom: 14px; }
 .about__list li::before { content: "•"; position: absolute; left: 0; top: 0; font-size: 18px; color: var(--purple); }
 .about__list li.li-check::before { content: "✓"; font-size: 16px; }
 
-.about__btn { 
-  align-self: flex-start; 
-  margin-top: 32px; 
-  display: inline-block; 
+.about__btn {
+  align-self: flex-start;
+  margin-top: 32px;
+  display: inline-block;
 }
 
 /* =========================================
    СЕТКА СТАТИСТИКИ (ГЛАВНЫЙ ФИКС)
    ========================================= */
-.stats { 
-  display: grid; 
+.stats {
+  display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-auto-rows: 1fr;
-  gap: 16px; 
+  gap: 16px;
   align-content: start;
 }
 
 .stat {
-  background: var(--lavender-bg); 
-  border-radius: var(--radius); 
+  background: var(--lavender-bg);
+  border-radius: var(--radius);
   padding: 24px 16px;
-  text-align: center; 
-  display: flex; 
-  flex-direction: column; 
-  justify-content: center; 
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  width: 100%; 
-  height: 100%; 
-  min-height: 160px; 
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
 }
 
-.stat b { 
-  display: block; 
-  font-size: 36px; 
-  color: var(--purple); 
-  line-height: 1.1; 
-  margin-bottom: 8px; 
+.stat b {
+  display: block;
+  font-size: 36px;
+  color: var(--purple);
+  line-height: 1.1;
+  margin-bottom: 8px;
 }
 
-.stat span { 
-  font-size: 14px; 
-  color: var(--muted); 
-  line-height: 1.4; 
+.stat span {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.4;
 }
 
 /* =========================================
@@ -439,9 +439,8 @@ h3 { font-size: 20px; }
   .stat b { font-size: 28px; }
 
   .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; gap: 16px; }
-  .card, .price-card, .case, .review { min-height: auto; padding: 24px; }
-  .case { padding: 0 0 24px 0; }
-  .case__img { height: 200px; }
+  .card, .price-card, .review { min-height: auto; padding: 24px; }
+  /* .case и .case__img убраны отсюда, чтобы не перебивать мобильную галерею */
 
   .contact { grid-template-columns: 1fr; gap: 30px; }
   .form { padding: 24px; }
@@ -460,9 +459,7 @@ h3 { font-size: 20px; }
 }
 
 /* =========================================
-   15. ТОЧЕЧНАЯ ПРАВКА: ГАЛЕРЕЯ НА ТЕЛЕФОНЕ
-   (чтобы первая карточка была видна целиком,
-    без обрезки и без белой рамки)
+   15. МОБИЛЬНАЯ ГАЛЕРЕЯ: картинка на всю ширину, без обрезки
    ========================================= */
 @media (max-width: 600px) {
   .cases-carousel {
@@ -483,7 +480,7 @@ h3 { font-size: 20px; }
   }
 
   .case {
-    flex-basis: 100%;
+    flex: 0 0 100%;
     max-width: 100%;
     height: auto;
     min-height: 0;
@@ -493,10 +490,11 @@ h3 { font-size: 20px; }
   .case__img {
     width: 100%;
     height: auto;
+    max-height: none;
     aspect-ratio: auto;
     object-fit: contain;
-    padding: 6px;
-    background: transparent;
+    padding: 0;               /* убрали белые поля */
+    background: #ffffff;
   }
 
   .case__caption {

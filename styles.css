@@ -505,6 +505,14 @@ h3 { font-size: 20px; }
   }
 
   .nav--open a:last-child {
+     .nav--open a:last-child {
     border-bottom: none;                       /* у последнего пункта линии нет */
   }
+}
+
+/* Первая картинка галереи заполняет рамку целиком, как было */
+.case:first-child .case__img {
+  object-fit: cover;       /* заполняет всю область карточки без белых полей */
+  object-position: center; /* центрирование изображения */
+  padding: 0;              /* без внутренних отступов */
 }

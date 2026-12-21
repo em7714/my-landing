@@ -342,40 +342,44 @@ h3 { font-size: 20px; }
   }
 }
 
-/* Телефон: 1 карточка на всю ширину, стрелки снизу */
 @media (max-width: 600px) {
   .cases-carousel {
-    flex-wrap: wrap;                          /* разрешаем перенос стрелок на новую строку */
-    justify-content: center;                  /* выравниваем стрелки по центру под карточкой */
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .cases-carousel__viewport {
-    order: 1;                                 /* ставим карточку первой (сверху) */
-    flex: 0 0 100%;                           /* вьюпорт занимает всю ширину экрана */
-    width: 100%;                              /* страховка по ширине */
+    order: 1;
+    flex: 0 0 100%;
+    width: 100%;
   }
 
   .cases-carousel__btn {
-    order: 2;                                 /* переносим стрелки вниз под карточку */
-    width: 40px;                              /* чуть уменьшаем ширину кнопки на телефоне */
-    height: 40px;                             /* чуть уменьшаем высоту кнопки на телефоне */
+    order: 2;
+    width: 40px;
+    height: 40px;
   }
 
   .case {
-    flex-basis: 100%;                         /* одна карточка занимает всю ширину ряда */
-    max-width: 100%;                          /* страховка от ограничения ширины */
+    flex-basis: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;             /* важно: убрать нижний отступ 24px */
   }
 
   .case__img {
-    aspect-ratio: auto;                       /* на телефоне убираем фиксированную пропорцию */
-    height: auto;                             /* высота по натуральному размеру картинки */
-    object-fit: contain;                      /* изображение не обрезается и видно полностью */
-    padding: 6px;                             /* небольшой отступ от рамки на мобильном */
+    width: 100%;
+    height: auto;           /* важно: никакой фиксированной высоты */
+    aspect-ratio: auto;     /* пропорции по самой картинке */
+    object-fit: contain;    /* видно дашборд целиком */
+    padding: 0;             /* убираем внутреннюю рамку */
+    background: transparent;
   }
 
   .case__caption {
-    padding: 10px 14px 14px;                  /* уменьшаем отступы подписи на маленьких экранах */
-    font-size: 14px;                          /* чуть уменьшаем шрифт подписи */
+    padding: 10px 12px 12px;
+    font-size: 14px;
   }
 }
 /* =========================================
@@ -477,9 +481,11 @@ h3 { font-size: 20px; }
   .stat b { font-size: 28px; }
 
   .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; gap: 16px; }
-  .card, .price-card, .case, .review { min-height: auto; padding: 24px; }
-  .case { padding: 0 0 24px 0; }
-  .case__img { height: 200px; }
+  .card, .price-card, .review { min-height: auto; padding: 24px; }
+  .case { padding: 0; min-height: auto; }
+  .case__img { height: auto; }
+  /* .case { padding: 0 0 24px 0; } — убрано */
+  /* .case__img { height: 200px; } — убрано */
 
   .contact { grid-template-columns: 1fr; gap: 30px; }
   .form { padding: 24px; }

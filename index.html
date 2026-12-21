@@ -182,19 +182,26 @@
     <div class="container">
 
   <h2>Галерея</h2>
-<div class="cases">
-  <figure class="case">
-    <img class="case__img" src="assets/images/case-retail.jpg" alt="Retail кейс">
-    <figcaption class="case__caption">Автоматизация отчётности</figcaption>
-  </figure>
-  <figure class="case">
-    <img class="case__img" src="assets/images/case-ecommerce.jpg" alt="E-commerce кейс">
-    <figcaption class="case__caption">Юнит-экономика продукта</figcaption>
-  </figure>
-  <figure class="case">
-    <img class="case__img" src="assets/images/case-sql.jpg" alt="SQL кейс">
-    <figcaption class="case__caption">Курс SQL для финансистов</figcaption>
-  </figure>
+<div class="cases-carousel">
+  <button class="cases-carousel__btn cases-carousel__btn--prev" type="button" aria-label="Назад">&#8592;</button>
+  <div class="cases-carousel__viewport">
+    <div class="cases-carousel__track">
+      <figure class="case">
+        <img class="case__img" src="assets/images/case-01.jpg" alt="Дашборд 1" loading="lazy">
+        <figcaption class="case__caption">Дашборд 1</figcaption>
+      </figure>
+      <figure class="case">
+        <img class="case__img" src="assets/images/case-02.jpg" alt="Дашборд 2" loading="lazy">
+        <figcaption class="case__caption">Дашборд 2</figcaption>
+      </figure>
+      <figure class="case">
+        <img class="case__img" src="assets/images/case-03.jpg" alt="Дашборд 3" loading="lazy">
+        <figcaption class="case__caption">Дашборд 3</figcaption>
+      </figure>
+      <!-- ... повторяете <figure class="case"> до 15 штук ... -->
+    </div>
+  </div>
+  <button class="cases-carousel__btn cases-carousel__btn--next" type="button" aria-label="Вперёд">&#8594;</button>
 </div>
 
       <h2 class="reviews-title">Отзывы</h2>

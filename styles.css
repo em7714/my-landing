@@ -258,87 +258,86 @@ h3 { font-size: 20px; }
    9. КЕЙСЫ — КАРУСЕЛЬ
    ========================================= */
 .cases-carousel {
-  position: relative;                         /* якорь для позиционирования стрелок */
-  display: flex;                              /* выстраиваем стрелку, вьюпорт и стрелку в строку */
-  align-items: center;                        /* выравниваем стрелки по вертикальному центру */
-  gap: 12px;                                  /* расстояние между стрелками и карточками */
-  margin-top: 32px;                           /* отступ сверху от заголовка «Галерея» */
-  width: 100%;                                /* блок занимает всю ширину контейнера */
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  width: 100%;
 }
 
 .cases-carousel__viewport {
-  overflow: hidden;                           /* обрезаем карточки, которые не помещаются в кадр */
-  flex: 1 1 auto;                             /* растягиваем вьюпорт на всё место между стрелками */
-  min-width: 0;                               /* не даём flex-элементу распирать контейнер */
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .cases-carousel__track {
-  display: flex;                              /* карточки в одну горизонтальную линию */
-  flex-wrap: nowrap;                          /* запрещаем перенос карточек на новую строку */
-  align-items: flex-start;                    /* выравниваем карточки по верху, без растягивания по высоте */
-  gap: 24px;                                  /* промежуток между карточками */
-  transition: transform .35s ease;            /* плавная анимация сдвига ленты при листании */
-  will-change: transform;                     /* подсказка браузеру для плавной анимации */
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 24px;
+  transition: transform .35s ease;
+  will-change: transform;
 }
 
 .case {
-  flex: 0 0 calc((100% - 48px) / 3);          /* ровно 3 карточки в ряд с учётом двух gap по 24px */
-  max-width: calc((100% - 48px) / 3);         /* страховка, чтобы карточка не растянулась шире трети */
-  box-sizing: border-box;                     /* учитываем padding и border внутри ширины */
-  margin: 0;                                  /* сбрасываем стандартные отступы тега <figure> */
-  padding: 0;                                 /* убираем внутренние отступы, если были заданы ранее */
-  background: var(--white);                   /* белый фон карточки */
-  border-radius: var(--radius);               /* скругление углов карточки */
-  box-shadow: var(--shadow);                  /* тень карточки */
-  overflow: hidden;                           /* обрезаем содержимое по скруглённым углам */
-  height: auto;                               /* отменяем старую фиксированную высоту */
-  min-height: 0;                              /* убираем старое min-height, чтобы не было пустоты снизу */
+  flex: 0 0 calc((100% - 48px) / 3);
+  max-width: calc((100% - 48px) / 3);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  height: auto;
+  min-height: 0;
 }
 
 .case__img {
-  width: 100%;                                /* картинка на всю ширину карточки */
-  height: auto;                               /* высота подстраивается автоматически, без обрезки */
-  aspect-ratio: 16 / 10;                      /* задаём пропорцию блока под скриншоты дашбордов */
-  object-fit: contain;                        /* показываем дашборд ЦЕЛИКОМ, не обрезая края */
-  object-position: center;                    /* центрируем картинку внутри блока */
-  display: block;                             /* убираем лишний нижний зазор у строчного изображения */
-  padding: 8px;                               /* внутренний отступ от рамки, чтобы скругления не резали скриншот */
-  box-sizing: border-box;                     /* padding входит в ширину/высоту картинки */
-  background-color: #ffffff;                  /* белый фон вокруг картинки вместо серого */
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  padding: 8px;
+  box-sizing: border-box;
+  background-color: #ffffff;
 }
 
 .case__caption {
-  padding: 12px 20px 16px;                    /* отступы текста: сверху 12px, по бокам 20px, снизу 16px */
-  font-size: 15px;                            /* размер шрифта подписи */
-  font-weight: 600;                           /* полужирное начертание подписи */
-  text-align: center;                         /* выравнивание подписи по центру */
-  color: var(--navy);                         /* цвет текста подписи */
+  padding: 12px 20px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--navy);
 }
 
 .cases-carousel__btn {
-  flex: 0 0 auto;                             /* кнопка не сжимается и не растягивается */
-  width: 44px;                                /* ширина круглой кнопки */
-  height: 44px;                               /* высота круглой кнопки */
-  border: none;                               /* убираем стандартную рамку кнопки */
-  border-radius: 50%;                         /* делаем кнопку круглой */
-  background: var(--white);                   /* белый фон кнопки */
-  box-shadow: var(--shadow);                  /* тень кнопки */
-  color: var(--navy);                         /* цвет стрелки внутри кнопки */
-  font-size: 20px;                            /* размер символа стрелки */
-  cursor: pointer;                            /* курсор-указатель при наведении */
-  transition: opacity .2s;                    /* плавное изменение прозрачности */
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  color: var(--navy);
+  font-size: 20px;
+  cursor: pointer;
+  transition: opacity .2s;
 }
 
 .cases-carousel__btn:disabled {
-  opacity: .35;                               /* неактивная стрелка становится полупрозрачной */
-  cursor: default;                            /* убираем курсор-указатель у неактивной кнопки */
+  opacity: .35;
+  cursor: default;
 }
 
-/* Планшет: показываем по 2 карточки в ряд */
 @media (max-width: 900px) {
   .case {
-    flex-basis: calc((100% - 24px) / 2);      /* ширина карточки — половина строки с одним gap 24px */
-    max-width: calc((100% - 24px) / 2);       /* страховка от растягивания */
+    flex-basis: calc((100% - 24px) / 2);
+    max-width: calc((100% - 24px) / 2);
   }
 }
 
@@ -363,25 +362,21 @@ h3 { font-size: 20px; }
   .case {
     flex-basis: 100%;
     max-width: 100%;
-    height: auto;
-    min-height: 0;
-    padding: 0;             /* важно: убрать нижний отступ 24px */
   }
 
   .case__img {
-    width: 100%;
-    height: auto;           /* важно: никакой фиксированной высоты */
-    aspect-ratio: auto;     /* пропорции по самой картинке */
-    object-fit: contain;    /* видно дашборд целиком */
-    padding: 0;             /* убираем внутреннюю рамку */
-    background: transparent;
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+    padding: 6px;
   }
 
   .case__caption {
-    padding: 10px 12px 12px;
+    padding: 10px 14px 14px;
     font-size: 14px;
   }
 }
+
 /* =========================================
    10. ОТЗЫВЫ
    ========================================= */
@@ -484,8 +479,6 @@ h3 { font-size: 20px; }
   .card, .price-card, .review { min-height: auto; padding: 24px; }
   .case { padding: 0; min-height: auto; }
   .case__img { height: auto; }
-  /* .case { padding: 0 0 24px 0; } — убрано */
-  /* .case__img { height: 200px; } — убрано */
 
   .contact { grid-template-columns: 1fr; gap: 30px; }
   .form { padding: 24px; }

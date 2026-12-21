@@ -260,28 +260,33 @@ h3 { font-size: 20px; }
    ========================================= */
 .cases-carousel {
   position: relative;                         /* якорь для стрелок */
-  display: flex;                              /* стрелка + вьюпорт + стрелка */
-  align-items: center;                        /* стрелки по центру */
-  gap: 12px;                                  /* отступ от стрелок до картинок */
+  display: flex;                              /* стрелка + вьюпорт + стрелка в строку */
+  align-items: center;                        /* стрелки по вертикальному центру */
+  gap: 12px;                                  /* отступы между стрелками и картинками */
   margin-top: 32px;                           /* отступ от заголовка */
+  width: 100%;                                /* на всю ширину контейнера */
 }
 
 .cases-carousel__viewport {
-  overflow: hidden;                           /* скрывает карточки за пределами */
-  flex: 1;                                    /* занимает всё место между стрелками */
+  overflow: hidden;                           /* скрывает всё, что за пределами */
+  flex: 1 1 auto;                             /* занимает всё место между стрелками */
+  min-width: 0;                               /* важно для flex, чтобы не распирало */
 }
 
 .cases-carousel__track {
-  display: flex;                              /* карточки в одну линию */
-  gap: 24px;                                  /* отступ между карточками */
+  display: flex;                              /* карточки строго в одну линию */
+  flex-wrap: nowrap;                          /* запрет переноса на новую строку */
+  gap: 24px;                                  /* расстояние между карточками */
   transition: transform .35s ease;            /* плавный сдвиг */
-  will-change: transform;                     /* подсказка браузеру для анимации */
+  will-change: transform;                     /* оптимизация анимации */
 }
 
 .case {
-  flex: 0 0 calc((100% - 48px) / 3);          /* ровно 3 карточки в ряд */
+  flex: 0 0 calc((100% - 48px) / 3);          /* ровно 3 карточки в ряд (2 gap по 24px) */
+  max-width: calc((100% - 48px) / 3);         /* страховка от растягивания */
+  box-sizing: border-box;                     /* padding не увеличивает ширину */
   margin: 0;                                  /* сброс отступов <figure> */
-  background: var(--white);                   /* белый фон */
+  background: var(--white);                   /* фон карточки */
   border-radius: var(--radius);               /* скругление */
   box-shadow: var(--shadow);                  /* тень */
   overflow: hidden;                           /* обрезает фото по скруглению */
@@ -289,10 +294,10 @@ h3 { font-size: 20px; }
 
 .case__img {
   width: 100%;                                /* фото на всю ширину карточки */
-  height: 220px;                              /* фиксированная высота */
+  height: 220px;                              /* высота фото */
   object-fit: cover;                          /* без искажений */
-  display: block;                             /* убирает нижний зазор */
-  background-color: #e5e7eb;                  /* заглушка на время загрузки */
+  display: block;                             /* без нижнего зазора */
+  background-color: #e5e7eb;                  /* серый фон, пока грузится */
 }
 
 .case__caption {
@@ -305,29 +310,35 @@ h3 { font-size: 20px; }
 
 .cases-carousel__btn {
   flex: 0 0 auto;                             /* стрелка не сжимается */
-  width: 44px;                                /* ширина кнопки */
-  height: 44px;                               /* высота кнопки */
+  width: 44px;                                /* ширина */
+  height: 44px;                               /* высота */
   border: none;                               /* без рамки */
   border-radius: 50%;                         /* круглая */
-  background: var(--white);                   /* фон кнопки */
+  background: var(--white);                   /* фон */
   box-shadow: var(--shadow);                  /* тень */
   color: var(--navy);                         /* цвет стрелки */
   font-size: 20px;                            /* размер стрелки */
-  cursor: pointer;                            /* курсор-указатель */
-  transition: opacity .2s;                    /* плавность для состояния disabled */
+  cursor: pointer;                            /* курсор */
+  transition: opacity .2s;                    /* плавность */
 }
 
 .cases-carousel__btn:disabled {
-  opacity: .35;                               /* неактивная стрелка бледнее */
-  cursor: default;                            /* и без указателя */
+  opacity: .35;                               /* неактивная бледнее */
+  cursor: default;                            /* без указателя */
 }
 
 @media (max-width: 900px) {
-  .case { flex-basis: calc((100% - 24px) / 2); }  /* 2 карточки в ряд */
+  .case {
+    flex-basis: calc((100% - 24px) / 2);      /* 2 карточки в ряд */
+    max-width: calc((100% - 24px) / 2);       /* страховка */
+  }
 }
 
 @media (max-width: 600px) {
-  .case { flex-basis: 100%; }                     /* 1 карточка в ряд */
+  .case {
+    flex-basis: 100%;                         /* 1 карточка в ряд */
+    max-width: 100%;                          /* страховка */
+  }
 }
 
 /* =========================================

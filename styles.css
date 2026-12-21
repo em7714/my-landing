@@ -19,7 +19,7 @@
 /* =========================================
    2. СБРОС И БАЗА
    ========================================= */
-* { margin: 0; : 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -148,10 +148,10 @@ h3 { font-size: 20px; }
    ========================================= */
 .stats { 
   display: grid; 
-  grid-template-columns: repeat(2, 1fr); /* Строго 2 колонки */
-  grid-auto-rows: 1fr; /* Ряды одинаковой высоты */
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 1fr;
   gap: 16px; 
-  align-content: start; /* Карточки прижаты к верху */
+  align-content: start;
 }
 
 .stat {
@@ -163,8 +163,6 @@ h3 { font-size: 20px; }
   flex-direction: column; 
   justify-content: center; 
   align-items: center;
-  
-  /* Защита от растягивания */
   width: 100%; 
   height: 100%; 
   min-height: 160px; 
@@ -251,109 +249,105 @@ h3 { font-size: 20px; }
   .steps { grid-template-columns: 1fr; }
 }
 
-
-
-
-
 /* =========================================
-   9. КЕЙСЫ — КАРУСЕЛЬ
+   9. КЕЙСЫ — КАРУСЕЛЬ (ИСПРАВЛЕНО)
    ========================================= */
 .cases-carousel {
-  position: relative;                         /* якорь для позиционирования стрелок */
-  display: flex;                              /* выстраиваем стрелку, вьюпорт и стрелку в одну строку */
-  align-items: center;                        /* выравниваем стрелки по вертикальному центру */
-  gap: 12px;                                  /* расстояние между стрелками и карточками */
-  margin-top: 32px;                           /* отступ сверху от заголовка «Галерея» */
-  width: 100%;                                /* блок занимает всю ширину контейнера */
+  position: relative;                         /* якорь для стрелок */
+  display: flex;                              /* стрелка + вьюпорт + стрелка в строку */
+  align-items: center;                        /* стрелки по вертикальному центру */
+  gap: 12px;                                  /* отступы между стрелками и карточками */
+  margin-top: 32px;                           /* отступ от заголовка «Галерея» */
+  width: 100%;                                /* на всю ширину контейнера */
 }
 
 .cases-carousel__viewport {
-  overflow: hidden;                           /* обрезаем карточки, которые не помещаются в кадр */
-  flex: 1 1 auto;                             /* растягиваем вьюпорт на всё место между стрелками */
-  min-width: 0;                               /* не даём flex-элементу распирать контейнер */
+  overflow: hidden;                           /* скрывает карточки за пределами кадра */
+  flex: 1 1 auto;                             /* занимает всё место между стрелками */
+  min-width: 0;                               /* важно для flex, чтобы не распирало */
 }
 
 .cases-carousel__track {
-  display: flex;                              /* карточки в одну горизонтальную линию */
-  flex-wrap: nowrap;                          /* запрещаем перенос карточек на новую строку */
-  align-items: stretch;                       /* выравниваем карточки по высоте */
-  gap: 24px;                                  /* промежуток между карточками */
-  transition: transform .35s ease;            /* плавная анимация сдвига ленты при листании */
-  will-change: transform;                     /* подсказка браузеру для плавной анимации */
+  display: flex;                              /* карточки строго в одну линию */
+  flex-wrap: nowrap;                          /* запрет переноса на новую строку */
+  align-items: stretch;                       /* выравниваем карточки по одной высоте */
+  gap: 24px;                                  /* расстояние между карточками */
+  transition: transform .35s ease;            /* плавный сдвиг ленты */
+  will-change: transform;                     /* оптимизация анимации */
 }
 
 .case {
-  flex: 0 0 calc((100% - 48px) / 3);          /* ровно 3 карточки в ряд (учитываем 2 промежутка по 24px) */
-  max-width: calc((100% - 48px) / 3);         /* страховка, чтобы карточка не растянулась шире трети */
-  box-sizing: border-box;                     /* padding и border входят в общую ширину */
-  margin: 0;                                  /* сбрасываем стандартные отступы <figure> */
-  padding: 0;                                 /* убираем внутренние отступы карточки */
-  background: var(--white);                   /* белый фон карточки */
-  border-radius: var(--radius);               /* скругление углов карточки */
+  flex: 0 0 calc((100% - 48px) / 3);          /* ровно 3 карточки в ряд (2 gap по 24px) */
+  max-width: calc((100% - 48px) / 3);         /* страховка от растягивания */
+  box-sizing: border-box;                     /* padding не увеличивает ширину */
+  margin: 0;                                  /* сброс стандартных отступов <figure> */
+  padding: 0;                                 /* убираем внутренние отступы */
+  background: var(--white);                   /* фон карточки */
+  border-radius: var(--radius);               /* скругление углов */
   box-shadow: var(--shadow);                  /* тень карточки */
-  overflow: hidden;                           /* обрезаем содержимое по скруглённым углам */
-  display: flex;                              /* делаем карточку вертикальным flex-контейнером */
+  overflow: hidden;                           /* обрезает содержимое по скруглению */
+  display: flex;                              /* вертикальный flex-контейнер карточки */
   flex-direction: column;                     /* картинка сверху, подпись снизу */
-  height: auto;                               /* высота подстраивается под содержимое */
+  height: auto;                               /* высота по содержимому */
 }
 
 .case__img {
   width: 100%;                                /* картинка на всю ширину карточки */
-  height: 220px;                              /* фиксированная высота области изображения */
-  object-fit: cover;                          /* заполняет рамку без искажений, лишнее обрезается */
-  object-position: center;                    /* центрируем изображение внутри области */
-  display: block;                             /* убираем нижний зазор у строчного элемента */
-  flex: 0 0 auto;                             /* запрещаем картинке сжиматься в flex-колонке */
-  background-color: #e5e7eb;                  /* серый фон-заглушка, пока картинка грузится */
+  height: 220px;                              /* ОДИНАКОВАЯ высота области картинки у всех */
+  object-fit: contain;                        /* дашборд виден ЦЕЛИКОМ, ничего не обрезается */
+  object-position: center;                    /* центрируем картинку внутри области */
+  display: block;                             /* без нижнего зазора */
+  flex: 0 0 auto;                             /* картинка не сжимается */
+  background-color: #ffffff;                  /* белый фон вместо серого */
 }
 
 .case__caption {
-  padding: 16px 20px;                         /* внутренние отступы подписи */
+  padding: 16px 20px;                         /* отступы подписи */
   font-size: 15px;                            /* размер текста подписи */
-  font-weight: 600;                           /* полужирное начертание */
-  text-align: center;                         /* выравнивание текста по центру */
+  font-weight: 600;                           /* полужирный */
+  text-align: center;                         /* текст по центру */
   color: var(--navy);                         /* цвет текста подписи */
-  flex: 1 1 auto;                             /* подпись занимает остаток высоты и выравнивает карточки */
-  display: flex;                              /* flex для центрирования текста внутри подписи */
+  flex: 1 1 auto;                             /* подпись занимает остаток высоты */
+  display: flex;                              /* flex для центрирования текста */
   align-items: center;                        /* центрирование текста по вертикали */
   justify-content: center;                    /* центрирование текста по горизонтали */
 }
 
 .cases-carousel__btn {
-  flex: 0 0 auto;                             /* стрелка не сжимается и не растягивается */
-  width: 44px;                                /* ширина круглой кнопки */
-  height: 44px;                               /* высота круглой кнопки */
-  border: none;                               /* убираем стандартную рамку кнопки */
-  border-radius: 50%;                         /* делаем кнопку круглой */
-  background: var(--white);                   /* белый фон кнопки */
+  flex: 0 0 auto;                             /* стрелка не сжимается */
+  width: 44px;                                /* ширина кнопки */
+  height: 44px;                               /* высота кнопки */
+  border: none;                               /* без рамки */
+  border-radius: 50%;                         /* круглая кнопка */
+  background: var(--white);                   /* фон кнопки */
   box-shadow: var(--shadow);                  /* тень кнопки */
-  color: var(--navy);                         /* цвет стрелки внутри кнопки */
-  font-size: 20px;                            /* размер символа стрелки */
-  cursor: pointer;                            /* курсор-указатель при наведении */
-  transition: opacity .2s;                    /* плавное изменение прозрачности */
+  color: var(--navy);                         /* цвет стрелки */
+  font-size: 20px;                            /* размер стрелки */
+  cursor: pointer;                            /* курсор-указатель */
+  transition: opacity .2s;                    /* плавность для состояния disabled */
 }
 
 .cases-carousel__btn:disabled {
-  opacity: .35;                               /* неактивная стрелка становится полупрозрачной */
-  cursor: default;                            /* убираем курсор-указатель у неактивной кнопки */
+  opacity: .35;                               /* неактивная стрелка бледнее */
+  cursor: default;                            /* без указателя */
 }
 
-/* Планшет: показываем по 2 карточки в ряд */
+/* Планшет: 2 карточки в ряд */
 @media (max-width: 900px) {
   .case {
-    flex-basis: calc((100% - 24px) / 2);      /* карточка занимает половину строки (один промежуток 24px) */
-    max-width: calc((100% - 24px) / 2);       /* страховка от растягивания */
+    flex-basis: calc((100% - 24px) / 2);      /* 2 карточки в ряд */
+    max-width: calc((100% - 24px) / 2);       /* страховка */
   }
 }
 
 /* Телефон: 1 карточка на всю ширину */
 @media (max-width: 600px) {
   .case {
-    flex-basis: 100%;                         /* одна карточка занимает всю ширину ряда */
-    max-width: 100%;                          /* страховка от ограничения ширины */
+    flex-basis: 100%;                         /* 1 карточка в ряд */
+    max-width: 100%;                          /* страховка */
   }
   .case__img {
-    height: 200px;                            /* чуть уменьшаем высоту картинки на телефоне */
+    height: 200px;                            /* чуть меньше высота картинки на телефоне */
   }
 }
 
@@ -436,41 +430,81 @@ h3 { font-size: 20px; }
    14. АДАПТИВНОСТЬ (МОБИЛЬНЫЕ УСТРОЙСТВА)
    ========================================= */
 @media (max-width: 992px) {
-  .education-wrapper { grid-template-columns: 1fr; }   /* блок образования в одну колонку */
+  .education-wrapper { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 900px) {
-  .container { padding: 0 16px; }                      /* уменьшаем боковые отступы контейнера */
-  .section { padding: 50px 0; }                        /* уменьшаем вертикальные отступы секций */
+  .container { padding: 0 16px; }
+  .section { padding: 50px 0; }
 
-  .hero__inner { grid-template-columns: 1fr; gap: 30px; text-align: center; } /* hero в одну колонку, текст по центру */
-  .hero__buttons { justify-content: center; }          /* кнопки hero по центру */
-  .hero__tag { font-size: 12px; padding: 4px 12px; margin: 0 auto 16px; display: inline-block; } /* компактный бейдж */
-  .hero__card { max-width: 320px; margin: 0 auto; }    /* карточка с фото не шире 320px и по центру */
+  /* --- ИСПРАВЛЕНИЕ ВЕРХНЕЙ СТРОКИ (ШАПКИ) НА МОБИЛЬНОМ --- */
+  .header__inner {
+    height: auto;                              /* высота шапки по содержимому */
+    min-height: 60px;                          /* минимальная высота 60px */
+    padding: 10px 0;                           /* вертикальные отступы внутри шапки */
+    gap: 12px;                                 /* уменьшенный промежуток между элементами */
+  }
+  .nav { display: none; }                      /* скрываем горизонтальное меню */
+  .header .btn--outline { display: none; }     /* скрываем кнопку «Обсудить задачу» в шапке */
+  .burger { display: block; margin-left: auto; } /* показываем гамбургер и прижимаем вправо */
+  /* --- КОНЕЦ ИСПРАВЛЕНИЯ ШАПКИ --- */
 
-  .about { grid-template-columns: 1fr; gap: 30px; }    /* блок «Обо мне» в одну колонку */
-  .about__content { text-align: left; }                /* текст выровнен по левому краю */
-  .about__btn { width: 100%; text-align: center; }     /* кнопка на всю ширину */
-  .stats { grid-template-columns: 1fr 1fr; gap: 12px; }/* статистика 2×2 */
-  .stat { min-height: 120px; padding: 16px; }          /* уменьшаем высоту и отступы карточек статистики */
-  .stat b { font-size: 28px; }                         /* уменьшаем крупную цифру */
+  .hero__inner { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+  .hero__buttons { justify-content: center; }
+  .hero__tag { font-size: 12px; padding: 4px 12px; margin: 0 auto 16px; display: inline-block; }
+  .hero__card { max-width: 320px; margin: 0 auto; }
 
-  .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; gap: 16px; } /* сетки в одну колонку */
-  .card, .price-card, .review { min-height: auto; padding: 24px; } /* уменьшаем отступы карточек (кроме .case) */
-  /* .case и .case__img здесь намеренно не трогаем — ими управляет раздел 9 */
+  .about { grid-template-columns: 1fr; gap: 30px; }
+  .about__content { text-align: left; }
+  .about__btn { width: 100%; text-align: center; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { min-height: 120px; padding: 16px; }
+  .stat b { font-size: 28px; }
 
-  .contact { grid-template-columns: 1fr; gap: 30px; }  /* контакты в одну колонку */
-  .form { padding: 24px; }                             /* меньше отступы у формы */
+  .cards, .pricing, .cases, .reviews { grid-template-columns: 1fr; gap: 16px; }
+  .card, .price-card, .review { min-height: auto; padding: 24px; }
+  /* .case и .case__img здесь НЕ задаём — ими управляет раздел 9 */
 
-  .education-wrapper { grid-template-columns: 1fr; gap: 40px; } /* блок образования в одну колонку */
-  .timeline { padding-left: 20px; margin-left: 4px; }  /* сдвигаем таймлайн */
-  .timeline__item { padding-left: 16px; margin-bottom: 24px; } /* отступы пунктов таймлайна */
-  .timeline__item::before { left: -6px; width: 10px; height: 10px; top: 6px; } /* корректируем точку на линии */
-  .diplomas-grid { grid-template-columns: 1fr 1fr; gap: 12px; } /* дипломы в 2 колонки */
-  .diploma-card__img { height: 140px; padding: 8px; }  /* высота и отступы картинок дипломов */
-  .diploma-card__text { padding: 8px; font-size: 12px; } /* компактная подпись диплома */
+  .contact { grid-template-columns: 1fr; gap: 30px; }
+  .form { padding: 24px; }
+
+  .education-wrapper { grid-template-columns: 1fr; gap: 40px; }
+  .timeline { padding-left: 20px; margin-left: 4px; }
+  .timeline__item { padding-left: 16px; margin-bottom: 24px; }
+  .timeline__item::before { left: -6px; width: 10px; height: 10px; top: 6px; }
+  .diplomas-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .diploma-card__img { height: 140px; padding: 8px; }
+  .diploma-card__text { padding: 8px; font-size: 12px; }
 }
 
 @media (max-width: 560px) {
-  .diplomas-grid { grid-template-columns: 1fr; }       /* на узких экранах дипломы в одну колонку */
+  .diplomas-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================
+   15. МОБИЛЬНОЕ МЕНЮ (ОТКРЫТИЕ ПО БУРГЕРУ)
+   ========================================= */
+@media (max-width: 900px) {
+  .nav--open {
+    display: flex;                             /* показываем меню при открытии */
+    position: absolute;                        /* выпадающее меню поверх контента */
+    top: 100%;                                 /* сразу под шапкой */
+    left: 0;
+    right: 0;
+    flex-direction: column;                    /* ссылки в столбик */
+    gap: 0;
+    background: var(--white);                  /* белый фон */
+    box-shadow: var(--shadow);                 /* тень под меню */
+    padding: 8px 0;
+    z-index: 20;                               /* поверх остальных элементов */
+  }
+
+  .nav--open a {
+    padding: 12px 20px;                        /* отступы ссылок */
+    border-bottom: 1px solid rgba(124, 58, 237, .1); /* разделитель между пунктами */
+  }
+
+  .nav--open a:last-child {
+    border-bottom: none;                       /* у последнего пункта линии нет */
+  }
 }

@@ -473,9 +473,13 @@ h3 { font-size: 20px; }                            /* размер h3 */
   .education-wrapper { grid-template-columns: 1fr; } /* одна колонка */
 }
 
-@media (max-width: 900px) {
-  .container { padding: 0 16px; }            /* боковые отступы */
-  .section { padding: 50px 0; }              /* вертикальные отступы */
+  .header__inner {
+    height: auto;                            /* высота по содержимому */
+    min-height: 60px;                        /* минимум 60px */
+    padding: 10px 16px;                      /* боковые отступы 16px, чтобы логотип и бургер не прилипали к краям */
+    gap: 12px;                               /* промежуток */
+    box-sizing: border-box;                  /* padding входит в общую ширину */
+  }
 
   /* --- ИСПРАВЛЕНИЕ ШАПКИ НА МОБИЛЬНОМ --- */
   .header__inner {

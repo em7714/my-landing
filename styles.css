@@ -256,44 +256,78 @@ h3 { font-size: 20px; }
 
 
 /* =========================================
-   9. КЕЙСЫ
+   9. КЕЙСЫ — КАРУСЕЛЬ
    ========================================= */
-.cases {
-  display: grid;                              /* сетка для карточек */
-  grid-template-columns: repeat(3, 1fr);      /* 3 колонки одинаковой ширины */
+.cases-carousel {
+  position: relative;                         /* якорь для стрелок */
+  display: flex;                              /* стрелка + вьюпорт + стрелка */
+  align-items: center;                        /* стрелки по центру */
+  gap: 12px;                                  /* отступ от стрелок до картинок */
+  margin-top: 32px;                           /* отступ от заголовка */
+}
+
+.cases-carousel__viewport {
+  overflow: hidden;                           /* скрывает карточки за пределами */
+  flex: 1;                                    /* занимает всё место между стрелками */
+}
+
+.cases-carousel__track {
+  display: flex;                              /* карточки в одну линию */
   gap: 24px;                                  /* отступ между карточками */
-  margin-top: 32px;                           /* отступ от заголовка «Галерея» */
-  width: 100%;                                /* сетка на всю ширину контейнера */
-  align-items: stretch;                       /* карточки в ряду одинаковой высоты */
+  transition: transform .35s ease;            /* плавный сдвиг */
+  will-change: transform;                     /* подсказка браузеру для анимации */
 }
 
 .case {
-  margin: 0;                                  /* сброс отступов <figure> по умолчанию */
-  background: var(--white);                   /* белый фон карточки */
-  border-radius: var(--radius);               /* скругление углов */
-  box-shadow: var(--shadow);                  /* тень карточки */
-  display: flex;                              /* флекс-колонка: фото + подпись */
-  flex-direction: column;                     /* фото сверху, подпись снизу */
-  height: 100%;                               /* карточка тянется на высоту ряда */
+  flex: 0 0 calc((100% - 48px) / 3);          /* ровно 3 карточки в ряд */
+  margin: 0;                                  /* сброс отступов <figure> */
+  background: var(--white);                   /* белый фон */
+  border-radius: var(--radius);               /* скругление */
+  box-shadow: var(--shadow);                  /* тень */
   overflow: hidden;                           /* обрезает фото по скруглению */
 }
 
 .case__img {
   width: 100%;                                /* фото на всю ширину карточки */
-  height: 220px;                              /* фиксированная высота фото */
-  object-fit: cover;                          /* заполняет блок без искажений */
-  display: block;                             /* убирает нижний зазор у inline-img */
-  background-color: #e5e7eb;                  /* серый фон-заглушка, пока фото грузится */
+  height: 220px;                              /* фиксированная высота */
+  object-fit: cover;                          /* без искажений */
+  display: block;                             /* убирает нижний зазор */
+  background-color: #e5e7eb;                  /* заглушка на время загрузки */
 }
 
 .case__caption {
-  padding: 16px 20px;                         /* внутренние отступы подписи */
-  font-size: 15px;                            /* размер текста подписи */
-  font-weight: 600;                           /* полужирная подпись */
-  line-height: 1.35;                          /* межстрочный интервал */
-  text-align: center;                         /* выравнивание по центру */
-  color: var(--navy);                         /* цвет текста подписи */
-  background: var(--white);                   /* фон подписи (как у карточки) */
+  padding: 16px 20px;                         /* отступы подписи */
+  font-size: 15px;                            /* размер текста */
+  font-weight: 600;                           /* полужирный */
+  text-align: center;                         /* по центру */
+  color: var(--navy);                         /* цвет текста */
+}
+
+.cases-carousel__btn {
+  flex: 0 0 auto;                             /* стрелка не сжимается */
+  width: 44px;                                /* ширина кнопки */
+  height: 44px;                               /* высота кнопки */
+  border: none;                               /* без рамки */
+  border-radius: 50%;                         /* круглая */
+  background: var(--white);                   /* фон кнопки */
+  box-shadow: var(--shadow);                  /* тень */
+  color: var(--navy);                         /* цвет стрелки */
+  font-size: 20px;                            /* размер стрелки */
+  cursor: pointer;                            /* курсор-указатель */
+  transition: opacity .2s;                    /* плавность для состояния disabled */
+}
+
+.cases-carousel__btn:disabled {
+  opacity: .35;                               /* неактивная стрелка бледнее */
+  cursor: default;                            /* и без указателя */
+}
+
+@media (max-width: 900px) {
+  .case { flex-basis: calc((100% - 24px) / 2); }  /* 2 карточки в ряд */
+}
+
+@media (max-width: 600px) {
+  .case { flex-basis: 100%; }                     /* 1 карточка в ряд */
 }
 
 /* =========================================

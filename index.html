@@ -443,6 +443,23 @@
     update();
   })();
   </script>
+  <!-- Скрипт мобильного меню -->
+  <script>
+  (function () {
+    const burger = document.querySelector('.burger');
+    const nav = document.querySelector('.nav');
+    if (!burger || !nav) return;
 
+    burger.addEventListener('click', () => {
+      nav.classList.toggle('nav--open');
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('nav--open');
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

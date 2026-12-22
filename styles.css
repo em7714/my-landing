@@ -19,7 +19,7 @@
 /* =========================================
    2. СБРОС И БАЗА
    ========================================= */
-* { margin: 0; : 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -479,4 +479,83 @@ h3 { font-size: 20px; }
 
 @media (max-width: 560px) {
   .diplomas-grid { grid-template-columns: 1fr; }       /* на узких экранах дипломы в одну колонку */
+}
+
+/* =========================================
+   15. ТОЛЬКО МОБИЛЬНАЯ ШАПКА И ВЫПАДАЮЩЕЕ МЕНЮ
+   (десктоп не затрагивается)
+   ========================================= */
+@media (max-width: 900px) {
+
+  /* Шапка: логотип слева, бургер справа, без переносов */
+  .header__inner {
+    display: flex;                             /* строка */
+    align-items: center;                       /* по вертикальному центру */
+    justify-content: space-between;            /* логотип слева, бургер справа */
+    gap: 12px;                                 /* минимальный промежуток */
+    height: auto;                              /* высота по содержимому */
+    min-height: 60px;                          /* минимум 60px */
+    padding: 10px 16px;                        /* отступы по бокам 16px */
+    box-sizing: border-box;                    /* padding внутри ширины */
+  }
+
+  .header__inner .logo {
+    flex: 0 0 auto;                            /* логотип не сжимается */
+    font-size: 20px;                           /* чуть меньше на телефоне */
+  }
+
+  .header .nav {
+    display: none;                             /* скрываем обычное меню */
+  }
+
+  .header .btn--outline {
+    display: none;                             /* скрываем кнопку «Обсудить задачу» */
+  }
+
+  .header .burger {
+    display: block;                            /* показываем бургер */
+    margin-left: auto;                         /* прижимаем вправо */
+    flex: 0 0 auto;                            /* не сжимается */
+    font-size: 26px;                           /* размер иконки */
+    line-height: 1;                            /* без лишней высоты */
+    padding: 4px;                              /* увеличиваем область нажатия */
+    background: transparent;                   /* без фона */
+    border: none;                              /* без рамки */
+    color: var(--navy);                        /* цвет иконки */
+  }
+
+  /* Выпадающее меню по клику на бургер */
+  .header .nav.nav--open {
+    display: flex;                             /* показываем меню */
+    flex-direction: column;                    /* пункты столбиком */
+    align-items: stretch;                      /* на всю ширину */
+    gap: 0;                                    /* без промежутков */
+    position: absolute;                        /* выпадает поверх страницы */
+    top: 100%;                                 /* сразу под шапкой */
+    left: 0;                                   /* от левого края */
+    right: 0;                                  /* до правого края */
+    background: var(--white);                  /* белый фон */
+    border-top: 1px solid rgba(124, 58, 237, .12); /* линия сверху */
+    box-shadow: 0 16px 30px rgba(30, 27, 75, .12); /* тень под меню */
+    padding: 8px 0 12px;                       /* внутренние отступы */
+    z-index: 30;                               /* поверх всего */
+  }
+
+  .header .nav.nav--open a {
+    display: block;                            /* ссылка на всю строку */
+    padding: 14px 20px;                        /* удобные отступы */
+    color: var(--navy-soft);                   /* цвет текста */
+    font-weight: 600;                          /* полужирный */
+    text-decoration: none;                     /* без подчёркивания */
+    border-bottom: 1px solid rgba(124, 58, 237, .08); /* разделитель */
+  }
+
+  .header .nav.nav--open a:last-child {
+    border-bottom: none;                       /* у последнего пункта без линии */
+  }
+
+  .header .nav.nav--open a:hover {
+    color: var(--purple);                      /* фиолетовый при наведении */
+    background: rgba(124, 58, 237, .04);       /* лёгкая подсветка */
+  }
 }

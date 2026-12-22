@@ -472,13 +472,26 @@ h3 { font-size: 20px; }
   .timeline { padding-left: 20px; margin-left: 4px; }  /* сдвигаем таймлайн */
   .timeline__item { padding-left: 16px; margin-bottom: 24px; } /* отступы пунктов таймлайна */
   .timeline__item::before { left: -6px; width: 10px; height: 10px; top: 6px; } /* корректируем точку на линии */
-  .diplomas-grid { grid-template-columns: 1fr 1fr; gap: 12px; } /* дипломы в 2 колонки */
-  .diploma-card__img { height: 140px; padding: 8px; }  /* высота и отступы картинок дипломов */
-  .diploma-card__text { padding: 8px; font-size: 12px; } /* компактная подпись диплома */
+  
+     .diplomas-grid { grid-template-columns: 1fr 1fr; gap: 12px; }   /* 2 диплома в ряд на планшете и телефоне */
+  .diploma-card { padding: 8px; }                                 /* компактные отступы карточки */
+  .diploma-card__img {                                            /* картинка диплома */
+    width: 100%;                                                  /* на всю ширину карточки */
+    height: 150px;                                                /* фиксированная высота */
+    object-fit: contain;                                          /* диплом виден ЦЕЛИКОМ, без обрезки */
+    object-position: center;                                      /* по центру */
+    background-color: #ffffff;                                    /* белый фон вокруг картинки */
+    padding: 4px;                                                 /* небольшой внутренний отступ */
+    margin-bottom: 8px;                                           /* отступ до подписи */
+  }
+  .diploma-card__text { padding: 0; font-size: 12px; line-height: 1.35; } /* компактная подпись */
 }
 
 @media (max-width: 560px) {
-  .diplomas-grid { grid-template-columns: 1fr; }       /* на узких экранах дипломы в одну колонку */
+
+  .diplomas-grid { grid-template-columns: 1fr; gap: 12px; }  /* дипломы в одну колонку */
+  .diploma-card__img { height: 180px; object-fit: contain; padding: 4px; } /* крупнее и целиком на телефоне */
+
 }
 
 /* =========================================

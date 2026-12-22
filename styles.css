@@ -473,22 +473,26 @@ h3 { font-size: 20px; }                            /* размер h3 */
   .education-wrapper { grid-template-columns: 1fr; } /* одна колонка */
 }
 
-@media (max-width: 900px) {
-  .container { padding: 0 16px; }            /* боковые отступы */
-  .section { padding: 50px 0; }              /* вертикальные отступы */
+  .header__inner {
+    height: auto;                            /* высота по содержимому */
+    min-height: 60px;                        /* минимум 60px */
+    padding: 10px 16px;                      /* боковые отступы 16px, чтобы логотип и бургер не прилипали к краям */
+    gap: 12px;                               /* промежуток */
+    box-sizing: border-box;                  /* padding входит в общую ширину */
+  }
 
   /* --- ИСПРАВЛЕНИЕ ШАПКИ НА МОБИЛЬНОМ --- */
   .header__inner {
     height: auto;                            /* высота по содержимому */
     min-height: 60px;                        /* минимум 60px */
-    padding: 10px 16px;                      /* боковые отступы, чтобы логотип и бургер не прилипали к краям */
+    padding: 10px 16px;                      /* БОКОВЫЕ отступы прямо в шапке — логотип и бургер не прилипают к краям */
     gap: 12px;                               /* промежуток между элементами */
     box-sizing: border-box;                  /* padding входит в общую ширину */
   }
   .logo { flex: 0 0 auto; }                  /* логотип не сжимается */
-  .nav { display: none; }                    /* скрываем горизонтальное меню на телефоне */
-  .header .btn--outline { display: none; }   /* скрываем кнопку «Обсудить задачу» в шапке */
-  .burger { display: block; margin-left: auto; flex: 0 0 auto; } /* показываем бургер и прижимаем вправо */
+  .nav { display: none; }                    /* скрыть горизонтальное меню */
+  .header .btn--outline { display: none; }   /* скрыть кнопку «Обсудить задачу» в шапке */
+  .burger { display: block; margin-left: auto; flex: 0 0 auto; } /* показать бургер, прижать вправо */
   /* --- КОНЕЦ ИСПРАВЛЕНИЯ ШАПКИ --- */
 
   .hero__inner { grid-template-columns: 1fr; gap: 30px; text-align: center; } /* hero в колонку */
@@ -527,25 +531,25 @@ h3 { font-size: 20px; }                            /* размер h3 */
    ========================================= */
 @media (max-width: 900px) {
   .nav--open {
-    display: flex;                             /* показываем меню при открытии */
-    position: absolute;                        /* выпадающее меню поверх контента */
-    top: 100%;                                 /* сразу под шапкой */
+    display: flex;                             /* показываем меню */
+    position: absolute;                        /* поверх контента */
+    top: 100%;                                 /* под шапкой */
     left: 0;
     right: 0;
-    flex-direction: column;                    /* ссылки столбиком */
+    flex-direction: column;                    /* столбиком */
     gap: 0;
-    background: var(--white);                  /* белый фон */
-    box-shadow: var(--shadow);                 /* тень под меню */
+    background: var(--white);                  /* фон */
+    box-shadow: var(--shadow);                 /* тень */
     padding: 8px 0;
-    z-index: 20;                               /* поверх остальных элементов */
+    z-index: 20;                               /* поверх */
   }
 
   .nav--open a {
     padding: 12px 20px;                        /* отступы ссылок */
-    border-bottom: 1px solid rgba(124, 58, 237, .1); /* разделитель между пунктами */
+    border-bottom: 1px solid rgba(124, 58, 237, .1); /* разделитель */
   }
 
   .nav--open a:last-child {
-    border-bottom: none;                       /* у последнего пункта линии нет */
+    border-bottom: none;                       /* у последней без линии */
   }
 }

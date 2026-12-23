@@ -572,3 +572,138 @@ h3 { font-size: 20px; }
     background: rgba(124, 58, 237, .04);       /* лёгкая подсветка */
   }
 }
+
+/* =========================================
+   16. ФИНАЛЬНЫЙ БЛОК КОНТАКТОВ (ВМЕСТО ФОРМЫ)
+   ========================================= */
+.contacts-cta {
+  position: relative;                        /* для фонового слоя */
+  overflow: hidden;                          /* обрезаем фон по границам секции */
+  background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 55%, #A78BFA 100%); /* фиолетовый градиент */
+  color: var(--white);                       /* белый текст */
+  text-align: center;                        /* всё по центру, как в примере */
+}
+
+/* Красивая фоновая картинка аналитики (полупрозрачная) */
+.contacts-cta::before {
+  content: "";                               /* псевдоэлемент для фона */
+  position: absolute;                        /* на заднем плане */
+  inset: 0;                                  /* на всю секцию */
+  background-image: url("assets/images/_BI_1_0.webp"); /* ваша картинка аналитики */
+  background-size: cover;                    /* заполняет секцию */
+  background-position: center;               /* по центру */
+  opacity: .16;                              /* сильно приглушаем, чтобы текст читался */
+  filter: blur(1px);                         /* лёгкое размытие для мягкости */
+  pointer-events: none;                      /* не мешает кликам */
+}
+
+.contacts-cta__inner {
+  position: relative;                        /* поверх фона */
+  z-index: 1;                                /* выше псевдоэлемента */
+  max-width: 900px;                          /* ограничиваем ширину текста */
+  margin: 0 auto;                            /* центрируем */
+}
+
+.contacts-cta__eyebrow {
+  font-size: 13px;                           /* мелкая надпись сверху */
+  letter-spacing: .14em;                     /* разреженные буквы */
+  text-transform: uppercase;                 /* заглавные */
+  color: rgba(255, 255, 255, .8);            /* полупрозрачный белый */
+  margin-bottom: 18px;                       /* отступ снизу */
+}
+
+.contacts-cta__title {
+  font-size: clamp(28px, 5vw, 52px);         /* крупный адаптивный заголовок */
+  font-weight: 800;                          /* очень жирный */
+  line-height: 1.15;                         /* плотная высота строки */
+  margin-bottom: 20px;                       /* отступ снизу */
+  color: var(--white);                       /* белый */
+}
+
+.contacts-cta__title span {
+  color: #E9D5FF;                            /* светло-лавандовый акцент */
+}
+
+.contacts-cta__desc {
+  font-size: 17px;                           /* описание */
+  line-height: 1.6;                          /* интервал */
+  color: rgba(255, 255, 255, .88);           /* чуть прозрачный белый */
+  max-width: 640px;                          /* чтобы не растягивалось */
+  margin: 0 auto 32px;                       /* по центру с отступом снизу */
+}
+
+.contacts-cta__actions {
+  display: flex;                             /* кнопки в строку */
+  flex-wrap: wrap;                           /* переносятся на мобильном */
+  justify-content: center;                   /* по центру */
+  gap: 14px;                                 /* промежутки */
+}
+
+.contacts-cta__btn {
+  display: inline-flex;                      /* иконка + текст в строку */
+  align-items: center;                       /* по центру вертикали */
+  gap: 10px;                                 /* промежуток между иконкой и текстом */
+  padding: 16px 28px;                        /* внутренние отступы */
+  border-radius: 999px;                      /* скруглённые края */
+  font-weight: 600;                          /* полужирный */
+  font-size: 16px;                           /* размер */
+  text-decoration: none;                     /* без подчёркивания */
+  transition: transform .2s, box-shadow .2s, background .2s; /* плавность */
+}
+
+/* Основная кнопка (MAX) — белая, чтобы выделялась на градиенте */
+.contacts-cta__btn--primary {
+  background: var(--white);                  /* белый фон */
+  color: var(--purple-dark);                 /* фиолетовый текст */
+  box-shadow: 0 14px 30px rgba(30, 27, 75, .2); /* тень */
+}
+
+.contacts-cta__btn--primary:hover {
+  transform: translateY(-2px);               /* подъём при наведении */
+  box-shadow: 0 18px 36px rgba(30, 27, 75, .28); /* усиленная тень */
+}
+
+/* Вторичные кнопки — полупрозрачные */
+.contacts-cta__btn--light {
+  background: rgba(255, 255, 255, .14);      /* полупрозрачный белый */
+  color: var(--white);                       /* белый текст */
+  border: 1px solid rgba(255, 255, 255, .35); /* тонкая светлая рамка */
+  backdrop-filter: blur(6px);                /* лёгкое стекло */
+}
+
+.contacts-cta__btn--light:hover {
+  background: rgba(255, 255, 255, .24);      /* светлее при наведении */
+  transform: translateY(-2px);               /* подъём */
+}
+
+/* Иконка M для MAX */
+.contacts-cta__icon {
+  width: 26px;                               /* размер кружка */
+  height: 26px;                              /* размер кружка */
+  border-radius: 50%;                        /* круглая */
+  background: linear-gradient(135deg, #6366F1, #8B5CF6); /* градиент MAX */
+  color: #fff;                               /* белая буква */
+  font-size: 14px;                           /* размер буквы */
+  font-weight: 800;                          /* жирная */
+  display: inline-flex;                      /* центрирование буквы */
+  align-items: center;
+  justify-content: center;
+}
+
+/* Мобильная адаптация блока контактов */
+@media (max-width: 600px) {
+  .contacts-cta {
+    padding: 70px 0;                         /* отступы на телефоне */
+  }
+
+  .contacts-cta__actions {
+    flex-direction: column;                  /* кнопки столбиком */
+    align-items: stretch;                    /* на всю ширину */
+  }
+
+  .contacts-cta__btn {
+    justify-content: center;                 /* текст по центру кнопки */
+    padding: 14px 20px;                      /* компактнее */
+    font-size: 15px;                         /* чуть меньше шрифт */
+  }
+}

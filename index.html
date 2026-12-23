@@ -367,28 +367,37 @@
     </div>
   </section>
 
-  <!-- Форма заявки -->
-  <section class="section section--gradient" id="contacts">
-    <div class="container contact">
-      <div class="contact__info">
-            <h2>Оставить заявку</h2>
-      <p>Коротко опишите задачу — отвечу в течение рабочего дня.</p>
-      <ul class="contact__list">
-       <li>MAX: <a href="https://max.ru/u/f9LHodD0cOKai1cO2xFXXjBLAiYTppUiKSyPQvHmgm6fQMVM2OY2a7pRqK4" target="_blank" rel="noopener">Написать в MAX</a></li>
-        <!-- <li>Почта: <a href="mailto:mordvinovaelena775@gmail.com">mordvinovaelena775@gmail.com</a></li> -->
-        <li>Телефон: <a href="tel:+79182716577">+7 (918) 271-65-77</a></li>
-      </ul>
+   <!-- Финальный блок с контактами (без формы) -->
+  <section class="section section--gradient contacts-cta" id="contacts">
+    <div class="container contacts-cta__inner">
+      <p class="contacts-cta__eyebrow">ВСЁ ЕЩЁ ДУМАЕТЕ?</p>
+
+      <h2 class="contacts-cta__title">
+        Превратим ваши данные<br>
+        в <span>управленческие решения</span>
+      </h2>
+
+      <p class="contacts-cta__desc">
+        Напишите удобным способом — отвечу в течение рабочего дня и предложу решение под вашу задачу.
+      </p>
+
+      <div class="contacts-cta__actions">
+        <a href="https://max.ru/u/f9LHodD0cOKai1cO2xFXXjBLAiYTppUiKSyPQvHmgm6fQMVM2OY2a7pRqK4"
+           class="contacts-cta__btn contacts-cta__btn--primary"
+           target="_blank" rel="noopener">
+          <span class="contacts-cta__icon">M</span> Написать в MAX
+        </a>
+
+        <a href="mailto:mordvinovaelena775@gmail.com"
+           class="contacts-cta__btn contacts-cta__btn--light">
+          Почта: mordvinovaelena775@gmail.com
+        </a>
+
+        <a href="tel:+79182716577"
+           class="contacts-cta__btn contacts-cta__btn--light">
+          +7 (918) 271-65-77
+        </a>
       </div>
-      <form class="form" action="https://formsubmit.co/mordvinovaelena775@gmail.com" method="POST">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_subject" value="Новая заявка с сайта FINDATA">
-  
-  <label>Имя<input type="text" name="name" placeholder="Как вас зовут?" required></label>
-  <label>Как с вами связаться<input type="text" name="contact" placeholder="MAX, почта или телефон" required></label>
-  <label>Коротко о запросе<textarea name="message" rows="4" placeholder="Например: нужен дашборд по продажам"></textarea></label>
-  <label class="form__check"><input type="checkbox" required> Даю согласие на обработку данных</label>
-  <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
-</form>
     </div>
   </section>
 
